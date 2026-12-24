@@ -179,10 +179,14 @@ await runSuite("browser", server, {
     await page.locator(".table").waitFor();
     await waitFor(() => workers.length > 0, "the bot worker");
     await waitFor(async () => {
-      if (await page.locator(".is-my-turn").count()) {
-        const has = await page.evaluate(() => JSON.parse(localStorage.getItem("fivestone.local-game")).gameState.log.length);
-        if (has > 1) return true;
-        if (has === 0) await perform(page, { type: "take_gems", gems: { ruby: 1, onyx: 1, diamond: 1 } });
+      // The start is shuffled, so either side may have moved first.
+      const { seats, log } = await page.evaluate(() => {
+        const { seats, gameState } = JSON.parse(localStorage.getItem("fivestone.local-game"));
+        return { seats, log: gameState.log };
+      });
+      if (log.some((entry) => seats[entry.playerIndex])) return true;
+      if (log.length === 0 && (await page.locator(".is-my-turn").count())) {
+        await perform(page, { type: "take_gems", gems: { ruby: 1, onyx: 1, diamond: 1 } });
       }
       return false;
     }, "a computer's move");
