@@ -366,7 +366,7 @@ const GameTable = ({
                       aria-label={`${describeCard(card)}${affordable ? ". You can afford it" : ""}`}
                       onClick={() => setOpen({ sheet: "card", spot: { from: "board", level, index, card } })}
                     >
-                      <CardFace card={card} bonuses={bonuses} affordable={affordable} />
+                      <CardFace card={card} affordable={affordable} />
                     </button>
                   </span>
                 );
@@ -452,7 +452,7 @@ const GameTable = ({
                 {concealed ? (
                   <CardBack level={card.level} />
                 ) : (
-                  <CardFace card={card} bonuses={bonuses} affordable={affordable} />
+                  <CardFace card={card} affordable={affordable} />
                 )}
               </button>
             </li>

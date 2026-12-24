@@ -93,6 +93,9 @@ const fullGame = (browser, base, { players, viewport, seed }) => async () => {
     }
     game = await state(page);
     assert.deepEqual(game.players, expected.state.players, `move ${move} (${action.type}) did what the engine says`);
+    const shown = await page.locator(".board .slot-card .face-cost").evaluateAll((all) => all.map((cost) => [...cost.querySelectorAll(".pip")].map((pip) => pip.textContent)));
+    const printed = ["level3", "level2", "level1"].flatMap((level) => game.visibleCards[level].map((card) => Object.keys(GEM).filter((gem) => card.cost[gem] > 0).map((gem) => String(card.cost[gem]))));
+    assert.deepEqual(shown, printed, "cards show their printed cost, whatever the player owns");
     seen[action.type] = true;
     if (action.discard) seen.discard = true;
   }

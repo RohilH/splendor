@@ -349,8 +349,7 @@
 .noble-needs .pip {
   width: 20px;
 }
-.noble-needs .is-met,
-.face-cost .is-covered {
+.noble-needs .is-met {
   opacity: 0.55;
 }
 
@@ -515,9 +514,6 @@
    of the board was affordable. */
 .is-affordable .face-cost {
   background: #ffd36b;
-}
-.is-affordable .face-cost .is-covered {
-  opacity: 0.78;
 }
 .table:not(.is-my-turn) .board .is-affordable .face-cost,
 .table:not(.is-my-turn) .reserve .is-affordable .face-cost {

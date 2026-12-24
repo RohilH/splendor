@@ -3,13 +3,11 @@ import { CardBackArt, CardScene } from "../../art/CardScene";
 import { Gem, Pip } from "../../art/gems";
 import { Icon } from "../../art/icons";
 import type { Card } from "../../../shared/onlineTypes";
-import { SUITS, type Suit } from "../../game/rules";
+import { SUITS } from "../../game/rules";
 
-const NO_BONUSES: Record<Suit, number> = { diamond: 0, sapphire: 0, emerald: 0, ruby: 0, onyx: 0 };
-
-/** Printed face. With `bonuses`, costs already covered by them are ticked off. */
+/** Printed face. Costs never change with the viewer's bonuses; the card sheet does that sum. */
 export const CardFace = memo(
-  ({ card, bonuses = NO_BONUSES, affordable }: { card: Card; bonuses?: Record<Suit, number>; affordable?: boolean }) => {
+  ({ card, affordable }: { card: Card; affordable?: boolean }) => {
     const costs = SUITS.filter((gem) => (card.cost[gem] ?? 0) > 0);
     return (
     <span className={`face suit-${card.gem} ${affordable ? "is-affordable" : ""}`}>
@@ -26,10 +24,9 @@ export const CardFace = memo(
         )}
       </span>
       <span className="face-cost">
-        {costs.map((gem) => {
-          const net = Math.max(0, (card.cost[gem] ?? 0) - bonuses[gem]);
-          return <Pip key={gem} gem={gem} value={net > 0 ? net : "✓"} className={net > 0 ? "" : "is-covered"} />;
-        })}
+        {costs.map((gem) => (
+          <Pip key={gem} gem={gem} value={card.cost[gem] ?? 0} />
+        ))}
       </span>
     </span>
     );
