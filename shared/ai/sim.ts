@@ -123,6 +123,8 @@ export class Sim {
   nobles: number[] = [];
   /** The player to act reserved blind and has not looked at the card yet. */
   blind = false;
+  /** Board slot (level * 4 + index) refilled this turn, equally unseen until the turn ends. */
+  fresh = -1;
 
   static fromState(state: GameServerState, viewer: number): Sim {
     const s = new Sim();
@@ -184,37 +186,32 @@ export class Sim {
     s.deck = [this.deck[0].slice(), this.deck[1].slice(), this.deck[2].slice()];
     s.nobles = this.nobles.slice();
     s.blind = this.blind;
+    s.fresh = this.fresh;
     s.unseen = this.unseen;
     return s;
   }
 
   /** Replace everything `viewer` cannot see with a uniformly random guess. */
   determinize(viewer: number, rng: Rng): void {
+    // The first call fills in unknown cards; later ones reshuffle the guesses.
+    const first = [...this.deck, ...this.vis, ...this.p.map((q) => q.res)].some((ids) => ids.some((c) => c < 0));
     for (let l = 0; l < 3; l++) {
       const deck = this.deck[l];
-      // Inside a search tree earlier guesses are shuffled; at the root there are none yet.
-      const known = (deck.length === 0 || deck[0] >= 0) && !this.p.some((q) => q.res.includes(HIDDEN - l));
-      let pool: number[];
-      if (known) {
-        pool = deck.slice();
-        this.p.forEach((q, seat) => {
-          if (seat !== viewer) q.res.forEach((c, i) => { if (q.hid[i] && CARDS[c].level === l) pool.push(c); });
+      const secrets: [number[], number][] = [];
+      this.p.forEach((q, seat) => {
+        q.res.forEach((c, i) => {
+          if (first ? c === HIDDEN - l : seat !== viewer && q.hid[i] && CARDS[c].level === l) secrets.push([q.res, i]);
         });
-      } else {
-        pool = this.unseen[l].slice();
-        // Only possible with non-official decks: pad with repeats.
-        const need = deck.length + this.p.reduce((k, q) => k + q.res.filter((c) => c === HIDDEN - l).length, 0);
-        for (let i = 0; pool.length < need; i++) pool.push(pool[i] ?? LEVEL_START[l] + i);
-      }
+      });
+      if (this.fresh >> 2 === l) secrets.push([this.vis[l], this.fresh & 3]);
+      const pool = first ? this.unseen[l].slice() : [...deck, ...secrets.map(([ids, i]) => ids[i])];
+      // Only possible with unofficial decks: pad with repeats.
+      for (let i = 0; pool.length < deck.length + secrets.length; i++) pool.push(pool[i] ?? LEVEL_START[l] + i);
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(rng() * (i + 1));
         const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
       }
-      this.p.forEach((q, seat) => {
-        q.res.forEach((c, i) => {
-          if (known ? seat !== viewer && q.hid[i] && CARDS[c].level === l : c === HIDDEN - l) q.res[i] = pool.pop()!;
-        });
-      });
+      for (const [ids, i] of secrets) ids[i] = pool.pop()!;
       for (let i = 0; i < deck.length; i++) deck[i] = pool[i];
     }
   }
@@ -305,6 +302,7 @@ export class Sim {
         const i = (a - A_RES) & 3;
         me.res.push(this.vis[l][i]);
         me.hid.push(false);
+        if (this.deck[l].length > 0) this.fresh = l * 4 + i;
         this.refill(l, i);
       } else {
         me.res.push(this.deck[a - A_RESDECK].pop()!);
@@ -372,6 +370,7 @@ export class Sim {
   private endTurn(): void {
     this.phase = PHASE_MAIN;
     this.blind = false;
+    this.fresh = -1;
     this.cur = (this.cur + 1) % this.n;
     if (this.cur !== 0) return;
     let high = 0;

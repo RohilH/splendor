@@ -1,6 +1,8 @@
 /**
  * Seat-balanced matches through the real engine.
- * tsx bench.ts <players> <deals> <A> <B> [seed]   agents: easy medium hard expert[:iterations] random
+ * tsx bench.ts <players> <deals> <A> <B> [seed]
+ * agents: random easy medium hard expert[:iterations], and with LEGACY=<checkout of
+ * commit e6d6452> also the retired legacy-heuristic and legacy-q (Q-table "hard").
  */
 import { applyGameAction, createInitialGameState } from "../../shared/game/engine";
 import { loadAgent } from "../../shared/ai";
@@ -18,6 +20,10 @@ const rng = () => {
 const make = async (spec: string): Promise<AiAgent> => {
   const [d, it] = spec.split(":");
   if (d === "random") return { pickAction: (st, i) => composeAction(st, i, (x) => { const l = x.legal(); return l[Math.floor(rng() * l.length)]; }) };
+  if (d.startsWith("legacy-")) {
+    const old = await import(`${process.env.LEGACY}/shared/ai/index.ts`);
+    return old.createAgent(d === "legacy-q" ? "hard" : "medium");
+  }
   return loadAgent(d as AiDifficulty, n, { rng, maxIterations: it ? Number(it) : undefined });
 };
 const [A, B] = [await make(specA), await make(specB)];
@@ -29,7 +35,9 @@ for (let d = 0; d < deals; d++) {
     let st = deal;
     for (let k = 0; k < 90 * n && !st.isGameOver; k++) {
       const i = st.currentPlayer, w = i === seat ? 0 : 1;
-      const t = performance.now(); const act = (w ? B : A).pickAction(st, i); const dt = performance.now() - t;
+      const t = performance.now(); const who = w ? B : A;
+      // The legacy agents never learned to choose nobles.
+      const act = st.showNobleSelection && (w ? specB : specA).startsWith("legacy") ? { type: "select_noble" as const, nobleIndex: 0 } : who.pickAction(st, i); const dt = performance.now() - t;
       ms[w] += dt; moves[w]++; if (!w) worst = Math.max(worst, dt);
       const r = applyGameAction(st, `u${i}`, act);
       if (r.error) throw new Error(`${r.error} ${JSON.stringify(act)}`);

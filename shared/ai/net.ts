@@ -120,7 +120,7 @@ export const encode = (s: Sim, me: number, o: Float32Array): void => {
   }
   for (let l = 0; l < 3; l++) {
     for (let i = 0; i < s.vis[l].length; i++) {
-      encodeCard(s, o, NG + (l * 4 + i) * NC, s.vis[l][i], me, me, false, false);
+      encodeCard(s, o, NG + (l * 4 + i) * NC, s.vis[l][i], me, me, false, s.fresh === l * 4 + i);
     }
   }
   for (let r = 0; r < s.n; r++) {

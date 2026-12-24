@@ -9,7 +9,7 @@ import type { OnlineGameAction } from "../../shared/game/actions";
 import { level1Cards, level2Cards, level3Cards, nobles } from "../../src/data/gameData";
 import type { Card, GemType, Gems } from "../../shared/types/game";
 import { calculatePlayerPoints, countGemBonuses } from "../../shared/game/selectors";
-import { HeuristicAgent } from "../../shared/ai/heuristicAgent";
+import { loadAgent } from "../../shared/ai";
 
 const G: GemType[] = ["diamond", "sapphire", "emerald", "ruby", "onyx", "gold"];
 const all = [...level1Cards, ...level2Cards, ...level3Cards];
@@ -64,7 +64,7 @@ for (let g = 0; g < games; g++) {
   const n = 2 + (g % 3);
   let st = createInitialGameState(Array.from({ length: n }, (_, i) => ({ userId: `u${i}`, name: `${i}` })), false, rng);
   out.push(`N ${n} ${LV.map((l) => [...st.visibleCards[l], ...st.cards[l]].map(id).join(",")).join(" ")} ${st.nobles.map((x) => nobles.findIndex((y) => y.id === x.id)).join(",")}`);
-  const h = new HeuristicAgent();
+  const h = await loadAgent("medium", n, { rng });
   const style = g % 4; // vary how greedy the random policy is so games reach every phase
   for (let ply = 0; ply < 400 && !st.isGameOver; ply++) {
     const pi = st.currentPlayer, u = `u${pi}`, me = st.players[pi];

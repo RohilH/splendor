@@ -115,6 +115,8 @@ pub struct Game {
     /// The player to act just reserved blind and must return a token before
     /// looking at the card (the TypeScript engine takes both in one action).
     pub blind: bool,
+    /// Board slot (level*4+index) refilled this turn, equally unseen until the turn ends.
+    pub fresh: u8,
 }
 
 pub const LV_START: [usize; 4] = [0, 40, 70, 90];
@@ -139,7 +141,7 @@ impl Game {
             bank: [c, c, c, c, c, 5],
             p: [Player { tok: [0; 6], bonus: [0; 5], pts: 0, ncards: 0, nnobles: 0, nres: 0, res: [NONE; 3], hid: [false; 3] }; 4],
             vis: [[NONE; 4]; 3], nvis: [4; 3], deck, dpos: [4; 3], dlen: [40, 30, 20],
-            nobles: [NONE; 5], nnob: nob.len() as u8, blind: false,
+            nobles: [NONE; 5], nnob: nob.len() as u8, blind: false, fresh: NONE,
         };
         for l in 0..3 { for i in 0..4 { g.vis[l][i] = deck[l][i]; } }
         g.nobles[..nob.len()].copy_from_slice(nob);
@@ -265,6 +267,7 @@ impl Game {
                 if a < A_RESDECK {
                     let (l, i) = ((a - A_RES) / 4, (a - A_RES) % 4);
                     card = self.vis[l][i]; hid = false;
+                    if self.dpos[l] < self.dlen[l] { self.fresh = (l * 4 + i) as u8; }
                     self.refill(l, i);
                 } else {
                     let l = a - A_RESDECK;
@@ -306,6 +309,7 @@ impl Game {
     fn end_turn(&mut self) {
         self.phase = Phase::Main;
         self.blind = false;
+        self.fresh = NONE;
         self.cur = (self.cur + 1) % self.n;
         if self.cur == 0 {
             self.round += 1;
@@ -344,7 +348,10 @@ impl Game {
                     pool[np] = c; np += 1; slots[ns] = (q, i); ns += 1;
                 }
             } }
+            let fresh = self.fresh != NONE && self.fresh as usize / 4 == l;
+            if fresh { pool[np] = self.vis[l][self.fresh as usize % 4]; np += 1; }
             rng.shuffle(&mut pool[..np]);
+            if fresh { np -= 1; self.vis[l][self.fresh as usize % 4] = pool[np]; }
             for s in 0..ns { np -= 1; self.p[slots[s].0].res[slots[s].1] = pool[np]; }
             for (j, i) in (self.dpos[l]..self.dlen[l]).enumerate() { self.deck[l][i as usize] = pool[j]; }
         }

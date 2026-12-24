@@ -122,7 +122,7 @@ pub fn encode(g: &Game, me: usize, o: &mut [i8]) {
     debug_assert_eq!(i, NG);
     for l in 0..3 { for s in 0..g.nvis[l] as usize {
         let a = NG + (l * 4 + s) * NC;
-        card_feats(g, &mut o[a..a + NC], g.vis[l][s], me, me, false, false);
+        card_feats(g, &mut o[a..a + NC], g.vis[l][s], me, me, false, g.fresh as usize == l * 4 + s);
     } }
     for r in 0..g.n {
         let q = (me + r) % g.n;
