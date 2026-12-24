@@ -9,10 +9,12 @@ const NO_BONUSES: Record<Suit, number> = { diamond: 0, sapphire: 0, emerald: 0, 
 
 /** Printed face. With `bonuses`, costs already covered by them are ticked off. */
 export const CardFace = memo(
-  ({ card, bonuses = NO_BONUSES, affordable }: { card: Card; bonuses?: Record<Suit, number>; affordable?: boolean }) => (
+  ({ card, bonuses = NO_BONUSES, affordable }: { card: Card; bonuses?: Record<Suit, number>; affordable?: boolean }) => {
+    const costs = SUITS.filter((gem) => (card.cost[gem] ?? 0) > 0);
+    return (
     <span className={`face suit-${card.gem} ${affordable ? "is-affordable" : ""}`}>
       <span className="face-art">
-        <CardScene card={card} />
+        <CardScene card={card} compact={costs.length === 4} />
         {card.points > 0 && <span className="face-points">{card.points}</span>}
         <span className="face-gem">
           <Gem gem={card.gem} />
@@ -24,13 +26,14 @@ export const CardFace = memo(
         )}
       </span>
       <span className="face-cost">
-        {SUITS.filter((gem) => (card.cost[gem] ?? 0) > 0).map((gem) => {
+        {costs.map((gem) => {
           const net = Math.max(0, (card.cost[gem] ?? 0) - bonuses[gem]);
           return <Pip key={gem} gem={gem} value={net > 0 ? net : "✓"} className={net > 0 ? "" : "is-covered"} />;
         })}
       </span>
     </span>
-  ),
+    );
+  },
 );
 CardFace.displayName = "CardFace";
 

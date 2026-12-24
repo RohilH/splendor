@@ -1,7 +1,4 @@
 {
-  "name": "Fivestone",
-  "short_name": "Fivestone",
-  "description": "A gem trading game for 2 to 4 players.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

@@ -1,4 +1,5 @@
 import { memo, type ReactNode } from "react";
+import { level1Cards, level2Cards, level3Cards } from "../data/gameData";
 import type { Card } from "../types/game";
 
 type Suit = Card["gem"];
@@ -520,6 +521,13 @@ const onyx = (scene: Scene, r: R, [high, low, sun]: Sky): ReactNode => {
 
 const SCENES: Record<Suit, (scene: Scene, r: R, sky: Sky) => ReactNode> = { diamond, sapphire, emerald, ruby, onyx };
 
+/** Deals the looks out in turn within each suit and level, so repeats are rare. */
+const LOOKS = new Map<number, number>(
+  [level1Cards, level2Cards, level3Cards].flatMap((deck) =>
+    deck.map((card, index) => [cardSeed(card), deck.slice(0, index).filter((other) => other.gem === card.gem).length] as const),
+  ),
+);
+
 /**
  * An original poster landscape: the suit sets the place, the level what stands
  * in it. Two motifs, three skies, two directions and two framings make cards of
@@ -528,11 +536,11 @@ const SCENES: Record<Suit, (scene: Scene, r: R, sky: Sky) => ReactNode> = { diam
  */
 export const CardScene = memo(({ card, className, compact }: { card: Card; className?: string; compact?: boolean }) => {
   const seed = cardSeed(card);
-  const pick = seed % 12;
-  const flip = pick % 2 === 1 ? -1 : 1;
-  const scene: Scene = `${card.level}${pick % 4 < 2 ? "a" : "b"}`;
-  const sky = SKIES[card.gem][pick % 3];
-  const zoom = !compact && Math.floor(seed / 12) % 2 === 1 ? 1.16 : 1;
+  const look = LOOKS.get(seed) ?? seed % 12;
+  const flip = look % 4 < 2 ? 1 : -1;
+  const scene: Scene = `${card.level}${look % 2 === 0 ? "a" : "b"}`;
+  const sky = SKIES[card.gem][look % 3];
+  const zoom = !compact && look % 4 > 1 ? 1.14 : 1;
   return (
     <svg className={className} viewBox="0 0 120 120" preserveAspectRatio={`xMidY${compact ? "Mid" : "Max"} slice`} aria-hidden="true">
       <g transform={`translate(60 120) scale(${flip * zoom} ${zoom}) translate(-60 -120)`}>{SCENES[card.gem](scene, seeded(seed), sky)}</g>

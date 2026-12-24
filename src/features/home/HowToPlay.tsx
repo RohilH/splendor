@@ -63,6 +63,6 @@ export const HowToPlay = ({ onClose }: { onClose: () => void }) => (
         whoever bought fewer cards.
       </Step>
     </ol>
-    <p className="muted">You do one thing per turn: take, buy or reserve. A gold outline marks cards you can afford.</p>
+    <p className="muted">You do one thing per turn: take, buy or reserve. A tick and a gold price strip mark cards you can afford.</p>
   </Sheet>
 );

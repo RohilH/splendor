@@ -349,7 +349,7 @@ const GameTable = ({
                 aria-label={count === 0 ? `Level ${level} deck, empty` : `Level ${level} deck, ${count} left. Reserve the top card.`}
                 onClick={() => setOpen({ sheet: "card", spot: { from: "deck", level } })}
               >
-                {count > 0 && <CardBack level={level} count={count} />}
+                {count > 0 ? <CardBack level={level} count={count} /> : <span className="slot-empty">Empty</span>}
               </button>,
               ...[0, 1, 2, 3].map((index) => {
                 const card = cards[index];
