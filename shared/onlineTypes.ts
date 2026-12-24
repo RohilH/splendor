@@ -51,7 +51,7 @@ export interface GamePublicState {
   winners: number[];
   /** The game ended because nobody could ever move again. */
   stalemate?: boolean;
-  /** Most recent entries, oldest first. */
+  /** Every move of the game, oldest first. */
   log: GameLogEntry[];
   availableNobles: Noble[];
   showNobleSelection: boolean;

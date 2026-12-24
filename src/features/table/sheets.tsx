@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { memo, useState, type ReactNode } from "react";
 import { Gem, GEM_LABEL, Pip } from "../../art/gems";
 import { Icon } from "../../art/icons";
 import { patronOf } from "../../art/patrons";
@@ -342,8 +342,9 @@ export const PlayerSheet = ({ player, note, onClose }: { player: OnlinePlayer; n
   );
 };
 
-export const LogList = ({ game, limit }: { game: GamePublicState; limit?: number }) => {
-  const entries = [...game.log].reverse().slice(0, limit);
+/** Every move so far, newest first. */
+export const LogList = memo(({ game }: { game: GamePublicState }) => {
+  const entries = [...game.log].reverse();
   return entries.length === 0 ? (
     <p className="muted">Moves will show up here.</p>
   ) : (
@@ -355,4 +356,5 @@ export const LogList = ({ game, limit }: { game: GamePublicState; limit?: number
       ))}
     </ol>
   );
-};
+});
+LogList.displayName = "LogList";

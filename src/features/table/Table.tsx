@@ -268,7 +268,7 @@ const GameTable = ({
         </p>
       </div>
 
-      <button type="button" className="icon-button area-log" aria-label="Recent moves" onClick={() => setOpen({ sheet: "log" })}>
+      <button type="button" className="icon-button area-log" aria-label="All moves" onClick={() => setOpen({ sheet: "log" })}>
         <Icon name="log" />
       </button>
 
@@ -512,9 +512,11 @@ const GameTable = ({
 
       </div>
 
-      <aside className="area-feed feed" aria-label="Recent moves">
-        <h2>Recent moves</h2>
-        <LogList game={game} limit={14} />
+      <aside className="area-feed feed" aria-label="All moves">
+        <h2>All moves</h2>
+        <div className="feed-scroll" tabIndex={0} role="group" aria-label="List of moves, newest first">
+          <LogList game={game} />
+        </div>
       </aside>
 
       {banner && <div className="table-banner">{banner}</div>}
@@ -560,7 +562,7 @@ const GameTable = ({
       )}
       {nobleShown && <NobleSheet noble={nobleShown} player={me} onClose={close} />}
       {open?.sheet === "log" && (
-        <Sheet title="Recent moves" onClose={close}>
+        <Sheet title="All moves" onClose={close}>
           <LogList game={game} />
         </Sheet>
       )}
