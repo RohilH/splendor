@@ -52,6 +52,8 @@ export interface TableProps {
   busy?: boolean;
   onAction: (action: OnlineGameAction) => string | undefined;
   secondsLeft?: number | null;
+  /** Set when a computer is playing for the viewer; hands the seat back. */
+  onResume?: () => void;
   banner?: ReactNode;
   menuItems: ReactNode;
   resultActions: ReactNode;
@@ -82,6 +84,7 @@ export const Table = ({
   busy,
   onAction,
   secondsLeft,
+  onResume,
   banner,
   menuItems,
   resultActions,
@@ -219,6 +222,7 @@ export const Table = ({
         : `${me.name}'s turn`
       : `${active.name} ${doing}`;
 
+  const timed = typeof secondsLeft === "number" && !game.isGameOver;
   const nobleShown = open?.sheet === "noble" ? game.nobles.find((noble) => noble.id === open.id) : undefined;
 
   return (
@@ -230,15 +234,15 @@ export const Table = ({
 
       <div className="area-status status" key={`${game.currentPlayer}-${game.isGameOver}`}>
         <p className="status-turn">
-          <span className="status-text">{status}</span>
-          {activeIsBot && !game.isGameOver && (
+          <span className="status-text">{timed && !myTurn && !choosing ? active.name : status}</span>
+          {(activeIsBot || (timed && !myTurn && !choosing)) && !game.isGameOver && (
             <span className="thinking" aria-hidden="true">
               <i />
               <i />
               <i />
             </span>
           )}
-          {typeof secondsLeft === "number" && (
+          {timed && (
             <span className={`timer ${secondsLeft <= 10 ? "is-low" : ""}`} role="timer" aria-label={`${secondsLeft} seconds left`}>
               {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}
             </span>
@@ -279,15 +283,13 @@ export const Table = ({
                 aria-label={`${player.name}${notes ? `, ${notes}` : ""}: ${plural(pointsOf(player), "point")}, ${plural(tokens, "token")}, ${player.reservedCards.length} reserved. Show holdings.`}
                 onClick={() => setOpen({ sheet: "player", index })}
               >
-                <span className="rival-name">
-                  <b>{player.name}</b>
-                  <SeatBadge seat={seat} />
-                </span>
+                <b className="rival-name">{player.name}</b>
                 <span className="points" key={pointsOf(player)}>
                   {pointsOf(player)}
                 </span>
                 <BonusStrip player={player} />
                 <span className="rival-counts" aria-hidden="true">
+                  <SeatBadge seat={seat} />
                   <span className={tokens >= MAX_TOKENS ? "is-full" : ""}>
                     <i className="dot" />
                     {tokens}
@@ -416,6 +418,7 @@ export const Table = ({
         <Holdings player={me} staged={staged} anchors />
       </section>
 
+      <div className="dock">
       <ul className="area-reserve reserve" aria-label="Reserved cards" data-anchor="me:reserve">
         {Array.from({ length: MAX_RESERVED }, (_, index) => {
           const card = me.reservedCards[index];
@@ -458,6 +461,13 @@ export const Table = ({
           <button type="button" className="button button-primary" onClick={() => setShowResults(true)}>
             <Icon name="crown" /> Results
           </button>
+        ) : onResume ? (
+          <button type="button" className="button button-primary resume" onClick={onResume}>
+            <span>
+              Take back control
+              <small>A computer is playing for you</small>
+            </span>
+          </button>
         ) : message ? (
           <p className="hint hint-message" key={message.id} role="status">
             {message.text}
@@ -468,14 +478,14 @@ export const Table = ({
           </button>
         ) : (
           <p className="hint">
-            {busy
-              ? "Sending your move…"
-              : myTurn
-                ? "Take tokens, or tap a card to buy or reserve."
-                : `Waiting for ${active.name}…`}
+            {!myTurn
+              ? `Waiting for ${active.name}…`
+              : busy
+                ? "Sending your move…"
+                : "Take tokens, or tap a card to buy or reserve."}
           </p>
         )}
-        {stagedCount > 0 && !message && !game.isGameOver && (
+        {stagedCount > 0 && !message && !onResume && !game.isGameOver && (
           <div className="staging">
             <span className="staged-gems">
               {TOKENS.flatMap((gem) =>
@@ -494,6 +504,8 @@ export const Table = ({
             </button>
           </div>
         )}
+      </div>
+
       </div>
 
       <aside className="area-feed feed" aria-label="Recent moves">

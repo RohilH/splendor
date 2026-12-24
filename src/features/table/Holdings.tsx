@@ -34,10 +34,9 @@ export const Holdings = ({
             )}
             <span className={`tokens ${tokens + extra === 0 ? "is-zero" : ""}`} aria-hidden="true">
               <Gem gem={gem} />
-              <b key={tokens} className={tokens > 0 ? "pop" : ""}>
-                {tokens}
+              <b key={tokens + extra} className={`${tokens + extra > 0 ? "pop" : ""} ${extra > 0 ? "is-staged" : ""}`}>
+                {tokens + extra}
               </b>
-              {extra > 0 && <i>+{extra}</i>}
             </span>
           </li>
         );

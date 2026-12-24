@@ -154,11 +154,11 @@ export const patronOf = (id: string): { name: string; title: string } => LOOKS[i
 export const Portrait = memo(({ id, className }: { id: string; className?: string }) => {
   const look = LOOKS[id] ?? FALLBACK;
   return (
-    <svg className={className} viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect x="-60" y="-60" width="220" height="220" fill={look.bg} />
+    <svg className={className} viewBox="8 6 84 84" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+      <rect x="-150" y="-60" width="400" height="300" fill={look.bg} />
       <circle cx="50" cy="44" r="38" fill={look.halo} />
       {look.back}
-      <path d="M14 130V92C14 78 30 72 50 72S86 78 86 92V130Z" fill={look.coat} />
+      <path d="M14 130V92C14 78 30 72 50 72S86 78 86 92V200H14Z" fill={look.coat} />
       <path d="M36 73 50 92 64 73 58 71H42Z" fill={look.trim} />
       <path d="M43 58H57V74L50 82 43 74Z" fill={look.shade} />
       <path d="M32 40C32 24 68 24 68 40V46C68 58 58 66 50 66S32 58 32 46Z" fill={look.skin} />

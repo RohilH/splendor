@@ -50,7 +50,7 @@ export const OnlineTable = () => {
 
   const seated = game.players.map((player) => room.players.find((other) => other.userId === player.userId));
   const isHost = room.hostUserId === user.id;
-  const away = seated[viewer]?.autoplay && !game.isGameOver;
+  const away = !!seated[viewer]?.autoplay && !game.isGameOver;
 
   return (
     <>
@@ -60,26 +60,20 @@ export const OnlineTable = () => {
         personal
         seats={seated.map((player) => ({
           bot: player?.bot,
-          note: !player || player.autoplay ? "Autoplay" : player.connected ? undefined : "Away",
+          note: !player || player.autoplay ? "Auto" : player.connected ? undefined : "Away",
         }))}
         busy={busy || !connected || away}
         onAction={(action) => {
           online().sendGameAction(action);
           return undefined;
         }}
+        onResume={away ? () => online().resumeControl() : undefined}
         secondsLeft={secondsLeft}
         banner={
           !connected ? (
             <ConnectionNotice />
           ) : error ? (
             <ErrorNotice />
-          ) : away ? (
-            <div className="autoplay" role="status">
-              <span>A computer is playing your turns.</span>
-              <button type="button" className="button button-primary" onClick={() => online().resumeControl()}>
-                Take back control
-              </button>
-            </div>
           ) : undefined
         }
         menuItems={

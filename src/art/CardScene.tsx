@@ -324,10 +324,13 @@ const SCENES: Record<Suit, (level: number, r: R) => ReactNode> = { diamond, sapp
 /** An original poster landscape: the suit sets the place, the level what stands in it. */
 export const CardScene = memo(({ card, className }: { card: Card; className?: string }) => {
   const seed = cardSeed(card);
-  const flip = seed % 2 === 1;
+  const flip = seed % 2 === 1 ? -1 : 1;
+  // Three framings per scene keep neighbours of one suit from looking identical.
+  const zoom = [1, 1.16, 1.34][Math.floor(seed / 2) % 3];
+  const shift = 60 + ([0, 9, -9][Math.floor(seed / 6) % 3] * (zoom - 1)) / 0.34;
   return (
     <svg className={className} viewBox="0 0 120 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <g transform={flip ? "matrix(-1 0 0 1 120 0)" : undefined}>{SCENES[card.gem](card.level, seeded(seed))}</g>
+      <g transform={`translate(${n(shift)} 120) scale(${flip * zoom} ${zoom}) translate(-60 -118)`}>{SCENES[card.gem](card.level, seeded(seed))}</g>
     </svg>
   );
 });

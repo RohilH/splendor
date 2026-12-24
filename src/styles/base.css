@@ -368,6 +368,7 @@ svg {
   margin-right: -10px;
 }
 .sheet-body {
+  position: relative;
   overflow-y: auto;
   overscroll-behavior: contain;
   min-height: 0;

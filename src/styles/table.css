@@ -22,7 +22,7 @@
     "board board board" minmax(0, 1fr)
     "bank bank bank" auto
     "me me me" auto
-    "reserve actions actions" auto
+    "dock dock dock" auto
     / 44px minmax(0, 1fr) 44px;
 }
 .area-menu { grid-area: menu; }
@@ -36,6 +36,12 @@
 .area-reserve { grid-area: reserve; }
 .area-actions { grid-area: actions; }
 .area-feed { display: none; }
+.dock {
+  grid-area: dock;
+  display: flex;
+  gap: var(--gap);
+  min-width: 0;
+}
 
 /* Status */
 .status {
@@ -57,6 +63,7 @@
   min-width: 0;
 }
 .status-text {
+  line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -164,9 +171,9 @@
 }
 .rival {
   display: grid;
-  grid-template: "name points" auto "strip counts" auto / minmax(0, 1fr) auto;
+  grid-template: "name points" auto "strip points" auto "counts counts" auto / minmax(0, 1fr) auto;
   align-items: center;
-  gap: 3px 6px;
+  gap: 4px 6px;
   width: 100%;
   height: 100%;
   padding: 5px 7px 6px;
@@ -180,21 +187,15 @@
 }
 .rival-name {
   grid-area: name;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  line-height: 1.2;
-}
-.rival-name b {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 0.875rem;
+  line-height: 1.15;
 }
 .rival .points {
   grid-area: points;
-  font-size: 1.375rem;
+  font-size: 1.75rem;
 }
 .bonus-strip {
   grid-area: strip;
@@ -202,20 +203,22 @@
   gap: 2px;
 }
 .bonus-strip .bonus {
-  width: 16px;
-  height: 18px;
-  font-size: 0.75rem;
+  width: 18px;
+  height: 17px;
+  font-size: 0.8125rem;
   border-radius: 3px;
 }
 .rival-counts {
   grid-area: counts;
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
+  height: 13px;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--muted);
 }
-.rival-counts span {
+.rival-counts > span {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -234,6 +237,25 @@
   border-radius: 50%;
   border: 2px solid currentColor;
 }
+/* Tight spots show strength as bars alone; the sheet and label spell it out. */
+.rival .level-badge {
+  font-size: 0;
+  gap: 0;
+}
+.players-4 .rival {
+  grid-template: "name points" auto "strip strip" auto "counts counts" auto / minmax(0, 1fr) auto;
+  gap: 3px 4px;
+}
+.players-4 .rival .points {
+  font-size: 1.25rem;
+}
+.players-4 .bonus-strip .bonus {
+  flex: 1;
+  width: auto;
+}
+.players-4 .rival-counts {
+  gap: 6px;
+}
 .rival-holdings {
   display: none;
 }
@@ -244,19 +266,6 @@
   color: #402c00;
   font-size: 0.6875rem;
   font-weight: 700;
-}
-/* Three rivals across a phone: bars carry the level, the word is in the sheet. */
-.players-4 .rival-counts span:nth-child(3) {
-  display: none;
-}
-.players-4 .rival .level-badge {
-  font-size: 0;
-  gap: 0;
-}
-.players-4 .rival .seat-note {
-  max-width: 34px;
-  overflow: hidden;
-  text-overflow: clip;
 }
 
 /* Nobles */
@@ -285,10 +294,23 @@
 .noble {
   position: relative;
   display: block;
+  container: noble / size;
   height: 48px;
   border-radius: 7px;
   overflow: hidden;
   background: var(--panel-up);
+}
+/* Short and wide: face on the left, needs on the right. */
+@container noble (min-aspect-ratio: 19/10) {
+  .noble-portrait {
+    width: 96%;
+    transform: translateX(-24%);
+  }
+  .noble-needs {
+    inset: 0 0 0 auto !important;
+    align-items: center;
+    padding: 0 4px !important;
+  }
 }
 .noble-portrait {
   position: absolute;
@@ -336,7 +358,7 @@
 }
 .board-grid {
   --g: 5px;
-  --ratio: 1.5;
+  --ratio: 1.72;
   /* Deck column is a little over half a card wide. */
   --cw: min(calc((100cqw - 4 * var(--g)) / 4.56), calc((100cqh - 2 * var(--g)) / 3 / 1.12));
   --ch: min(calc((100cqh - 2 * var(--g)) / 3), calc(var(--cw) * var(--ratio)));
@@ -429,22 +451,26 @@
 }
 .face-cost {
   flex: none;
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  justify-content: space-evenly;
-  padding: 2cqw 1cqw 2.5cqw;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 4cqw;
+  padding: 2cqw 0 2.5cqw;
 }
 .face-cost .pip {
-  width: clamp(18px, 33cqw, 30px);
+  width: 34cqw;
 }
-/* A lone or paired cost needs one row only. */
-.face-cost .pip:only-child {
-  grid-column: 1 / -1;
+/* Three costs share one row; four make a two by two block. */
+@container face (max-width: 95.9px) {
+  .face-cost .pip:first-child:nth-last-child(3),
+  .face-cost .pip:first-child:nth-last-child(3) ~ .pip {
+    width: 30cqw;
+    margin-inline: -1.8cqw;
+  }
 }
 @container face (min-width: 96px) {
   .face-cost {
-    display: flex;
-    justify-content: center;
+    flex-wrap: nowrap;
     gap: 1.5cqw;
     padding: 3cqw 2cqw 3.5cqw;
   }
@@ -658,15 +684,8 @@
 .holding .tokens.is-zero {
   opacity: 0.45;
 }
-.holding .tokens i {
-  position: absolute;
-  top: -7px;
-  right: -2px;
-  padding: 2px 4px;
-  border-radius: 5px;
-  background: var(--gold);
-  color: var(--gold-ink);
-  font: 800 0.75rem/1.1 var(--display);
+.holding .is-staged {
+  color: var(--gold);
 }
 
 /* Reserved cards and actions */
@@ -720,6 +739,14 @@
 }
 .actions > .button {
   width: 100%;
+}
+.resume span {
+  display: grid;
+  line-height: 1.15;
+}
+.resume small {
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 .hint {
   flex: 1;
@@ -777,18 +804,6 @@
   transform: translateX(-50%);
   filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.5));
 }
-.autoplay {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px 8px 8px 14px;
-  border-radius: 12px;
-  background: var(--paper);
-  color: var(--paper-ink);
-  font-weight: 600;
-  line-height: 1.2;
-}
 .flyers {
   position: fixed;
   inset: 0;
@@ -836,6 +851,31 @@
   100% { opacity: 0; transform: translateY(-20px); visibility: hidden; }
 }
 
+/* The narrowest phones */
+@media (max-width: 350px) {
+  .noble-needs .pip {
+    width: 18px;
+  }
+  .holding .tokens .gem {
+    width: 18px;
+  }
+  .holding .tokens b {
+    font-size: 1rem;
+  }
+  .reserve li {
+    width: 34px;
+  }
+  .staged-gems button {
+    width: 22px;
+  }
+  .staged-gems .gem {
+    width: 22px;
+  }
+  .staging .button {
+    padding: 0 12px;
+  }
+}
+
 /* Landscape */
 @media (orientation: landscape) {
   .table {
@@ -855,6 +895,9 @@
   .area-log {
     width: 100%;
   }
+  .dock {
+    display: contents;
+  }
   .status {
     text-align: left;
   }
@@ -873,23 +916,18 @@
     align-content: space-evenly;
     padding: 4px 7px;
   }
-  .rival-name {
-    flex-wrap: wrap;
-    gap: 0 5px;
+  .rival .points,
+  .players-4 .rival .points {
+    font-size: 1.5rem;
   }
-  .rival .level-badge,
-  .players-4 .rival .level-badge {
-    font-size: 0.6875rem;
-    gap: 4px;
+  .bonus-strip .bonus {
+    flex: 1;
+    width: auto;
+    height: 20px;
   }
-  .rival-counts {
-    gap: 9px;
-  }
-  .players-4 .rival-counts span:nth-child(3) {
-    display: inline-flex;
-  }
-  .players-4 .rival .seat-note {
-    max-width: none;
+  .rival-counts,
+  .players-4 .rival-counts {
+    gap: 5px;
   }
   .nobles {
     flex-direction: column;
@@ -906,6 +944,10 @@
   }
   .noble-needs .pip {
     width: 18px;
+  }
+  .noble-portrait {
+    transform: scale(1.2);
+    transform-origin: top;
   }
   .bank {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -946,11 +988,11 @@
   }
   .holding .tokens {
     flex-direction: column;
-    height: 32px;
+    height: 35px;
     gap: 0;
   }
   .holding .tokens .gem {
-    width: 17px;
+    width: 16px;
   }
   .holding .tokens b {
     font-size: 0.9375rem;
@@ -1001,17 +1043,14 @@
   .staged-gems .gem {
     width: 26px;
   }
-  .bonus-strip .bonus {
-    width: 20px;
-  }
 }
 
 /* Tablets and desktops in landscape: room for full rival holdings. */
 @media (orientation: landscape) and (min-height: 600px) {
   .table {
     --gap: 12px;
-    --left: 208px;
-    --right: 268px;
+    --left: 204px;
+    --right: 252px;
     padding: 14px;
     grid-template:
       "menu log nobles board status" 52px
@@ -1037,22 +1076,23 @@
   .rivals li {
     flex: 0 1 auto;
   }
-  .rival {
-    grid-template: "name points" auto "holdings holdings" auto "counts counts" auto / minmax(0, 1fr) auto;
-    gap: 8px;
+  .rival,
+  .players-4 .rival {
+    grid-template: "name points" auto "counts points" auto "holdings holdings" auto / minmax(0, 1fr) auto;
+    gap: 5px 8px;
     padding: 10px 12px 12px;
     border-radius: 12px;
   }
-  .rival-name b {
+  .rival-name {
     font-size: 1.0625rem;
-    width: 100%;
   }
-  .rival .level-badge,
-  .players-4 .rival .level-badge {
+  .rival .level-badge {
     font-size: 0.8125rem;
+    gap: 5px;
   }
-  .rival .points {
-    font-size: 2rem;
+  .rival .points,
+  .players-4 .rival .points {
+    font-size: 2.25rem;
   }
   .rival .bonus-strip {
     display: none;
@@ -1064,9 +1104,12 @@
   .rival-holdings .holding {
     background: var(--deep);
   }
-  .rival-counts {
-    font-size: 0.875rem;
-    gap: 14px;
+  .rival-counts,
+  .players-4 .rival-counts {
+    height: 18px;
+    margin-bottom: 4px;
+    font-size: 0.8125rem;
+    gap: 10px;
   }
   .rival-counts .icon {
     width: 14px;
@@ -1091,7 +1134,10 @@
   }
   .board-grid {
     --g: 10px;
-    --ratio: 1.42;
+    --ratio: 1.66;
+  }
+  .board {
+    align-items: start;
   }
   .bank {
     gap: 6px;
@@ -1165,7 +1211,13 @@
     height: 112px;
   }
   .reserve .face-cost {
-    display: grid;
+    display: flex;
+    justify-content: center;
+    gap: 1px;
+  }
+  .reserve .face-cost .pip.pip.pip {
+    width: 24cqw;
+    margin-inline: 0;
   }
   .reserve .face-gem {
     top: 3px;
@@ -1204,7 +1256,7 @@
     padding: 12px 14px;
     border-radius: 12px;
     background: rgb(12 26 32 / 0.6);
-    container-type: size;
+    mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
   }
   .feed h2 {
     font-size: 1rem;
@@ -1215,18 +1267,13 @@
     font-size: 0.875rem;
   }
 }
-@container (max-height: 40px) {
-  .feed > * {
-    visibility: hidden;
-  }
-}
 
 /* iPad-like shapes: nobles go over the cards so the cards can be wide. */
-@media (orientation: landscape) and (min-height: 600px) and (max-aspect-ratio: 3/2) {
+@media (orientation: landscape) and (min-height: 600px) and (max-aspect-ratio: 17/10) {
   .table {
     grid-template:
       "menu log nobles status" 52px
-      "rivals rivals nobles bank" auto
+      "rivals rivals nobles bank" calc(104px - 52px - var(--gap))
       "rivals rivals board bank" auto
       "rivals rivals board me" auto
       "rivals rivals board reserve" auto
@@ -1246,22 +1293,22 @@
 }
 @media (orientation: landscape) and (min-width: 1180px) and (min-height: 600px) {
   .table {
-    --left: 240px;
-    --right: 300px;
+    --left: 224px;
+    --right: 264px;
   }
 }
 @media (orientation: landscape) and (min-width: 1400px) and (min-height: 800px) {
   .table {
     --gap: 16px;
-    --left: 272px;
-    --right: 336px;
+    --left: 256px;
+    --right: 304px;
     padding: 18px;
   }
   .nobles {
-    width: 116px;
+    min-width: 116px;
   }
   .nobles li {
-    flex-basis: 140px;
+    flex-basis: 132px;
   }
   .noble-needs .pip {
     width: 34px;
@@ -1294,11 +1341,11 @@
 }
 @media (orientation: landscape) and (min-width: 1700px) and (min-height: 950px) {
   .table {
-    --left: 330px;
-    --right: 400px;
+    --left: 304px;
+    --right: 352px;
   }
   .nobles {
-    width: 144px;
+    min-width: 136px;
   }
   .nobles li {
     flex-basis: 172px;
@@ -1306,10 +1353,7 @@
   .noble-needs .pip {
     width: 42px;
   }
-  .rival .level-badge,
-  .players-4 .rival .level-badge {
-    font-size: 0.9375rem;
-  }
+
   .bank-token {
     height: 92px;
   }
@@ -1367,8 +1411,8 @@
   .reserve .face-gem {
     width: 28px;
   }
-  .players-4 .bonus-strip .bonus {
-    width: 15px;
+  .bonus-strip .bonus {
+    height: 19px;
   }
 }
 @media (orientation: portrait) and (min-width: 600px) and (min-height: 760px) {
@@ -1383,19 +1427,20 @@
   .status-line {
     font-size: 0.9375rem;
   }
-  .rival {
-    grid-template: "name points" auto "holdings holdings" auto "counts counts" auto / minmax(0, 1fr) auto;
+  .rival,
+  .players-4 .rival {
+    grid-template: "name points" auto "counts points" auto "holdings holdings" auto / minmax(0, 1fr) auto;
+    gap: 5px 8px;
   }
-  .players-4 .rival .level-badge {
+  .rival .points,
+  .players-4 .rival .points {
+    font-size: 2rem;
+  }
+  .rival .level-badge {
     font-size: 0.8125rem;
     gap: 5px;
   }
-  .players-4 .rival .seat-note,
-  .players-4 .rival-counts span:nth-child(3) {
-    max-width: none;
-    display: inline-flex;
-  }
-  .rival-name b {
+  .rival-name {
     font-size: 1.0625rem;
   }
   .rival .bonus-strip {
@@ -1418,6 +1463,8 @@
     font-size: 0.9375rem;
   }
   .rival-counts {
+    height: 16px;
+    margin-bottom: 3px;
     font-size: 0.8125rem;
   }
   .nobles li {
@@ -1767,6 +1814,7 @@
 }
 .score-name small {
   display: flex;
+  white-space: nowrap;
   gap: 10px;
   color: var(--muted);
   font-weight: 600;
@@ -1787,6 +1835,20 @@
 }
 .is-winner .level-bars .on {
   background: #a56a00;
+}
+@media (max-height: 500px) {
+  .results .sheet-head h2 {
+    font-size: 1.625rem;
+  }
+  .scores {
+    margin-top: 2px;
+    border-spacing: 0 3px;
+  }
+  .scores th,
+  .scores td {
+    padding-block: 2px;
+    line-height: 1.2;
+  }
 }
 .shower {
   position: fixed;

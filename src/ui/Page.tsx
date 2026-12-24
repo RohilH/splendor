@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
+import { CardScene } from "../art/CardScene";
 import { Icon } from "../art/icons";
+import { level2Cards, level3Cards } from "../data/gameData";
+
+const ART = [level3Cards[18], level2Cards[8]];
 
 /** Scrollable page with a back button, used by everything except home and the table. */
 export const Page = ({
@@ -18,6 +22,11 @@ export const Page = ({
   footer?: ReactNode;
 }) => (
   <div className="page">
+    <div className="page-art" aria-hidden="true">
+      {ART.map((card, i) => (
+        <CardScene key={i} card={card} />
+      ))}
+    </div>
     <header className="page-head">
       <button type="button" className="icon-button" aria-label={backLabel} onClick={onBack}>
         <Icon name="back" />
