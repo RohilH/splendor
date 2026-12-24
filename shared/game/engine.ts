@@ -27,6 +27,8 @@ interface GameServerState {
   isGameOver: boolean;
   winner: number | null;
   winners: number[];
+  /** Set when the game ended because nobody could ever move again. */
+  stalemate?: boolean;
   log: GameLogEntry[];
   availableNobles: Noble[];
   showNobleSelection: boolean;
@@ -179,39 +181,63 @@ const claimNoble = (
   });
 };
 
+/** Ties go to whoever bought the fewest cards; if that ties too, the win is shared. */
+const finishGame = (state: GameServerState): void => {
+  const table = state.players.map((player, index) => ({
+    index,
+    points: calculatePlayerPoints(player),
+    cards: player.purchasedCards.length,
+  }));
+  const highest = Math.max(...table.map((entry) => entry.points));
+  const leaders = table.filter((entry) => entry.points === highest);
+  const fewestCards = Math.min(...leaders.map((entry) => entry.cards));
+  state.winners = leaders
+    .filter((entry) => entry.cards === fewestCards)
+    .map((entry) => entry.index);
+  state.winner = state.winners[0];
+  state.isGameOver = true;
+};
+
+const goldNeededFor = (player: OnlinePlayer, card: Card): number =>
+  Object.entries(card.cost).reduce((gold, [gem, required]) => {
+    const bonuses = player.purchasedCards.filter((c) => c.gem === gem).length;
+    return gold + Math.max(0, (required || 0) - bonuses - player.gems[gem as GemType]);
+  }, 0);
+
+/**
+ * True when no player can take, reserve or buy anything. Passing changes
+ * nothing, so the position is permanent and the game would never end.
+ */
+const isStalemate = (state: GameServerState): boolean => {
+  if (GEM_TYPES.some((gem) => gem !== "gold" && state.gems[gem] > 0)) return false;
+  const visible = Object.values(state.visibleCards).flat();
+  const cardsLeft =
+    visible.length + Object.values(state.cards).flat().length > 0;
+  return state.players.every(
+    (player) =>
+      !(cardsLeft && player.reservedCards.length < MAX_RESERVED_CARDS) &&
+      ![...visible, ...player.reservedCards].some(
+        (card) => state.debugMode || goldNeededFor(player, card) <= player.gems.gold
+      )
+  );
+};
+
 const completeEndTurn = (state: GameServerState): void => {
   const nextPlayer = (state.currentPlayer + 1) % state.players.length;
   state.availableNobles = [];
   state.showNobleSelection = false;
   state.pendingNobleSelectionPlayerId = null;
-
-  if (nextPlayer === 0) {
-    const pointTable = state.players.map((player, index) => ({
-      index,
-      points: calculatePlayerPoints(player),
-    }));
-    const highest = Math.max(...pointTable.map((entry) => entry.points));
-
-    if (highest >= WINNING_POINTS) {
-      // Ties go to whoever bought the fewest cards; if that ties too, the win
-      // is shared.
-      const leaders = pointTable.filter((entry) => entry.points === highest);
-      const fewestCards = Math.min(
-        ...leaders.map(({ index }) => state.players[index].purchasedCards.length)
-      );
-      state.winners = leaders
-        .map(({ index }) => index)
-        .filter(
-          (index) => state.players[index].purchasedCards.length === fewestCards
-        );
-      state.isGameOver = true;
-      state.winner = state.winners[0];
-      state.currentPlayer = nextPlayer;
-      return;
-    }
-  }
-
   state.currentPlayer = nextPlayer;
+
+  const goalReached = state.players.some(
+    (player) => calculatePlayerPoints(player) >= WINNING_POINTS
+  );
+  if (nextPlayer === 0 && goalReached) {
+    finishGame(state);
+  } else if (isStalemate(state)) {
+    state.stalemate = true;
+    finishGame(state);
+  }
 };
 
 const resolveNoblesAndTurn = (state: GameServerState, playerIndex: number): void => {
@@ -683,6 +709,7 @@ export const toPublicGameState = (
   isGameOver: state.isGameOver,
   winner: state.winner,
   winners: state.winners,
+  stalemate: state.stalemate,
   log: state.log,
   availableNobles: state.availableNobles,
   showNobleSelection: state.showNobleSelection,

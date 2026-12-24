@@ -49,6 +49,8 @@ export interface GamePublicState {
   winner: number | null;
   /** Everyone sharing the win; more than one only on an unbreakable tie. */
   winners: number[];
+  /** The game ended because nobody could ever move again. */
+  stalemate?: boolean;
   /** Most recent entries, oldest first. */
   log: GameLogEntry[];
   availableNobles: Noble[];

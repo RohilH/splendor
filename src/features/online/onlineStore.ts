@@ -10,7 +10,7 @@ import type {
 } from "../../../shared/onlineTypes";
 import { useOnlineSessionStore } from "../../store/onlineSessionStore";
 
-/** The store API agreed in docs/dev/overnight-contracts.md. */
+/** What the online screens need from the store; the mock store matches it. */
 export interface OnlineSessionApi {
   user: { id: string; username: string } | null;
   status: "disconnected" | "connecting" | "connected";

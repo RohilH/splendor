@@ -152,3 +152,37 @@ it("a new game never shares its bank with another game", () => {
   state.gems.ruby = 0;
   expect(newGame().gems.ruby).toBe(4);
 });
+
+describe("a position nobody can ever leave", () => {
+  const dear: Card = { level: 3, gem: "ruby", points: 5, cost: { ruby: 7, onyx: 7 } };
+  const locked = (): GameServerState => {
+    const state = newGame();
+    state.gems = { diamond: 0, sapphire: 0, emerald: 0, ruby: 0, onyx: 0, gold: 5 };
+    state.visibleCards = { level1: [dear], level2: [dear], level3: [dear] };
+    state.players.forEach((player) => {
+      player.gems = { diamond: 2, sapphire: 2, emerald: 2, ruby: 2, onyx: 2, gold: 0 };
+      player.reservedCards = [dear, dear, dear];
+    });
+    state.players[1].purchasedCards = [pointCard(3)];
+    return state;
+  };
+  const pass = (state: GameServerState) => applyGameAction(state, "a", { type: "end_turn" }).state;
+
+  it("ends the game and the highest score wins", () => {
+    const state = pass(locked());
+    expect(state).toMatchObject({ isGameOver: true, stalemate: true, winner: 1, winners: [1] });
+    expect(toPublicGameState(state).stalemate).toBe(true);
+  });
+
+  it.each<[string, (state: GameServerState) => void]>([
+    ["a token is left to take", (s) => { s.gems.ruby = 1; }],
+    ["somebody can still reserve", (s) => { s.players[0].reservedCards.pop(); }],
+    ["somebody can buy from the board", (s) => { s.visibleCards.level1 = [pointCard(0)]; }],
+    ["somebody can buy a reserved card", (s) => { s.players[1].reservedCards[0] = pointCard(0); }],
+    ["gold makes a card affordable", (s) => { s.players[1].gems.gold = 10; }],
+  ])("goes on while %s", (_, change) => {
+    const state = locked();
+    change(state);
+    expect(pass(state).isGameOver).toBe(false);
+  });
+});
