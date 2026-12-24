@@ -58,8 +58,8 @@ export const Results = ({ game, me, badges, actions, onClose }: ResultsProps) =>
         <thead>
           <tr>
             <th scope="col">Player</th>
-            <th scope="col">Cards</th>
-            <th scope="col">Nobles</th>
+            <th scope="col">From cards</th>
+            <th scope="col">From nobles</th>
             <th scope="col">Total</th>
           </tr>
         </thead>

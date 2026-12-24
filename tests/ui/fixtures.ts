@@ -105,12 +105,23 @@ export const scenes = () => {
   const late = crowd(
     playOut(4, 5, (s) => turnOf(0)(s) && s.players.some((p) => p.purchasedCards.reduce((n, c) => n + c.points, 0) >= 8)),
   );
+  const choice = structuredClone(mid);
+  const own = (gem: Card["gem"]) => Array.from({ length: 4 }, () => cheap(gem, { onyx: 1 }, 0));
+  choice.players[0].purchasedCards = [...own("ruby"), ...own("emerald"), ...own("onyx")];
+  choice.nobles = [
+    { id: "noble-suleiman", points: 3, requirements: { onyx: 4, ruby: 4 } },
+    { id: "noble-mary", points: 3, requirements: { emerald: 4, ruby: 4 } },
+  ] as typeof choice.nobles;
+  choice.availableNobles = choice.nobles;
+  choice.showNobleSelection = true;
+  choice.pendingNobleSelectionPlayerId = choice.players[0].userId;
   const over = playOut(4, 5, () => false);
   return {
     start: saved(playOut(4, 3, () => true), me),
     early: saved(early, me.slice(0, 2)),
     mid: saved(mid, me.slice(0, 3)),
     late: saved(late, me),
+    choice: saved(choice, me.slice(0, 3)),
     over: saved(over, me),
     pass: saved(late, [null, null, "hard", "expert"]),
   };

@@ -6,6 +6,8 @@ const workerPort = process.env.WORKER_PORT ?? '8787'
 
 export default defineConfig({
   plugins: [react()],
+  // The bot worker loads its models on demand, which needs module workers.
+  worker: { format: 'es' },
   server: {
     proxy: {
       // `npm run dev` starts the local Worker next to Vite. The Host header is
