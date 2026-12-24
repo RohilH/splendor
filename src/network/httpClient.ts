@@ -1,79 +1,52 @@
 import { getApiUrl } from "./runtimeConfig";
 
-interface ErrorPayload {
-  message?: string;
+const REQUEST_TIMEOUT_MS = 15_000;
+
+/** Carries a message that can be shown to the player. */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    /** 0 when the server could not be reached. */
+    readonly status: number
+  ) {
+    super(message);
+  }
 }
 
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null;
-
-const parseJson = (input: string): unknown | null => {
-  if (!input) {
-    return null;
-  }
-
+export const parseApiResponse = async <T>(response: Response): Promise<T> => {
+  let body: unknown = null;
   try {
-    return JSON.parse(input);
+    body = await response.json();
   } catch {
-    return null;
+    // Not our API: an error page or a proxy.
   }
-};
+  if (response.ok && typeof body === "object" && body !== null) return body as T;
 
-const getErrorMessage = (
-  response: Response,
-  requestUrl: string,
-  payload: ErrorPayload | null,
-  rawBody: string
-): string => {
-  if (payload?.message) {
-    return payload.message;
-  }
-
-  const responsePreview = rawBody.trim().slice(0, 120);
-  if (responsePreview) {
-    return `Backend returned a non-JSON ${response.status} response for ${requestUrl}: ${responsePreview}`;
-  }
-
-  return `Backend request failed with status ${response.status} for ${requestUrl}.`;
-};
-
-export const parseApiResponse = async <T>(
-  response: Response,
-  requestUrl: string
-): Promise<T> => {
-  const rawBody = await response.text();
-  const parsed = parseJson(rawBody);
-  const payload = isObject(parsed) ? (parsed as ErrorPayload & T) : null;
-
-  if (!response.ok) {
-    throw new Error(getErrorMessage(response, requestUrl, payload, rawBody));
-  }
-
-  if (!rawBody) {
-    return {} as T;
-  }
-
-  if (!payload) {
-    throw new Error(
-      `Backend returned invalid JSON for ${requestUrl}. Check the deployed API URL and backend logs.`
-    );
-  }
-
-  return payload as T;
+  const message = (body as { message?: unknown } | null)?.message;
+  throw new ApiError(
+    typeof message === "string" ? message : "The game server is not responding. Please try again.",
+    response.status
+  );
 };
 
 export const postJson = async <T>(
   path: string,
-  body: Record<string, unknown>
+  body: Record<string, unknown>,
+  token?: string
 ): Promise<T> => {
-  const requestUrl = getApiUrl(path);
-  const response = await fetch(requestUrl, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(body),
-  });
-
-  return parseApiResponse<T>(response, requestUrl);
+  let response: Response;
+  try {
+    response = await fetch(getApiUrl(path), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+  } catch {
+    throw new ApiError("Can't reach the game server. Check your connection.", 0);
+  }
+  return parseApiResponse<T>(response);
 };

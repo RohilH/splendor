@@ -54,7 +54,7 @@ export const LobbyScreen = ({
               <Text color="ink.500">No public rooms yet. Create one to get started.</Text>
             )}
             {publicRooms.map((publicRoom) => {
-              const canJoin = !publicRoom.started && publicRoom.players.length < 4;
+              const canJoin = publicRoom.status === "waiting" && publicRoom.playerCount < publicRoom.maxPlayers;
 
               return (
                 <Box key={publicRoom.code} borderWidth="1px" borderColor="rgba(111, 86, 45, 0.35)" borderRadius="md" p={3} bg="rgba(255, 252, 244, 0.6)">
@@ -62,15 +62,15 @@ export const LobbyScreen = ({
                     <VStack align="start" spacing={1}>
                       <HStack>
                         <Text fontWeight="semibold">{publicRoom.code}</Text>
-                        <Badge colorScheme={publicRoom.started ? "orange" : "green"}>
-                          {publicRoom.started ? "In Progress" : "Open"}
+                        <Badge colorScheme={(publicRoom.status !== "waiting") ? "orange" : "green"}>
+                          {(publicRoom.status !== "waiting") ? "In Progress" : "Open"}
                         </Badge>
                       </HStack>
                       <Text fontSize="sm" color="ink.500">
-                        {publicRoom.players.length}/4 players
+                        {publicRoom.playerCount}/{publicRoom.maxPlayers} players
                       </Text>
                       <Text fontSize="sm" color="ink.500">
-                        {publicRoom.players.map((player) => player.username).join(", ")}
+                        {publicRoom.playerNames.join(", ")}
                       </Text>
                     </VStack>
                     <Button
