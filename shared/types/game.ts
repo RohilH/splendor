@@ -13,6 +13,13 @@ export interface Card {
   points: number;
   gem: Exclude<GemType, "gold">;
   cost: Partial<Record<Exclude<GemType, "gold">, number>>;
+  /** Set on a card reserved blind from a deck; only its owner may see it. */
+  faceDown?: boolean;
+  /**
+   * Set when this is a redacted placeholder for an opponent's face-down
+   * reserve. Only `level` is meaningful; the other fields are dummies.
+   */
+  hidden?: boolean;
 }
 
 export interface Noble {
