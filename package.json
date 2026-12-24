@@ -18,7 +18,8 @@
     "test:watch": "vitest",
     "test:worker": "node worker/dev/prepare.mjs && vitest run --config vitest.worker.config.ts",
     "test:online:e2e": "node online.e2e.test.mjs",
-    "train:q": "tsx scripts/trainQ.ts"
+    "train:q": "tsx scripts/trainQ.ts",
+    "test:deployed": "node worker/e2e/smoke.mjs"
   },
   "dependencies": {
     "@chakra-ui/react": "^2.10.4",

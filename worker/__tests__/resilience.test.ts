@@ -1,8 +1,10 @@
 import { evictDurableObject, runInDurableObject } from "cloudflare:test";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AiAgent } from "../../shared/ai";
+import { applyGameAction, createInitialGameState } from "../../shared/game/engine";
 import * as bots from "../bots";
 import type { Room } from "../room";
+import type { StoredRoom } from "../roomLogic";
 import {
   activeClient,
   connect,
@@ -259,4 +261,103 @@ describe("bots", () => {
     expect(action.type).toBe("take_gems");
     expect(human.closed).toBeNull();
   });
+
+  it("use a cheaper agent after running out of time twice", async () => {
+    const { code, human } = await withBots("expert");
+    let calls = 0;
+    await setAgent(code, "expert", {
+      pickAction: () => {
+        calls += 1;
+        return PASS;
+      },
+    });
+    await runInDurableObject(roomStub(code), (instance: Room) => {
+      // What the runtime does after a move was stopped for using too much CPU.
+      const alarm = instance.alarm.bind(instance);
+      instance.alarm = () => alarm({ isRetry: true, retryCount: 1, scheduledTime: Date.now() });
+    });
+    for (let turn = 0; turn < 3; turn += 1) {
+      if (isHumansTurn(human)) await human.act(PASS);
+      const before = human.game!.stateVersion;
+      await passTime(code, 5_000);
+      await waitFor(() => human.game!.stateVersion > before);
+    }
+    expect(calls).toBe(0);
+    const bot = (await storedRoom(code))!.seats.find((seat) => seat.bot)!;
+    expect(bot.strikes).toBe(3);
+  });
+
+  // Deployed Workers freeze the clock while code runs, so a search that stops
+  // "after 500 ms" would never stop. wrangler dev does not show this.
+  it.each(["easy", "medium", "hard", "expert"] as const)(
+    "%s decides without relying on the clock",
+    async (difficulty) => {
+      for (const count of [2, 3, 4]) {
+        const agent = await bots.loadBotAgent(difficulty, count);
+        const state = createInitialGameState(
+          Array.from({ length: count }, (_, i) => ({ userId: `p${i}`, name: `P${i}` }))
+        );
+        const now = Date.now();
+        let reads = 0;
+        const frozen = (value: number) => () => {
+          reads += 1;
+          if (reads > 1_000_000) throw new Error("waits for a clock that never moves");
+          return value;
+        };
+        vi.spyOn(Date, "now").mockImplementation(frozen(now));
+        vi.spyOn(performance, "now").mockImplementation(frozen(0));
+        const action = agent.pickAction(state, 0);
+        vi.restoreAllMocks();
+        expect(applyGameAction(state, "p0", action).error).toBeUndefined();
+      }
+    }
+  );
+
+  it("play a whole four-player game with few storage writes", async () => {
+    const { code, human } = await withBots("medium", "medium", "medium");
+    const writes = await runInDurableObject(roomStub(code), async (instance: Room, state) => {
+      const { storage } = state;
+      let count = 0;
+      const counted = new Proxy(storage, {
+        get(target, key) {
+          if (key === "setAlarm" || key === "deleteAlarm") {
+            return (at: number) => {
+              count += 1;
+              return key === "setAlarm" ? target.setAlarm(at) : target.deleteAlarm();
+            };
+          }
+          if (key === "kv") {
+            return { put: (name: string, value: unknown) => { count += 1; target.kv.put(name, value); } };
+          }
+          const value = Reflect.get(target, key) as unknown;
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+      const internals = instance as unknown as { ctx: DurableObjectState; room: StoredRoom };
+      const original = internals.ctx;
+      internals.ctx = new Proxy(original, {
+        get(target, key) {
+          if (key === "storage") return counted;
+          const value = Reflect.get(target, key) as unknown;
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+      const seat = internals.room.seats.find((candidate) => !candidate.bot)!;
+      seat.autoplay = true; // four bots, but with somebody watching
+      for (let i = 0; i < 2_000 && internals.room.status === "playing"; i += 1) {
+        internals.room.botMoveAt = Date.now() - 1;
+        await clearFiredAlarm(storage);
+        await instance.alarm();
+      }
+      internals.ctx = original;
+      return count;
+    });
+    await waitFor(() => human.room?.status === "finished");
+    const turns = human.game!.stateVersion;
+    console.info(`${turns} turns, ${writes} writes`);
+    expect(writes / turns).toBeLessThan(2.2);
+  });
 });
+
+/** A fired alarm is gone by the time its handler runs. */
+const clearFiredAlarm = (storage: DurableObjectStorage) => storage.deleteAlarm();

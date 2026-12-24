@@ -235,8 +235,10 @@ export class Room extends DurableObject<Env> {
     if (!room?.game || !seat) return false;
     const { stateVersion, currentPlayer, players } = room.game;
 
+    if (cheap && seat.bot) seat.strikes = (seat.strikes ?? 0) + 1;
+    const isTooSlow = (seat.strikes ?? 0) >= logic.MAX_BOT_STRIKES;
     const own: BotDifficulty | null =
-      cheap || seat.slow ? null : (seat.bot ?? AUTOPLAY_DIFFICULTY);
+      cheap || isTooSlow ? null : (seat.bot ?? AUTOPLAY_DIFFICULTY);
     const agents: AiAgent[] = [];
     for (const difficulty of new Set([own, FALLBACK_DIFFICULTY])) {
       if (!difficulty) continue;
@@ -265,8 +267,8 @@ export class Room extends DurableObject<Env> {
     await this.ctx.storage.sync();
     const elapsed = Date.now() - startedAt;
     if (elapsed > this.config.botMaxMoveMs) {
-      console.warn(`A ${seat.bot} bot took ${elapsed} ms; using a cheaper agent.`);
-      seat.slow = true;
+      console.warn(`A ${seat.bot} bot took ${elapsed} ms to move.`);
+      seat.strikes = (seat.strikes ?? 0) + 1; // stored with the next change
     }
   }
 

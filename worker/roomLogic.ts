@@ -22,8 +22,8 @@ export interface Seat {
   userId: string;
   username: string;
   bot?: BotDifficulty;
-  /** The bot exceeded its time budget and now uses a cheaper agent. */
-  slow?: boolean;
+  /** Moves on which this bot took far too long; see MAX_BOT_STRIKES. */
+  strikes?: number;
   /** A bot plays this human's turns until they take the seat back. */
   autoplay?: boolean;
   /** Left mid-game on purpose; autoplay is set too. */
@@ -59,6 +59,8 @@ export interface StoredRoom {
 /** A refusal whose message is meant for the player. */
 export class RoomError extends Error {}
 
+/** After this many the bot uses a cheaper agent for the rest of the game. */
+export const MAX_BOT_STRIKES = 2;
 const MAX_APPLIED_ACTIONS = 24;
 const HOUR = 3_600_000;
 

@@ -4,8 +4,9 @@ export const DEFAULT_CONFIG = {
   botDelayMin: 900,
   botDelayMax: 1900,
   /**
-   * A bot move that took longer than this drops the seat to a cheaper agent
-   * for the rest of the game. Expert is expected to need up to ~1500.
+   * A bot that takes longer than this twice drops to a cheaper agent for the
+   * rest of the game. Expert is expected to need up to ~1500. Cloudflare stops
+   * a move at 30 s of CPU time; the alarm is then retried with the cheap agent.
    */
   botMaxMoveMs: 5_000,
 
