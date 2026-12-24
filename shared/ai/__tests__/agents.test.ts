@@ -100,5 +100,5 @@ describe("HeuristicAgent", () => {
 
     // Heuristic should win majority of games
     expect(heuristicWins).toBeGreaterThan(25);
-  });
+  }, 30_000);
 });

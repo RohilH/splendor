@@ -145,7 +145,7 @@ describe("multiplayer websocket integration", () => {
       socketB,
       (message) =>
         message.type === "rooms:update" &&
-        message.rooms.some((room) => room.players.length === 1 && !room.started)
+        message.rooms.some((room) => room.playerCount === 1 && room.status === "waiting")
     )) as Extract<ServerToClientMessage, { type: "rooms:update" }>;
 
     const roomCode = roomUpdateA.room?.code;

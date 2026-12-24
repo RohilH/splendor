@@ -1,6 +1,6 @@
 import type WebSocket from "ws";
 import { customAlphabet } from "nanoid";
-import type { PublicRoomState, RoomState, OnlineGameAction } from "../../shared/onlineTypes";
+import type { PublicRoomState, RoomState, RoomStatus, OnlineGameAction } from "../../shared/onlineTypes";
 import type { ServerToClientMessage } from "../../shared/protocol/wsMessages";
 import { applyGameAction, createInitialGameState, toPublicGameState } from "./engine";
 import type { GameServerState } from "./engine";
@@ -28,6 +28,7 @@ interface RoomManagerOptions {
 }
 
 const createRoomCode = customAlphabet("ABCDEFGHJKLMNPQRSTUVWXYZ23456789", 6);
+const MAX_PLAYERS = 4;
 const MAX_STORED_ACTION_IDS_PER_USER = 100;
 const defaultOptions: RoomManagerOptions = {
   cleanupIntervalMs: 30000,
@@ -39,6 +40,11 @@ const safeSend = (socket: WebSocket, message: ServerToClientMessage): void => {
   if (socket.readyState === 1) {
     socket.send(JSON.stringify(message));
   }
+};
+
+const getRoomStatus = (room: Room): RoomStatus => {
+  if (!room.gameState) return "waiting";
+  return room.gameState.isGameOver ? "finished" : "playing";
 };
 
 export class RoomManager {
@@ -145,7 +151,7 @@ export class RoomManager {
       if (room.gameState) {
         this.sendToUser(user.id, {
           type: "game:state",
-          gameState: toPublicGameState(room.gameState),
+          gameState: toPublicGameState(room.gameState, user.id),
         });
       }
       return;
@@ -159,7 +165,7 @@ export class RoomManager {
       return;
     }
 
-    if (room.players.length >= 4) {
+    if (room.players.length >= MAX_PLAYERS) {
       this.sendToUser(user.id, { type: "error", message: "Room is full." });
       return;
     }
@@ -224,6 +230,11 @@ export class RoomManager {
       return;
     }
 
+    if (room.gameState && !room.gameState.isGameOver) {
+      this.sendToUser(user.id, { type: "error", message: "The game is already in progress." });
+      return;
+    }
+
     if (room.players.length < 2) {
       this.sendToUser(user.id, {
         type: "error",
@@ -256,7 +267,7 @@ export class RoomManager {
     if (actionId && this.isDuplicateActionId(room, user.id, actionId)) {
       this.sendToUser(user.id, {
         type: "game:state",
-        gameState: toPublicGameState(room.gameState),
+        gameState: toPublicGameState(room.gameState, user.id),
       });
       return;
     }
@@ -297,7 +308,7 @@ export class RoomManager {
     if (room.gameState) {
       this.sendToUser(userId, {
         type: "game:state",
-        gameState: toPublicGameState(room.gameState),
+        gameState: toPublicGameState(room.gameState, userId),
       });
     }
   }
@@ -395,7 +406,11 @@ export class RoomManager {
     return {
       code: room.code,
       hostUserId: room.hostUserId,
+      settings: { visibility: "public", maxPlayers: MAX_PLAYERS, turnSeconds: 0 },
+      status: getRoomStatus(room),
       started: room.gameState !== null,
+      turnDeadline: null,
+      serverNow: Date.now(),
       players: room.players.map((player) => ({
         userId: player.userId,
         username: player.username,
@@ -407,7 +422,18 @@ export class RoomManager {
   private toPublicRoomStates(): PublicRoomState[] {
     return [...this.rooms.values()]
       .sort((left, right) => right.updatedAt - left.updatedAt)
-      .map((room) => this.toRoomState(room));
+      .map((room) => ({
+        code: room.code,
+        hostName:
+          room.players.find((player) => player.userId === room.hostUserId)
+            ?.username ?? "",
+        playerNames: room.players.map((player) => player.username),
+        playerCount: room.players.length,
+        maxPlayers: MAX_PLAYERS,
+        turnSeconds: 0,
+        status: getRoomStatus(room),
+        updatedAt: room.updatedAt,
+      }));
   }
 
   private sendToUser(userId: string, message: ServerToClientMessage): void {
@@ -449,11 +475,13 @@ export class RoomManager {
       return;
     }
 
-    const payload: ServerToClientMessage = {
-      type: "game:state",
-      gameState: toPublicGameState(room.gameState),
-    };
-    room.players.forEach((player) => this.sendToUser(player.userId, payload));
+    const { gameState } = room;
+    room.players.forEach((player) =>
+      this.sendToUser(player.userId, {
+        type: "game:state",
+        gameState: toPublicGameState(gameState, player.userId),
+      })
+    );
   }
 
   private broadcastUserRoom(userId: string): void {

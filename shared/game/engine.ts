@@ -1,6 +1,7 @@
 import { level1Cards, level2Cards, level3Cards, nobles } from "../../src/data/gameData";
 import { calculatePlayerPoints } from "./selectors";
 import type {
+  GameLogEntry,
   OnlineGameAction,
   OnlinePlayer,
   GamePublicState,
@@ -25,6 +26,8 @@ interface GameServerState {
   };
   isGameOver: boolean;
   winner: number | null;
+  winners: number[];
+  log: GameLogEntry[];
   availableNobles: Noble[];
   showNobleSelection: boolean;
   pendingNobleSelectionPlayerId: string | null;
@@ -58,13 +61,24 @@ const INITIAL_GEMS_BY_PLAYER_COUNT: Record<number, Gems> = {
   },
 };
 
-const MAX_GEMS_PER_PLAYER = 10;
-const WINNING_POINTS = 15;
+const GEM_TYPES: GemType[] = [
+  "diamond",
+  "sapphire",
+  "emerald",
+  "ruby",
+  "onyx",
+  "gold",
+];
 
-const shuffleArray = <T>(array: T[]): T[] => {
+const MAX_GEMS_PER_PLAYER = 10;
+const MAX_RESERVED_CARDS = 3;
+const WINNING_POINTS = 15;
+const MAX_LOG_ENTRIES = 40;
+
+const shuffleArray = <T>(array: T[], rng: () => number): T[] => {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rng() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
   return shuffled;
@@ -78,6 +92,56 @@ const finalizeActionState = (
 ): { state: GameServerState } => {
   state.stateVersion += 1;
   return { state };
+};
+
+const countTokens = (gems: Partial<Record<GemType, number>>): number =>
+  Object.values(gems).reduce((sum, count) => sum + (count || 0), 0);
+
+const appendLog = (
+  state: GameServerState,
+  entry: Omit<GameLogEntry, "seq">
+): void => {
+  const log = state.log ?? [];
+  const seq = (log[log.length - 1]?.seq ?? 0) + 1;
+  state.log = [...log, { ...entry, seq }].slice(-MAX_LOG_ENTRIES);
+};
+
+/** Client input is untrusted JSON: only known gems and whole, positive counts. */
+const isValidTokenMap = (value: unknown): value is Partial<Gems> =>
+  typeof value === "object" &&
+  value !== null &&
+  !Array.isArray(value) &&
+  Object.entries(value).every(
+    ([gem, count]) =>
+      GEM_TYPES.includes(gem as GemType) &&
+      Number.isInteger(count) &&
+      (count as number) >= 0
+  );
+
+/**
+ * Return tokens to the bank after a take. The player must own them and must
+ * return exactly `excess`, so discarding can never be used to dump tokens.
+ */
+const discardTokens = (
+  state: GameServerState,
+  player: OnlinePlayer,
+  discard: Partial<Gems>,
+  excess: number
+): string | undefined => {
+  if (countTokens(discard) !== excess) {
+    return excess > 0
+      ? `Return exactly ${excess} token${excess === 1 ? "" : "s"} to get back to 10.`
+      : "You can only return tokens when you hold more than 10.";
+  }
+  for (const [gem, count] of Object.entries(discard)) {
+    const gemType = gem as GemType;
+    if ((count || 0) > player.gems[gemType]) {
+      return `You do not have that many ${gemType} tokens to return.`;
+    }
+    player.gems[gemType] -= count || 0;
+    state.gems[gemType] += count || 0;
+  }
+  return undefined;
 };
 
 const getLevelKey = (level: 1 | 2 | 3): "level1" | "level2" | "level3" =>
@@ -108,6 +172,11 @@ const claimNoble = (
 ): void => {
   player.nobles.push(noble);
   state.nobles = state.nobles.filter((poolNoble) => poolNoble.id !== noble.id);
+  appendLog(state, {
+    playerIndex: state.players.indexOf(player),
+    type: "noble",
+    noble,
+  });
 };
 
 const completeEndTurn = (state: GameServerState): void => {
@@ -124,11 +193,19 @@ const completeEndTurn = (state: GameServerState): void => {
     const highest = Math.max(...pointTable.map((entry) => entry.points));
 
     if (highest >= WINNING_POINTS) {
-      const winningEntry = pointTable.reduce((best, candidate) =>
-        candidate.points > best.points ? candidate : best
+      // Ties go to whoever bought the fewest cards; if that ties too, the win
+      // is shared.
+      const leaders = pointTable.filter((entry) => entry.points === highest);
+      const fewestCards = Math.min(
+        ...leaders.map(({ index }) => state.players[index].purchasedCards.length)
       );
+      state.winners = leaders
+        .map(({ index }) => index)
+        .filter(
+          (index) => state.players[index].purchasedCards.length === fewestCards
+        );
       state.isGameOver = true;
-      state.winner = winningEntry.index;
+      state.winner = state.winners[0];
       state.currentPlayer = nextPlayer;
       return;
     }
@@ -201,18 +278,47 @@ const handleCardPurchase = (
     }
   }
 
-  player.purchasedCards.push(card);
+  const revealed = { ...card };
+  delete revealed.faceDown;
+  player.purchasedCards.push(revealed);
   return true;
+};
+
+/** Shared by both reserve actions once the card itself has been validated. */
+const reserveCard = (
+  state: GameServerState,
+  player: OnlinePlayer,
+  card: Card,
+  discard: Partial<Gems> | undefined
+): { error?: string; gainedGold: boolean } => {
+  const held = countTokens(player.gems);
+  const wantsDiscard = discard !== undefined && countTokens(discard) > 0;
+  const gainedGold =
+    state.gems.gold > 0 && (held < MAX_GEMS_PER_PLAYER || wantsDiscard);
+
+  if (gainedGold) {
+    player.gems.gold += 1;
+    state.gems.gold -= 1;
+  }
+  if (wantsDiscard) {
+    const excess = Math.max(0, countTokens(player.gems) - MAX_GEMS_PER_PLAYER);
+    const error = discardTokens(state, player, discard, excess);
+    if (error) return { error, gainedGold };
+  }
+
+  player.reservedCards.push(card);
+  return { gainedGold };
 };
 
 export const createInitialGameState = (
   players: Array<{ userId: string; name: string }>,
-  debugMode = false
+  debugMode = false,
+  rng: () => number = Math.random
 ): GameServerState => {
-  const shuffledLevel1 = shuffleArray(level1Cards as Card[]);
-  const shuffledLevel2 = shuffleArray(level2Cards as Card[]);
-  const shuffledLevel3 = shuffleArray(level3Cards as Card[]);
-  const shuffledNobles = shuffleArray(nobles as Noble[]).slice(0, players.length + 1);
+  const shuffledLevel1 = shuffleArray(level1Cards as Card[], rng);
+  const shuffledLevel2 = shuffleArray(level2Cards as Card[], rng);
+  const shuffledLevel3 = shuffleArray(level3Cards as Card[], rng);
+  const shuffledNobles = shuffleArray(nobles as Noble[], rng).slice(0, players.length + 1);
 
   const gamePlayers: OnlinePlayer[] = players.map((player, index) => ({
     id: index,
@@ -235,7 +341,7 @@ export const createInitialGameState = (
     stateVersion: 0,
     players: gamePlayers,
     currentPlayer: 0,
-    gems: INITIAL_GEMS_BY_PLAYER_COUNT[players.length],
+    gems: { ...INITIAL_GEMS_BY_PLAYER_COUNT[players.length] },
     nobles: shuffledNobles,
     cards: {
       level1: shuffledLevel1.slice(4),
@@ -249,6 +355,8 @@ export const createInitialGameState = (
     },
     isGameOver: false,
     winner: null,
+    winners: [],
+    log: [],
     availableNobles: [],
     showNobleSelection: false,
     pendingNobleSelectionPlayerId: null,
@@ -290,6 +398,7 @@ export const applyGameAction = (
     }
 
     if (
+      !Number.isInteger(action.nobleIndex) ||
       action.nobleIndex < 0 ||
       action.nobleIndex >= state.availableNobles.length
     ) {
@@ -311,6 +420,13 @@ export const applyGameAction = (
 
   switch (action.type) {
     case "take_gems": {
+      if (
+        !isValidTokenMap(action.gems) ||
+        (action.discard !== undefined && !isValidTokenMap(action.discard))
+      ) {
+        return { state: currentState, error: "Invalid token selection." };
+      }
+
       const selectedGemCount = Object.values(action.gems).reduce(
         (sum, count) => sum + (count || 0),
         0
@@ -327,7 +443,11 @@ export const applyGameAction = (
         return { state: currentState, error: "Select at least one gem." };
       }
 
-      if (selectedGemCount > MAX_GEMS_PER_PLAYER - totalPlayerGems) {
+      const excess = Math.max(
+        0,
+        totalPlayerGems + selectedGemCount - MAX_GEMS_PER_PLAYER
+      );
+      if (excess > 0 && !action.discard) {
         return { state: currentState, error: "You cannot hold more than 10 gems." };
       }
 
@@ -371,13 +491,29 @@ export const applyGameAction = (
         }
       }
 
+      const discardError = discardTokens(
+        state,
+        player,
+        action.discard ?? {},
+        excess
+      );
+      if (discardError) {
+        return { state: currentState, error: discardError };
+      }
+
+      appendLog(state, {
+        playerIndex: actorPlayerIndex,
+        type: "take_gems",
+        gems: action.gems,
+        ...(excess > 0 ? { discard: action.discard } : {}),
+      });
       resolveNoblesAndTurn(state, actorPlayerIndex);
       return finalizeActionState(state);
     }
 
     case "purchase_card": {
       const levelKey = getLevelKey(action.level);
-      const card = state.visibleCards[levelKey][action.cardIndex];
+      const card = state.visibleCards[levelKey]?.[action.cardIndex];
       if (!card) {
         return { state: currentState, error: "Card does not exist." };
       }
@@ -394,42 +530,72 @@ export const applyGameAction = (
         state.visibleCards[levelKey].splice(action.cardIndex, 1);
       }
 
+      appendLog(state, {
+        playerIndex: actorPlayerIndex,
+        type: "purchase_card",
+        card,
+        level: action.level,
+        cardIndex: action.cardIndex,
+      });
       resolveNoblesAndTurn(state, actorPlayerIndex);
       return finalizeActionState(state);
     }
 
-    case "reserve_card": {
+    case "reserve_card":
+    case "reserve_deck": {
       const levelKey = getLevelKey(action.level);
-      const card = state.visibleCards[levelKey][action.cardIndex];
+      const deck = state.cards[levelKey];
+      const fromDeck = action.type === "reserve_deck";
+      const card = fromDeck
+        ? deck?.[0]
+        : state.visibleCards[levelKey]?.[action.cardIndex];
       if (!card) {
-        return { state: currentState, error: "Card does not exist." };
+        return {
+          state: currentState,
+          error: fromDeck ? "That deck is empty." : "Card does not exist.",
+        };
       }
 
-      if (player.reservedCards.length >= 3) {
+      if (player.reservedCards.length >= MAX_RESERVED_CARDS) {
         return {
           state: currentState,
           error: "You cannot reserve more than 3 cards.",
         };
       }
 
-      const playerGemCount = Object.values(player.gems).reduce(
-        (sum, count) => sum + count,
-        0
+      if (action.discard !== undefined && !isValidTokenMap(action.discard)) {
+        return { state: currentState, error: "Invalid token selection." };
+      }
+
+      const { error, gainedGold } = reserveCard(
+        state,
+        player,
+        fromDeck ? { ...card, faceDown: true } : card,
+        action.discard
       );
-      const canTakeGold = playerGemCount < MAX_GEMS_PER_PLAYER && state.gems.gold > 0;
-      if (canTakeGold) {
-        player.gems.gold += 1;
-        state.gems.gold -= 1;
+      if (error) {
+        return { state: currentState, error };
       }
 
-      player.reservedCards.push(card);
-      const replacementCard = state.cards[levelKey].shift();
-      if (replacementCard) {
-        state.visibleCards[levelKey][action.cardIndex] = replacementCard;
-      } else {
-        state.visibleCards[levelKey].splice(action.cardIndex, 1);
+      const nextFromDeck = deck.shift();
+      if (!fromDeck) {
+        if (nextFromDeck) {
+          state.visibleCards[levelKey][action.cardIndex] = nextFromDeck;
+        } else {
+          state.visibleCards[levelKey].splice(action.cardIndex, 1);
+        }
       }
 
+      appendLog(state, {
+        playerIndex: actorPlayerIndex,
+        type: action.type,
+        level: action.level,
+        gainedGold,
+        ...(fromDeck ? {} : { card, cardIndex: action.cardIndex }),
+        ...(action.discard && countTokens(action.discard) > 0
+          ? { discard: action.discard }
+          : {}),
+      });
       resolveNoblesAndTurn(state, actorPlayerIndex);
       return finalizeActionState(state);
     }
@@ -449,11 +615,18 @@ export const applyGameAction = (
       }
 
       player.reservedCards.splice(action.cardIndex, 1);
+      appendLog(state, {
+        playerIndex: actorPlayerIndex,
+        type: "purchase_reserved_card",
+        card: player.purchasedCards[player.purchasedCards.length - 1],
+        level: card.level,
+      });
       resolveNoblesAndTurn(state, actorPlayerIndex);
       return finalizeActionState(state);
     }
 
     case "end_turn": {
+      appendLog(state, { playerIndex: actorPlayerIndex, type: "end_turn" });
       resolveNoblesAndTurn(state, actorPlayerIndex);
       return finalizeActionState(state);
     }
@@ -469,9 +642,35 @@ export const applyGameAction = (
   }
 };
 
-export const toPublicGameState = (state: GameServerState): GamePublicState => ({
+const redactCard = (card: Card): Card => ({
+  level: card.level,
+  points: 0,
+  gem: "diamond",
+  cost: {},
+  faceDown: true,
+  hidden: true,
+});
+
+/**
+ * What one viewer may see. Deck order is never included, and face-down
+ * reserves are redacted for everyone but their owner (or for everyone when no
+ * viewer is given).
+ */
+export const toPublicGameState = (
+  state: GameServerState,
+  viewerUserId?: string
+): GamePublicState => ({
   stateVersion: state.stateVersion,
-  players: state.players,
+  players: state.players.map((player) =>
+    player.userId === viewerUserId
+      ? player
+      : {
+          ...player,
+          reservedCards: player.reservedCards.map((card) =>
+            card.faceDown ? redactCard(card) : card
+          ),
+        }
+  ),
   currentPlayer: state.currentPlayer,
   gems: state.gems,
   nobles: state.nobles,
@@ -483,6 +682,8 @@ export const toPublicGameState = (state: GameServerState): GamePublicState => ({
   },
   isGameOver: state.isGameOver,
   winner: state.winner,
+  winners: state.winners,
+  log: state.log,
   availableNobles: state.availableNobles,
   showNobleSelection: state.showNobleSelection,
   pendingNobleSelectionPlayerId: state.pendingNobleSelectionPlayerId,
