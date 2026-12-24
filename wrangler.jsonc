@@ -38,7 +38,7 @@
   "vars": {
     // Extra site origins allowed to use this backend, comma separated, e.g.
     // "https://splendor.vercel.app". The Worker's own origin always works.
-    "ALLOWED_ORIGINS": "",
+    "ALLOWED_ORIGINS": "https://splendor.rohil.org",
     // JSON overrides for worker/config.ts. Used by tests to speed games up.
     "TUNING": ""
   },
