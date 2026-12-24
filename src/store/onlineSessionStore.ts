@@ -1,326 +1,437 @@
 import { create } from "zustand";
 import type {
+  BotDifficulty,
   GamePublicState,
   OnlineGameAction,
   PublicRoomState,
+  RoomSettings,
   RoomState,
 } from "../../shared/onlineTypes";
-import type {
-  ClientToServerMessage,
-  ServerToClientMessage,
-} from "../../shared/protocol/wsMessages";
-import { postJson } from "../network/httpClient";
+import {
+  AUTH_PROTOCOL_PREFIX,
+  CLOSE,
+  normalizeRoomCode,
+  PROTOCOL,
+  type LobbyServerMessage,
+  type RoomClientMessage,
+  type RoomIntent,
+  type RoomServerMessage,
+  type SessionResponse,
+} from "../../shared/protocol/messages";
+import { ApiError, postJson } from "../network/httpClient";
+import { ReconnectingSocket } from "../network/reconnectingSocket";
 import { getSocketUrl } from "../network/runtimeConfig";
-import { WsClient } from "../network/wsClient";
 
-type ConnectionStatus =
-  | "disconnected"
-  | "connecting"
-  | "connected"
-  | "authenticated";
-
-interface AuthUser {
-  id: string;
-  username: string;
-}
-
-interface AuthResponse {
-  token: string;
-  user: AuthUser;
-}
+type ConnectionStatus = "disconnected" | "connecting" | "connected";
 
 interface OnlineSessionStore {
-  user: AuthUser | null;
-  token: string | null;
+  user: { id: string; username: string } | null;
+  status: ConnectionStatus;
+  /** Live list of public rooms while watchLobby is active. */
   publicRooms: PublicRoomState[];
   room: RoomState | null;
+  /** Already redacted for this viewer. */
   gameState: GamePublicState | null;
-  status: ConnectionStatus;
   error: string | null;
-  info: string | null;
-  initialized: boolean;
+  /** An action was sent and the server has not answered yet. */
+  pendingAction: boolean;
+  /** Restores the session and the room you were in. */
   initialize: () => Promise<void>;
-  claimName: (username: string) => Promise<boolean>;
+  setName: (name: string) => Promise<boolean>;
   logout: () => void;
   clearError: () => void;
-  createRoom: () => void;
-  joinRoom: (roomCode: string) => void;
-  leaveRoom: () => void;
+  /** Subscribe to publicRooms; returns the unsubscribe function. */
+  watchLobby: () => () => void;
+  /** Resolves with the room code once you are seated, or null. */
+  createRoom: (settings: RoomSettings) => Promise<string | null>;
+  joinRoom: (code: string) => Promise<boolean>;
+  leaveRoom: () => Promise<void>;
+  updateSettings: (settings: RoomSettings) => void;
+  addBot: (difficulty: BotDifficulty) => void;
+  setBotDifficulty: (userId: string, difficulty: BotDifficulty) => void;
+  /** Bot or human. */
+  removePlayer: (userId: string) => void;
   startGame: () => void;
+  resumeControl: () => void;
   sendGameAction: (action: OnlineGameAction) => void;
 }
 
-let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
-let heartbeatTimer: ReturnType<typeof setInterval> | null = null;
-let actionCounter = 0;
-const wsClient = new WsClient();
+const SESSION_KEY = "splendor-session";
+const ROOM_KEY = "splendor-room";
+/** Renew the 30-day session when less than this is left. */
+const RENEW_BEFORE_MS = 20 * 24 * 60 * 60 * 1000;
+const JOIN_TIMEOUT_MS = 20_000;
+const LEAVE_TIMEOUT_MS = 3_000;
+/** Mention connection trouble only once it is clearly not a blip. */
+const FAILURES_BEFORE_ERROR = 4;
+const UNREACHABLE = "Can't reach the game server. Still trying…";
 
-const STORAGE_KEY = "splendor-online-session";
-const HEARTBEAT_INTERVAL_MS = 15000;
-
-const persistSession = (token: string | null, user: AuthUser | null): void => {
-  if (!token || !user) {
-    localStorage.removeItem(STORAGE_KEY);
-    return;
-  }
-
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ token, user }));
-};
-
-const sendOverSocket = (message: ClientToServerMessage): void => {
-  wsClient.send(message);
-};
-
-const createActionId = (): string => {
-  actionCounter += 1;
-  if (typeof crypto !== "undefined" && crypto.randomUUID) {
-    return crypto.randomUUID();
-  }
-  return `action-${Date.now()}-${actionCounter}`;
-};
-
-const stopHeartbeat = (): void => {
-  if (!heartbeatTimer) {
-    return;
-  }
-  clearInterval(heartbeatTimer);
-  heartbeatTimer = null;
-};
-
-const startHeartbeat = (): void => {
-  stopHeartbeat();
-  heartbeatTimer = setInterval(() => {
-    sendOverSocket({ type: "ping", ts: Date.now() });
-  }, HEARTBEAT_INTERVAL_MS);
-};
-
-type StoreSetter = (
-  partial:
-    | Partial<OnlineSessionStore>
-    | ((state: OnlineSessionStore) => Partial<OnlineSessionStore>)
-) => void;
-
-const connectSocket = (set: StoreSetter, get: () => OnlineSessionStore): void => {
-  const token = get().token;
-  if (!token) {
-    return;
-  }
-
-  if (reconnectTimer) {
-    clearTimeout(reconnectTimer);
-    reconnectTimer = null;
-  }
-
-  set({ status: "connecting", error: null });
-  const socketUrl = getSocketUrl();
-  console.info(`[online] connecting websocket ${socketUrl}`);
-  wsClient.setHandlers({
-    onOpen: () => {
-      console.info("[online] websocket connected");
-      set({ status: "connected" });
-      sendOverSocket({ type: "auth", token });
-    },
-    onMessage: (message: ServerToClientMessage) => {
-      switch (message.type) {
-        case "auth:ok":
-          set({
-            status: "authenticated",
-            user: message.user,
-            error: null,
-          });
-          persistSession(get().token, message.user);
-          startHeartbeat();
-          break;
-
-        case "auth:error":
-          set({
-            status: "disconnected",
-            error: message.message,
-            room: null,
-            gameState: null,
-          });
-          stopHeartbeat();
-          wsClient.disconnect();
-          break;
-
-        case "room:update":
-          set({
-            room: message.room,
-            gameState: message.room?.started ? get().gameState : null,
-          });
-          break;
-
-        case "rooms:update":
-          set({
-            publicRooms: message.rooms,
-          });
-          break;
-
-        case "game:state":
-          set((state) => {
-            if (
-              state.gameState &&
-              message.gameState.stateVersion < state.gameState.stateVersion
-            ) {
-              return {};
-            }
-
-            return {
-              gameState: message.gameState,
-            };
-          });
-          break;
-
-        case "info":
-          set({ info: message.message });
-          break;
-
-        case "error":
-          set({ error: message.message });
-          break;
-
-        case "pong":
-          break;
-
-        default:
-          break;
-      }
-    },
-    onError: () => {
-      console.warn("[online] websocket connection error");
-      set({
-        error: "Unable to reach the multiplayer server. Check the backend deployment and websocket URL.",
-      });
-    },
-    onClose: (event) => {
-      const shouldReconnect = Boolean(get().token);
-      stopHeartbeat();
-      console.info(`[online] websocket closed (code ${event.code})`);
-      set({
-        status: "disconnected",
-        error:
-          shouldReconnect && event.code !== 1000
-            ? "Connection to the multiplayer server was lost. Retrying..."
-            : get().error,
-      });
-
-      if (shouldReconnect) {
-        reconnectTimer = setTimeout(() => {
-          connectSocket(set, get);
-        }, 1500);
-      }
-    },
-  });
-
-  wsClient.connect(getSocketUrl());
-};
-
-const initialState: Omit<
-  OnlineSessionStore,
-  | "initialize"
-  | "claimName"
-  | "logout"
-  | "clearError"
-  | "createRoom"
-  | "joinRoom"
-  | "leaveRoom"
-  | "startGame"
-  | "sendGameAction"
-> = {
-  user: null,
-  token: null,
-  publicRooms: [],
-  room: null,
-  gameState: null,
-  status: "disconnected",
-  error: null,
-  info: null,
-  initialized: false,
-};
-
-export const useOnlineSessionStore = create<OnlineSessionStore>((set, get) => ({
-  ...initialState,
-
-  initialize: async () => {
-    if (get().initialized) {
-      return;
-    }
-
+/** Storage can be blocked (private mode); the game works without it. */
+const storage = (kind: "localStorage" | "sessionStorage") => ({
+  get: (key: string): string | null => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        set({ initialized: true });
-        return;
-      }
-
-      const parsed = JSON.parse(raw) as { token: string; user: AuthUser };
-      set({
-        token: parsed.token,
-        user: parsed.user,
-        initialized: true,
-      });
-      connectSocket(set, get);
+      return window[kind].getItem(key);
     } catch {
-      localStorage.removeItem(STORAGE_KEY);
-      set({ initialized: true });
+      return null;
     }
   },
-
-  claimName: async (username) => {
+  set: (key: string, value: string | null): void => {
     try {
-      console.info("[online] creating session");
-      const auth = await postJson<AuthResponse>("/api/auth/session", {
-        username,
-      });
-      set({
-        token: auth.token,
-        user: auth.user,
-        room: null,
-        gameState: null,
-        error: null,
-      });
-      persistSession(auth.token, auth.user);
-      connectSocket(set, get);
-      return true;
-    } catch (error) {
-      console.warn("[online] session creation failed", error);
-      set({
-        error: error instanceof Error ? error.message : "Unable to claim that name.",
-      });
-      return false;
+      if (value === null) window[kind].removeItem(key);
+      else window[kind].setItem(key, value);
+    } catch {
+      // Not remembered, that is all.
     }
   },
+});
+const shared = storage("localStorage");
+const perTab = storage("sessionStorage");
 
-  logout: () => {
-    if (reconnectTimer) {
-      clearTimeout(reconnectTimer);
-      reconnectTimer = null;
+/** This tab's room first, so tabs in different rooms do not mix. */
+const rememberedRoom = (): string | null => perTab.get(ROOM_KEY) ?? shared.get(ROOM_KEY);
+
+const rememberRoom = (code: string): void => {
+  perTab.set(ROOM_KEY, code);
+  shared.set(ROOM_KEY, code);
+};
+
+const forgetRoom = (code: string): void => {
+  for (const store of [perTab, shared]) {
+    if (store.get(ROOM_KEY) === code) store.set(ROOM_KEY, null);
+  }
+};
+
+const loadSession = (): SessionResponse | null => {
+  try {
+    const session = JSON.parse(shared.get(SESSION_KEY) ?? "null") as SessionResponse | null;
+    return session && session.token && session.user.id && session.expiresAt > Date.now()
+      ? session
+      : null;
+  } catch {
+    return null;
+  }
+};
+
+/** Not randomUUID: that needs HTTPS, and people test on phones over a LAN. */
+const createActionId = (): string =>
+  Array.from(crypto.getRandomValues(new Uint8Array(12)), (byte) =>
+    byte.toString(16).padStart(2, "0")
+  ).join("");
+
+interface RoomConnection {
+  code: string;
+  socket: ReconnectingSocket<RoomServerMessage> | null;
+  status: ConnectionStatus;
+  /** First "join", then "resume", so a removed player is not re-added. */
+  intent: RoomIntent;
+  /** Seated at least once. */
+  synced: boolean;
+  /** No sync received yet since the last (re)connect. */
+  fresh: boolean;
+  /** Whether we got a seat; what createRoom and joinRoom wait for. */
+  joined: Promise<boolean>;
+  settle: (joined: boolean) => void;
+}
+
+export const useOnlineSessionStore = create<OnlineSessionStore>((set, get) => {
+  let session: SessionResponse | null = null;
+  let initializing: Promise<void> | null = null;
+  let connection: RoomConnection | null = null;
+  let lobby: ReconnectingSocket<LobbyServerMessage> | null = null;
+  let lobbyStatus: ConnectionStatus = "disconnected";
+  let lobbyWatchers = 0;
+  let pending: Extract<RoomClientMessage, { type: "action" }> | null = null;
+
+  /** The room's connection when there is one, otherwise the lobby's. */
+  const showStatus = (failures = 0): void => {
+    const status = connection?.status ?? (lobby ? lobbyStatus : "disconnected");
+    const { error } = get();
+    if (failures >= FAILURES_BEFORE_ERROR && !error) set({ error: UNREACHABLE });
+    if (status === "connected" && error === UNREACHABLE) set({ error: null });
+    if (status !== get().status) set({ status });
+  };
+
+  /** Forget the current room in this tab. Does not tell the server. */
+  const closeRoom = (): void => {
+    if (connection) {
+      const { code, socket, settle } = connection;
+      connection = null;
+      socket?.stop();
+      forgetRoom(code);
+      settle(false);
     }
+    pending = null;
+    set({ room: null, gameState: null, pendingAction: false });
+    showStatus();
+  };
 
-    wsClient.disconnect();
-    stopHeartbeat();
+  const endSession = (): void => {
+    session = null;
+    shared.set(SESSION_KEY, null);
+    closeRoom();
+    set({ user: null });
+  };
 
-    persistSession(null, null);
-    set({
-      ...initialState,
-      initialized: true,
+  const showError = (error: unknown): void => {
+    const isKnown = error instanceof ApiError;
+    if (isKnown && error.status === 401) endSession();
+    set({ error: isKnown ? error.message : "Something went wrong. Please try again." });
+  };
+
+  const requestSession = async (name: string): Promise<void> => {
+    session = await postJson<SessionResponse>("/api/session", {
+      name,
+      ...(session ? { token: session.token } : {}),
     });
-  },
+    shared.set(SESSION_KEY, JSON.stringify(session));
+    set({ user: session.user });
+  };
 
-  clearError: () => set({ error: null }),
+  const handleSync = (
+    from: RoomConnection,
+    message: Extract<RoomServerMessage, { type: "sync" }>
+  ): void => {
+    if (connection !== from) {
+      // Seated in the new room: only now give up the old one.
+      connection?.socket?.send({ type: "leave" });
+      closeRoom();
+      connection = from;
+      showStatus();
+    }
+    from.intent = "resume";
+    from.synced = true;
+    rememberRoom(from.code);
 
-  createRoom: () => sendOverSocket({ type: "room:create" }),
+    const current = get().gameState;
+    const next = message.game;
+    const isStale = Boolean(next && current && next.stateVersion < current.stateVersion);
+    set({
+      room: message.room,
+      ...(next !== undefined && !isStale ? { gameState: next } : {}),
+    });
+    from.settle(true);
 
-  joinRoom: (roomCode) => sendOverSocket({ type: "room:join", roomCode }),
+    if (from.fresh) {
+      from.fresh = false;
+      // The connection dropped before the answer to this move arrived. The
+      // server never plays the same id twice, so asking again is safe.
+      if (pending) from.socket?.send(pending);
+    }
+  };
 
-  leaveRoom: () => sendOverSocket({ type: "room:leave" }),
+  const handleRoomMessage = (from: RoomConnection, message: RoomServerMessage): void => {
+    if (message.type === "sync") {
+      handleSync(from, message);
+    } else if (connection !== from) {
+      return;
+    } else if (message.type === "error") {
+      set({ error: message.message });
+    } else if (message.id === pending?.id) {
+      pending = null;
+      set({
+        pendingAction: false,
+        ...(message.ok ? {} : { error: message.message ?? "That move was not accepted." }),
+      });
+    }
+  };
 
-  startGame: () => sendOverSocket({ type: "room:start" }),
+  const openRoom = (code: string, intent: RoomIntent): Promise<boolean> => {
+    let settle: (joined: boolean) => void = () => {};
+    const joined = new Promise<boolean>((resolve) => {
+      settle = resolve;
+    });
+    const mine: RoomConnection = {
+      code,
+      socket: null,
+      status: "connecting",
+      intent,
+      synced: false,
+      fresh: true,
+      joined,
+      settle,
+    };
+    // While seated elsewhere, keep that seat until this one is certain.
+    connection ??= mine;
 
-  sendGameAction: (action) =>
-    sendOverSocket({
-      type: "game:action",
-      actionId: createActionId(),
-      action,
-    }),
-}));
+    const abandon = (): void => {
+      if (connection === mine) closeRoom();
+      mine.socket?.stop();
+      settle(false);
+    };
+
+    mine.socket = new ReconnectingSocket<RoomServerMessage>({
+      target: () => ({
+        url: getSocketUrl(`/api/rooms/${code}/ws?intent=${mine.intent}`),
+        protocols: [PROTOCOL, `${AUTH_PROTOCOL_PREFIX}${session?.token ?? ""}`],
+      }),
+      onStatus: (status, failures) => {
+        mine.status = status;
+        if (status === "connecting") mine.fresh = true;
+        // Restoring goes on in the background; do not hold up the app for it.
+        if (status === "disconnected" && intent === "resume") settle(false);
+        if (connection === mine) showStatus(failures);
+      },
+      onMessage: (message) => handleRoomMessage(mine, message),
+      onFinal: (closeCode, reason) => {
+        abandon();
+        forgetRoom(code);
+        if (closeCode === CLOSE.unauthorized) endSession();
+        // A room that ended while you were away is no news worth an error.
+        const isExpected =
+          closeCode === CLOSE.left || (intent === "resume" && !mine.synced);
+        if (!isExpected || closeCode === CLOSE.unauthorized) {
+          set({ error: reason || "You were disconnected from the room." });
+        }
+      },
+    });
+
+    if (intent === "join") {
+      const timer = setTimeout(() => {
+        abandon();
+        set({ error: "Joining took too long. Please try again." });
+      }, JOIN_TIMEOUT_MS);
+      void joined.then(() => clearTimeout(timer));
+    }
+    return joined;
+  };
+
+  const send = (message: RoomClientMessage): void => {
+    if (!connection?.socket?.send(message)) {
+      set({ error: "You are offline. Try again once you are reconnected." });
+    }
+  };
+
+  const restore = async (): Promise<void> => {
+    session = loadSession();
+    if (!session) return;
+    set({ user: session.user });
+    if (session.expiresAt - Date.now() < RENEW_BEFORE_MS) {
+      // Not urgent: the current session still works.
+      await requestSession(session.user.username).catch(() => {});
+    }
+    const code = rememberedRoom();
+    if (code && !connection) await openRoom(code, "resume");
+  };
+
+  return {
+    user: null,
+    status: "disconnected",
+    publicRooms: [],
+    room: null,
+    gameState: null,
+    error: null,
+    pendingAction: false,
+
+    initialize: () => (initializing ??= restore()),
+
+    setName: async (name) => {
+      try {
+        await requestSession(name);
+        set({ error: null });
+        return true;
+      } catch (error) {
+        showError(error);
+        return false;
+      }
+    },
+
+    logout: () => {
+      connection?.socket?.send({ type: "leave" });
+      endSession();
+      set({ error: null });
+    },
+
+    clearError: () => set({ error: null }),
+
+    watchLobby: () => {
+      lobbyWatchers += 1;
+      lobby ??= new ReconnectingSocket<LobbyServerMessage>({
+        target: () => ({ url: getSocketUrl("/api/lobby/ws"), protocols: [PROTOCOL] }),
+        onStatus: (status, failures) => {
+          lobbyStatus = status;
+          if (!connection) showStatus(failures);
+        },
+        onMessage: (message) => {
+          if (message.type === "rooms") set({ publicRooms: message.rooms });
+        },
+        onFinal: () => {},
+      });
+      let isWatching = true;
+      return () => {
+        if (!isWatching) return;
+        isWatching = false;
+        lobbyWatchers -= 1;
+        if (lobbyWatchers > 0) return;
+        lobby?.stop();
+        lobby = null;
+        lobbyStatus = "disconnected";
+        set({ publicRooms: [] });
+        showStatus();
+      };
+    },
+
+    createRoom: async (settings) => {
+      try {
+        const { code } = await postJson<{ code: string }>(
+          "/api/rooms",
+          { settings },
+          session?.token
+        );
+        set({ error: null });
+        return (await openRoom(code, "join")) ? code : null;
+      } catch (error) {
+        showError(error);
+        return null;
+      }
+    },
+
+    joinRoom: async (input) => {
+      const code = normalizeRoomCode(input);
+      if (!code) {
+        set({ error: "Room codes are 6 letters or numbers." });
+        return false;
+      }
+      set({ error: null });
+      if (connection?.code === code) {
+        if (get().room || connection.intent === "join") return connection.joined;
+        // Still trying to restore this seat: start over as an explicit join.
+        closeRoom();
+      }
+      return openRoom(code, "join");
+    },
+
+    leaveRoom: async () => {
+      const leaving = connection;
+      if (!leaving) return;
+      if (leaving.socket?.send({ type: "leave" })) {
+        // The server confirms by closing the connection.
+        const deadline = Date.now() + LEAVE_TIMEOUT_MS;
+        while (connection === leaving && Date.now() < deadline) {
+          await new Promise((resolve) => setTimeout(resolve, 25));
+        }
+      }
+      if (connection === leaving) closeRoom();
+    },
+
+    updateSettings: (settings) => send({ type: "settings", settings }),
+    addBot: (difficulty) => send({ type: "addBot", difficulty }),
+    setBotDifficulty: (userId, difficulty) => send({ type: "setBot", userId, difficulty }),
+    removePlayer: (userId) => send({ type: "removePlayer", userId }),
+    startGame: () => send({ type: "start" }),
+    resumeControl: () => send({ type: "resume" }),
+
+    sendGameAction: (action) => {
+      const { gameState } = get();
+      if (!connection || !gameState || pending) return;
+      pending = {
+        type: "action",
+        id: createActionId(),
+        version: gameState.stateVersion,
+        action,
+      };
+      set({ pendingAction: true, error: null });
+      // Offline moves are sent on reconnect.
+      connection.socket?.send(pending);
+    },
+  };
+});

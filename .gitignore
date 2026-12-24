@@ -11,8 +11,6 @@ node_modules
 dist
 dist-ssr
 *.local
-server/data/users.json
-server/data/
 
 # AI training checkpoints
 shared/ai/checkpoints/
@@ -27,3 +25,8 @@ shared/ai/checkpoints/
 *.njsproj
 *.sln
 *.sw?
+
+# Cloudflare Workers
+.wrangler/
+.dev.vars*
+!.dev.vars.example

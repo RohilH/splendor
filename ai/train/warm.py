@@ -3,7 +3,7 @@ single opponent are shared out over all opponents. python warm.py in.pt out.pt <
 import sys, torch
 from model import NG, DC, NPOOL
 src, dst, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
-d = torch.load(src); s = d["net"]; k = n - 1
+d = torch.load(src); s = d.get("ema", d["net"]); k = n - 1
 def share(w, cols):  # w: [out, in]; cols: input index lists of opponents 1..3
     first = w[:, cols[0]].clone()
     for i, c in enumerate(cols): w[:, c] = first / k if i < k else 0

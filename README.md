@@ -1,224 +1,165 @@
-# Splendor Web Game
+# Splendor
 
-A web-based implementation of Splendor with:
+The board game Splendor in the browser: against computer opponents, passing one
+device around, or online with friends and strangers (2-4 players, any mix of
+people and bots).
 
-- local pass-and-play mode
-- online multiplayer mode for 2-4 players
-- name-based drop-in sessions
-- real-time gameplay over WebSockets
+React, TypeScript, Chakra UI and Zustand on the front; one Cloudflare Worker
+with Durable Objects behind it.
 
-Built with React, TypeScript, Chakra UI, Zustand, Express, and `ws`.
+## Develop
 
-## Local Development
-
-Install dependencies:
+Needs Node 22.19 or newer.
 
 ```bash
 npm install
+npm run dev        # site on http://localhost:5173, Worker on :8787
 ```
 
-Run the frontend and multiplayer backend together:
+No Cloudflare account is needed. The first run creates `.dev.vars` with a random
+local secret. Open two browsers (or a private window) to play against yourself.
+
+| Command | What it does |
+| --- | --- |
+| `npm run preview:worker` | Builds, then serves everything from the Worker on http://localhost:8787, as in production |
+| `npm run typecheck`, `npm run lint` | Static checks |
+| `npm test` | Rules, AI, client store and protocol |
+| `npm run test:worker` | Worker and Durable Objects inside workerd, the production runtime |
+| `npm run build && npm run test:online:e2e` | Full games, reconnects, a killed server and a browser against `wrangler dev` |
+| `npm run deploy:check` | Builds and validates the deployment without uploading |
+
+The online end-to-end run starts its own servers on ports 8710-8731. Run one part
+with `node online.e2e.test.mjs games` (or `resilience`, `browser`). The browser
+part needs Playwright with Chromium installed globally.
+
+## Deploy
+
+Everything runs on Cloudflare's free plan; no card is required.
 
 ```bash
-npm run dev
+npx wrangler login                                                # 1
+openssl rand -base64 48 | npx wrangler secret put SESSION_SECRET  # 2
+npm run deploy                                                    # 3
 ```
 
-Open:
+1. Opens the browser to connect your (free) Cloudflare account.
+2. Creates the key that signs player sessions, and an empty Worker named
+   "splendor" to hold it if there is none yet. Without this secret deploying
+   fails, and the server refuses to hand out sessions. Changing it later signs
+   everybody out.
+3. Builds and uploads. On a new account, Wrangler asks you to choose a
+   `workers.dev` subdomain. It then prints the address, like
+   `https://splendor.<your-subdomain>.workers.dev`.
 
-```text
-http://localhost:5173
-```
-
-Then choose **Play Online Multiplayer**, pick two unique player names in separate browser windows, create or join a public room, and start the game.
-
-### Running services separately
-
-Backend in watch mode:
+### Check it
 
 ```bash
-npm run dev:server
+npm run test:deployed -- https://splendor.<your-subdomain>.workers.dev
 ```
 
-Frontend only:
+This checks `/api/health` and invite links, then plays a whole private game with
+two scripted players and a bot. After that, open the site on a phone and a
+computer and play one round by hand. `npx wrangler tail` shows live server logs.
+
+### Your own domain
+
+**The domain's DNS is on Cloudflare.** Delete any existing DNS record for the
+exact name (for example the CNAME pointing to Vercel), uncomment `routes` in
+`wrangler.jsonc`, put in the name, and run `npm run deploy`. Cloudflare creates
+the DNS record and certificate
+([docs](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)).
+
+**The DNS is somewhere else.** Custom domains need the zone on Cloudflare; a
+CNAME from another provider
+[needs a Business plan](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+Either
+
+- use the `workers.dev` address; or
+- add the domain to Cloudflare for free and switch its nameservers at your
+  registrar (copy all other DNS records first), then follow the steps above; or
+- keep the site on Vercel at your domain and use the Worker for `/api` only:
+  1. In `wrangler.jsonc` set `"ALLOWED_ORIGINS": "https://splendor.example.com"`
+     and run `npm run deploy`.
+  2. In Vercel set `VITE_API_BASE_URL=https://splendor.<your-subdomain>.workers.dev`
+     and redeploy. `vercel.json` makes invite links work there. Remove the old
+     `VITE_WS_BASE_URL`.
+
+### Roll back
 
 ```bash
-npm run dev:client
+npx wrangler deployments list
+npx wrangler rollback            # to the previous version, or pass a version id
 ```
 
-Production-style backend start:
+Rooms are kept. A deploy or rollback drops connections for a moment; clients
+reconnect and games continue. You cannot roll back past a change to the Durable
+Object classes ([docs](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)).
 
-```bash
-npm run start:server
+## Cost
+
+$0 on the free plan. Limits reset daily at 00:00 UTC; when one is used up, online
+play fails until then and nothing is charged. The site itself and games against
+the computer keep working, because
+[static files are free and unlimited](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
+
+| Free per day | Limit | A four-player game uses about | Games per day |
+| --- | --- | --- | --- |
+| [Rows written](https://developers.cloudflare.com/durable-objects/platform/pricing/) | 100,000 | 300 (2 per turn, measured) | **330** |
+| [Durable Object requests](https://developers.cloudflare.com/durable-objects/platform/pricing/) | 100,000 | 130 (bot turns, plus messages at 20 to 1) | 750 |
+| [Durable Object duration](https://developers.cloudflare.com/durable-objects/platform/pricing/) | 13,000 GB-s | 20 with three expert bots, far less otherwise | 650 |
+| [Worker requests](https://developers.cloudflare.com/workers/platform/limits/) | 100,000 | 10-20, more with bad connections | 5,000+ |
+
+These are estimates for games of about 135 turns. The duration figure assumes an
+expert bot thinks for 1.5 s: 102 bot turns x 1.5 s x 0.125 GB = 19 GB-s. The row
+limit is reached first either way, so expert bots do not reduce capacity.
+
+If it gets popular, the [paid plan](https://developers.cloudflare.com/workers/platform/pricing/)
+is $5 a month and includes 50 million rows written, roughly 165,000 games.
+
+## How online play works
+
+```
+browser ── static files ───────────────> Cloudflare (free, no code runs)
+   │
+   ├── POST /api/session, /api/rooms ──> Worker ──> Lobby (one Durable Object)
+   ├── WS /api/lobby/ws ───────────────> Worker ──> Lobby
+   └── WS /api/rooms/CODE/ws ──────────> Worker ──> Room (one Durable Object each)
 ```
 
-Typecheck the backend:
+- `worker/index.ts` checks origins, sessions and rate limits, then routes.
+- `worker/room.ts` is one table. It is the only authority: it validates every
+  message, applies moves with `shared/game`, stores the room after each change and
+  sends every player their own redacted view. `worker/roomLogic.ts` has the rules
+  about seats, turns and time, without I/O.
+- `worker/lobby.ts` keeps the public room list and the caps on open rooms.
+- `worker/bots.ts` chooses bot moves; an agent that fails is replaced by a simpler one.
+- `shared/protocol/messages.ts` defines and validates all messages.
+- `src/store/onlineSessionStore.ts` is the client side.
 
-```bash
-npm run typecheck:server
-```
+Rooms sleep between moves. Connections stay open, heartbeats are answered without
+waking them, and everything timed uses alarms. Timings and caps are in
+`worker/config.ts`:
 
-## Testing
+- **Bots** move after 1-2 seconds, one move per wake-up. Each has its own difficulty.
+- **Lost connection:** the turn waits 45 seconds, then a bot plays it. After two
+  missed turns in a row the bot keeps the seat until the player takes it back.
+- **Leaving mid-game** hands the seat to a bot at once. Rejoining is possible.
+- **Turn timer** (optional, 60 or 120 seconds) works the same way.
+- **Nobody connected:** the game pauses. It leaves the lobby after 30 seconds and is
+  deleted after 30 minutes (15 before the game starts, 5 after it ends).
+- **Host gone** for 30 seconds: someone else becomes host.
 
-Run unit tests:
+Players are guests: a signed token with a random id and a name, valid for 30 days
+and kept in the browser. There are no accounts, passwords or stored personal data.
+IP addresses are only used, hashed, for limits on open rooms and connections.
 
-```bash
-npm test
-```
+### Notes for contributors
 
-Run unit tests in watch mode:
-
-```bash
-npm run test:watch
-```
-
-Run browser E2E:
-
-```bash
-npm run dev &
-node e2e.test.mjs
-```
-
-Run online multiplayer E2E:
-
-```bash
-npm run dev &
-npm run test:online:e2e
-```
-
-Generate the multiplayer demo video:
-
-```bash
-npm run dev &
-npm run demo:online:video
-```
-
-## Online Architecture
-
-HTTP endpoints:
-
-- `POST /api/auth/session`
-- `GET /api/auth/me`
-- `GET /api/health`
-
-WebSocket endpoint:
-
-- `WS /ws`
-
-The server is authoritative for room state, move validation, and turn progression. That means the backend must run as a long-lived Node process. The current implementation keeps room state in memory and stores users in a file, so it is not a good fit for a serverless backend.
-
-## Environment Variables
-
-Backend variables:
-
-- `PORT` default `3001`
-- `JWT_SECRET` required in production
-- `USER_STORE_FILE` file path for persisted users
-- `ALLOWED_ORIGINS` comma-separated frontend origin allowlist
-- `REQUEST_LOGGING_ENABLED` enable HTTP request logging, default `true`
-- `WS_HEARTBEAT_INTERVAL_MS` default `15000`
-- `STALE_ROOM_CLEANUP_INTERVAL_MS` default `30000`
-- `RECONNECT_GRACE_MS` default `900000`
-- `IDLE_ROOM_TTL_MS` default `120000`
-
-Frontend variables:
-
-- `VITE_API_BASE_URL` optional external API base URL, e.g. `https://api.splendor.rohil.org`
-- `VITE_WS_BASE_URL` optional external websocket URL, e.g. `wss://api.splendor.rohil.org/ws`
-
-If the frontend variables are unset, local development continues to use same-origin `/api` and `/ws` through the Vite proxy.
-
-## Recommended Production Setup
-
-Use:
-
-- `Vercel` for the frontend
-- `Railway` for the backend
-
-This repo now supports that split deployment model directly.
-
-### Why Railway
-
-The backend uses:
-
-- a long-lived Node server
-- raw WebSocket upgrades
-- in-memory multiplayer room state
-- file-backed player-name persistence
-
-That architecture works well on Railway, Render, or Fly.io, but not as a Vercel serverless backend.
-
-## Railway Backend Deployment
-
-### What the repo provides
-
-- `Dockerfile` for a production backend container
-- `railway.json` with a healthcheck path
-- `npm run start:server` for a production-style backend start
-- `tsconfig.server.json` for backend compilation and typechecking
-
-### What you need to do manually
-
-1. Create or log into a Railway account.
-2. Create a new Railway project and connect it to this repository.
-3. Add a volume to the backend service.
-4. Set Railway environment variables:
-
-```text
-JWT_SECRET=<strong-random-secret>
-USER_STORE_FILE=/data/users.json
-ALLOWED_ORIGINS=https://splendor.rohil.org
-REQUEST_LOGGING_ENABLED=true
-```
-
-Add any optional timing overrides only if you need them.
-
-5. Deploy the service and confirm the backend healthcheck works:
-
-```text
-https://<your-railway-domain>/api/health
-```
-
-6. Optionally add a custom backend domain such as `api.splendor.rohil.org`.
-7. If you use a custom domain, add the required DNS record in your DNS provider.
-
-### Persistence note
-
-User accounts are currently stored in a JSON file by `server/auth/userStore.ts`. Use a Railway volume so that registrations survive restarts and redeploys. Because room state is still in memory, keep the backend as a single running instance for now.
-
-## Vercel Frontend Deployment
-
-After the Railway backend is live, set these Vercel environment variables for the frontend project:
-
-```text
-VITE_API_BASE_URL=https://<your-railway-backend-domain>
-VITE_WS_BASE_URL=wss://<your-railway-backend-domain>/ws
-```
-
-Then redeploy the frontend.
-
-If you use a custom backend domain like `api.splendor.rohil.org`, the values become:
-
-```text
-VITE_API_BASE_URL=https://api.splendor.rohil.org
-VITE_WS_BASE_URL=wss://api.splendor.rohil.org/ws
-```
-
-## Production Verification Checklist
-
-After Railway and Vercel are configured:
-
-1. Open the live frontend at `https://splendor.rohil.org/`.
-2. Confirm browser logs show auth and websocket connection attempts.
-3. Confirm `https://<backend-domain>/api/health` returns JSON.
-4. Register a new user from the live site.
-5. Log in with that user from the live site.
-6. Open a second browser session, create and join a room, and verify websocket updates flow between both clients.
-
-## Current Limitations
-
-- user auth is file-backed, not database-backed
-- multiplayer room state is in-memory, so horizontal scaling is not supported yet
-- the backend should stay single-instance until room state is moved to shared infrastructure such as Redis or a database
+- Deployed Workers [freeze the clock while code runs](https://developers.cloudflare.com/workers/runtime-apis/performance/),
+  though `wrangler dev` does not. Bot searches must be limited by iterations, never
+  by elapsed time. A test enforces this.
+- `public/_headers` sets the Content-Security-Policy. Scripts, fonts and data must
+  come from the site itself.
 
 ## License
 

@@ -1,0 +1,58 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "splendor",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "workers_dev": true,
+  "upload_source_maps": true,
+
+  // To serve the game from your own domain (its DNS zone must be on
+  // Cloudflare), uncomment this and redeploy. See README.
+  // "routes": [{ "pattern": "splendor.example.com", "custom_domain": true }],
+
+  // The built site. Files are served without running the Worker (free and
+  // unlimited); only /api/* reaches worker/index.ts.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOMS", "class_name": "Room" },
+      { "name": "LOBBY", "class_name": "Lobby" }
+    ]
+  },
+  // SQLite-backed classes are the ones included in the free plan.
+  "exports": {
+    "Room": { "type": "durable-object", "storage": "sqlite" },
+    "Lobby": { "type": "durable-object", "storage": "sqlite" }
+  },
+
+  // Deploying fails until this exists: npx wrangler secret put SESSION_SECRET
+  "secrets": { "required": ["SESSION_SECRET"] },
+
+  "vars": {
+    // Extra site origins allowed to use this backend, comma separated, e.g.
+    // "https://splendor.vercel.app". The Worker's own origin always works.
+    "ALLOWED_ORIGINS": "",
+    // JSON overrides for worker/config.ts. Used by tests to speed games up.
+    "TUNING": ""
+  },
+
+  // Per visitor IP (hashed). Approximate and per Cloudflare location; hard caps
+  // live in the Durable Objects.
+  "ratelimits": [
+    { "name": "API_LIMIT", "namespace_id": "7101", "simple": { "limit": 60, "period": 60 } },
+    { "name": "SOCKET_LIMIT", "namespace_id": "7102", "simple": { "limit": 120, "period": 60 } }
+  ],
+
+  // Only our own log lines: invocation logs would include request headers.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false }
+  }
+}

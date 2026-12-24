@@ -1,13 +1,17 @@
 import type { Network } from "./net";
 import { plannerAction } from "./planner";
 import { scriptedAction } from "./scripted";
-import { composeAction, type Sim } from "./sim";
+import type { SearchOptions } from "./search";
+import { PHASE_DISCARD, composeAction, type Sim } from "./sim";
 import type { AgentOptions, AiAgent, AiDifficulty } from "./types";
 
 export type { AgentOptions, AiAgent, AiDifficulty };
 
-/** About 1.5 s per move on a mid-range phone. */
-export const DEFAULT_EXPERT_ITERATIONS = 600;
+/**
+ * Cap on expert's search per move; roughly 0.3 ms each on a desktop and about
+ * 1 ms on a mid-range phone. Slow devices should also pass `timeLimitMs`.
+ */
+export const DEFAULT_EXPERT_ITERATIONS = 1500;
 
 /** Scores have a spread of roughly 0-60; this much noise makes frequent mistakes. */
 const EASY_NOISE = 25;
@@ -49,14 +53,19 @@ export const loadAgent = async (
   if (difficulty === "medium") return agent((s) => plannerAction(s, rng));
   const [net, { greedy, search }] = await Promise.all([loadNetwork(playerCount), import("./search")]);
   if (difficulty === "hard") return agent((s) => greedy(s, net));
-  const limits = {
-    maxIterations: options.maxIterations ?? DEFAULT_EXPERT_ITERATIONS,
-    timeLimitMs: options.timeLimitMs,
-    candidates: 12,
-    explore: 1,
-    fpu: 0.05,
-    valueScale: 50,
-    widen: 1,
-  };
-  return agent((s) => search(s, net, limits, rng).action);
+  const cap = options.maxIterations ?? DEFAULT_EXPERT_ITERATIONS;
+  return agent((s) => {
+    // Returning tokens is a follow-up decision (up to three per move): think less.
+    const effort = s.phase === PHASE_DISCARD ? 0.25 : 1;
+    const limits: SearchOptions = {
+      maxIterations: Math.max(1, Math.round(cap * effort)),
+      timeLimitMs: options.timeLimitMs === undefined ? undefined : options.timeLimitMs * effort,
+      candidates: 12,
+      explore: 1,
+      fpu: 0.05,
+      valueScale: 50,
+      widen: 1,
+    };
+    return search(s, net, limits, rng).action;
+  });
 };

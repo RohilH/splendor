@@ -1,88 +1,42 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseApiResponse } from "../httpClient";
 import { getApiUrl, getSocketUrl } from "../runtimeConfig";
 
-const originalApiBaseUrl = import.meta.env.VITE_API_BASE_URL;
-const originalWsBaseUrl = import.meta.env.VITE_WS_BASE_URL;
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
-const setRuntimeEnv = (values: {
-  apiBaseUrl?: string | undefined;
-  wsBaseUrl?: string | undefined;
-}): void => {
-  const env = import.meta.env as Record<string, string | undefined>;
-  if (values.apiBaseUrl === undefined) {
-    delete env.VITE_API_BASE_URL;
-  } else {
-    env.VITE_API_BASE_URL = values.apiBaseUrl;
-  }
-
-  if (values.wsBaseUrl === undefined) {
-    delete env.VITE_WS_BASE_URL;
-  } else {
-    env.VITE_WS_BASE_URL = values.wsBaseUrl;
-  }
-};
-
-describe("runtimeConfig", () => {
-  afterEach(() => {
-    setRuntimeEnv({
-      apiBaseUrl: originalApiBaseUrl,
-      wsBaseUrl: originalWsBaseUrl,
-    });
+describe("server addresses", () => {
+  it("are same-origin by default", () => {
+    vi.stubGlobal("window", { location: { href: "https://game.example/r/ABC123" } });
+    expect(getApiUrl("/api/session")).toBe("/api/session");
+    expect(getSocketUrl("/api/lobby/ws")).toBe("wss://game.example/api/lobby/ws");
   });
 
-  it("builds API urls from VITE_API_BASE_URL", () => {
-    setRuntimeEnv({
-      apiBaseUrl: "https://api.example.com/",
-      wsBaseUrl: undefined,
-    });
-
-    expect(getApiUrl("/api/auth/session")).toBe("https://api.example.com/api/auth/session");
-  });
-
-  it("derives websocket url from VITE_API_BASE_URL when VITE_WS_BASE_URL is unset", () => {
-    setRuntimeEnv({
-      apiBaseUrl: "https://api.example.com/base/",
-      wsBaseUrl: undefined,
-    });
-
-    expect(getSocketUrl()).toBe("wss://api.example.com/ws");
-  });
-
-  it("prefers VITE_WS_BASE_URL when configured", () => {
-    setRuntimeEnv({
-      apiBaseUrl: "https://api.example.com",
-      wsBaseUrl: "wss://ws.example.com/socket",
-    });
-
-    expect(getSocketUrl()).toBe("wss://ws.example.com/socket");
+  it("follow VITE_API_BASE_URL", () => {
+    vi.stubGlobal("window", { location: { href: "http://localhost:5173/" } });
+    vi.stubEnv("VITE_API_BASE_URL", "https://api.example/");
+    expect(getApiUrl("/api/session")).toBe("https://api.example/api/session");
+    expect(getSocketUrl("/api/rooms/A/ws?intent=join")).toBe("wss://api.example/api/rooms/A/ws?intent=join");
   });
 });
 
 describe("parseApiResponse", () => {
-  it("returns parsed JSON for successful responses", async () => {
-    const response = new Response(JSON.stringify({ ok: true }), {
-      status: 200,
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-
-    await expect(parseApiResponse<{ ok: boolean }>(response, "/api/health")).resolves.toEqual({
-      ok: true,
-    });
+  it("returns the body", async () => {
+    await expect(parseApiResponse(Response.json({ ok: true }))).resolves.toEqual({ ok: true });
   });
 
-  it("surfaces non-JSON backend errors without JSON parse failures", async () => {
-    const response = new Response("The page could not be found", {
-      status: 404,
-      headers: {
-        "Content-Type": "text/plain",
-      },
-    });
+  it("passes on the server's message and status", async () => {
+    await expect(
+      parseApiResponse(Response.json({ message: "Slow down." }, { status: 429 }))
+    ).rejects.toMatchObject({ message: "Slow down.", status: 429 });
+  });
 
-    await expect(parseApiResponse(response, "/api/auth/session")).rejects.toThrow(
-      "Backend returned a non-JSON 404 response"
-    );
+  it.each([
+    new Response("<html>Bad gateway</html>", { status: 502 }),
+    new Response("<html>index</html>", { status: 200 }),
+  ])("hides anything that is not our API", async (response) => {
+    await expect(parseApiResponse(response)).rejects.toThrow("not responding");
   });
 });
