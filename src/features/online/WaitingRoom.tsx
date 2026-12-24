@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { BotDifficulty, RoomPlayer } from "../../../shared/onlineTypes";
 import { Icon } from "../../art/icons";
 import { BRAND } from "../../brand";
@@ -60,6 +60,23 @@ const Invite = ({ code }: { code: string }) => {
 };
 
 type Dialog = { kind: "add" } | { kind: "edit"; bot: RoomPlayer } | { kind: "settings" } | { kind: "leave" } | null;
+
+/** Shows a choice at once instead of after the trip to the server and back. */
+const Draft = <T,>({
+  initial,
+  onChange,
+  children,
+}: {
+  initial: T;
+  onChange: (value: T) => void;
+  children: (value: T, change: (value: T) => void) => ReactNode;
+}) => {
+  const [value, setValue] = useState(initial);
+  return children(value, (next) => {
+    setValue(next);
+    onChange(next);
+  });
+};
 
 export const WaitingRoom = () => {
   const user = useOnline((state) => state.user);
@@ -198,11 +215,9 @@ export const WaitingRoom = () => {
             </button>
           }
         >
-          <DifficultyPicker
-            label="Difficulty"
-            value={players.find((player) => player.userId === dialog.bot.userId)?.bot ?? "medium"}
-            onChange={(level) => online().setBotDifficulty(dialog.bot.userId, level)}
-          />
+          <Draft initial={dialog.bot.bot ?? "medium"} onChange={(level) => online().setBotDifficulty(dialog.bot.userId, level)}>
+            {(value, change) => <DifficultyPicker label="Difficulty" value={value} onChange={change} />}
+          </Draft>
         </Sheet>
       )}
       {dialog?.kind === "settings" && (
@@ -215,7 +230,9 @@ export const WaitingRoom = () => {
             </button>
           }
         >
-          <RoomSettingsForm value={settings} minPlayers={players.length} onChange={(next) => online().updateSettings(next)} />
+          <Draft initial={settings} onChange={(next) => online().updateSettings(next)}>
+            {(value, change) => <RoomSettingsForm value={value} minPlayers={players.length} onChange={change} />}
+          </Draft>
         </Sheet>
       )}
       {dialog?.kind === "leave" && (

@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Icon } from "../../art/icons";
 import { Confirm } from "../../ui/Sheet";
 import { Table } from "../table/Table";
-import { ConnectionNotice, ErrorNotice } from "./ErrorNotice";
-import { online, useOnline } from "./onlineStore";
+import { ConnectionBanner, ErrorNotice } from "./ErrorNotice";
+import { online, useOffline, useOnline } from "./onlineStore";
 
 /** Seconds until the deadline by the server's clock, ticking locally. */
 const useCountdown = (deadline: number | null, serverNow: number): number | null => {
@@ -26,6 +26,7 @@ export const OnlineTable = () => {
   const busy = useOnline((state) => state.pendingAction);
   const error = useOnline((state) => state.error);
   const connected = useOnline((state) => state.status === "connected");
+  const offline = useOffline();
   const [leaving, setLeaving] = useState(false);
   const secondsLeft = useCountdown(game?.isGameOver ? null : (room?.turnDeadline ?? null), room?.serverNow ?? 0);
 
@@ -70,8 +71,8 @@ export const OnlineTable = () => {
         onResume={away ? () => online().resumeControl() : undefined}
         secondsLeft={secondsLeft}
         banner={
-          !connected ? (
-            <ConnectionNotice />
+          offline ? (
+            <ConnectionBanner />
           ) : error ? (
             <ErrorNotice />
           ) : undefined

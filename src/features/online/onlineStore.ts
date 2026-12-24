@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { StoreApi, UseBoundStore } from "zustand";
 import type {
   BotDifficulty,
@@ -37,9 +38,7 @@ export interface OnlineSessionApi {
 
 type OnlineStore = UseBoundStore<StoreApi<OnlineSessionApi>>;
 
-// WIRING: once onlineSessionStore implements the contract, drop the cast:
-//   let store: OnlineStore = useOnlineSessionStore;
-let store: OnlineStore = useOnlineSessionStore as unknown as OnlineStore;
+let store: OnlineStore = useOnlineSessionStore;
 
 /** Swapped for the mock in development (?mock=...); never in production. */
 export const setOnlineStore = (next: OnlineStore): void => {
@@ -48,3 +47,18 @@ export const setOnlineStore = (next: OnlineStore): void => {
 
 export const useOnline = <T,>(select: (state: OnlineSessionApi) => T): T => store(select);
 export const online = (): OnlineSessionApi => store.getState();
+
+/** True once a lost connection has lasted long enough to be worth mentioning. */
+export const useOffline = (): boolean => {
+  const connected = useOnline((state) => state.status === "connected");
+  const [offline, setOffline] = useState(false);
+  useEffect(() => {
+    if (connected) {
+      setOffline(false);
+      return;
+    }
+    const timer = setTimeout(() => setOffline(true), 900);
+    return () => clearTimeout(timer);
+  }, [connected]);
+  return offline;
+};

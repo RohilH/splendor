@@ -1,11 +1,13 @@
 /**
  * Plays the real UI by clicking it: npm run test:e2e
+ * Run some of them with: npm run test:e2e -- "part of the name"
  * Starts its own dev server unless BASE_URL is set (then the mock online flow,
  * which exists only in development, is skipped).
  */
 import assert from "node:assert/strict";
 import { applyGameAction } from "./shared/game/engine";
 import { chooseAction, cheap, crowd, playOut, saved, seededRng } from "./tests/ui/fixtures";
+import { button, dialog, perform, pick, returnTokens } from "./tests/ui/clicks.mjs";
 import { chromium, openPage, runJobs, withServer } from "./tests/ui/harness";
 
 const KEY = "fivestone.local-game";
@@ -15,8 +17,6 @@ const zero = { diamond: 0, sapphire: 0, emerald: 0, ruby: 0, onyx: 0, gold: 0 };
 
 const read = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), KEY);
 const state = async (page) => (await read(page)).gameState;
-const button = (page, name) => page.getByRole("button", { name });
-const dialog = (page, name) => page.getByRole("dialog", { name });
 
 const waitVersion = (page, version) =>
   page.waitForFunction(([key, v]) => JSON.parse(localStorage.getItem(key)).gameState.stateVersion >= v, [KEY, version]);
@@ -26,57 +26,6 @@ const openSave = async (page, base, save) => {
   await page.evaluate(([key, value]) => localStorage.setItem(key, value), [KEY, save]);
   await page.goto(`${base}/play`);
   await page.locator(".table").waitFor();
-};
-
-const returnTokens = async (page, discard) => {
-  const sheet = dialog(page, /^Return/);
-  for (const [gem, count] of Object.entries(discard)) {
-    for (let i = 0; i < count; i += 1) await sheet.getByRole("button", { name: new RegExp(`^Return a ${gem}`) }).click();
-  }
-  await sheet.getByRole("button", { name: "Return and finish" }).click();
-};
-
-/** Perform an engine action the way a person would. */
-const perform = async (page, action) => {
-  switch (action.type) {
-    case "take_gems": {
-      for (const [gem, count] of Object.entries(action.gems)) {
-        for (let i = 0; i < count; i += 1) await page.locator(`[data-anchor="bank:${gem}"]`).click();
-      }
-      await button(page, /^Take \d$/).click();
-      if (action.discard) await returnTokens(page, action.discard);
-      break;
-    }
-    case "purchase_card":
-      await page.locator(`[data-anchor="slot:${action.level}:${action.cardIndex}"] button`).click();
-      await button(page, /^Buy/).click();
-      break;
-    case "purchase_reserved_card":
-      await page.locator(".reserve li").nth(action.cardIndex).locator("button").click();
-      await button(page, /^Buy/).click();
-      break;
-    case "reserve_card":
-      await page.locator(`[data-anchor="slot:${action.level}:${action.cardIndex}"] button`).click();
-      await button(page, /^Reserve/).last().click();
-      if (action.discard) await returnTokens(page, action.discard);
-      break;
-    case "reserve_deck":
-      await page.locator(`[data-anchor="deck:${action.level}"]`).click();
-      await page.locator("dialog").getByRole("button", { name: /^Reserve/ }).click();
-      if (action.discard) await returnTokens(page, action.discard);
-      break;
-    case "select_noble":
-      await page.locator(".noble-choice-button").nth(action.nobleIndex).click();
-      break;
-    case "end_turn":
-      if (await button(page, "No moves: pass").isVisible()) await button(page, "No moves: pass").click();
-      else {
-        await button(page, "Menu").click();
-        await button(page, "Pass this turn").click();
-      }
-      await dialog(page, "Pass this turn?").getByRole("button", { name: "Pass", exact: true }).click();
-      break;
-  }
 };
 
 /** Mostly the greedy player, but it also draws blind and overfills its hand. */
@@ -119,8 +68,12 @@ const fullGame = (browser, base, { players, viewport, seed }) => async () => {
     const action = decide(game, rng, seen);
     const expected = applyGameAction(game, game.players[game.currentPlayer].userId, action);
     assert.equal(expected.error, undefined);
-    await perform(page, action);
-    await waitVersion(page, game.stateVersion + 1);
+    try {
+      await perform(page, action);
+      await waitVersion(page, game.stateVersion + 1);
+    } catch (error) {
+      throw new Error(`move ${move} ${JSON.stringify(action)}: ${error.message}`);
+    }
     game = await state(page);
     assert.deepEqual(game.players, expected.state.players, `move ${move} (${action.type}) did what the engine says`);
     seen[action.type] = true;
@@ -145,8 +98,8 @@ const mixedTable = (browser, base) => async () => {
   await page.getByLabel("Name for seat 2", { exact: true }).fill("Ben");
   for (const [seat, level] of [[3, "Hard"], [4, "Expert"]]) {
     await button(page, "Add a player").click();
-    await page.getByRole("group", { name: `Seat ${seat} is played by` }).getByText("Computer").click();
-    await page.getByRole("group", { name: `Difficulty for seat ${seat}` }).getByText(level).click();
+    await pick(page, `Seat ${seat} is played by`, "Computer");
+    await pick(page, `Difficulty for seat ${seat}`, level);
   }
   await page.getByLabel("Shuffle who goes first").uncheck();
   await button(page, "Deal the cards").click();
@@ -334,17 +287,17 @@ const onlineFlow = (browser, base) => async () => {
   await button(page, "Dismiss").click();
 
   await button(page, "Create a room").click();
-  await page.getByRole("group", { name: "Seats" }).getByText("3").click();
+  await pick(page, "Seats", "3");
   await button(page, "Create room").click();
   await page.getByText("1 of 3").waitFor();
   assert.ok(await button(page, "Waiting for a second player").isDisabled());
   for (const level of ["Hard", "Easy"]) {
     await button(page, "Add computer").click();
-    await page.getByRole("group", { name: "Difficulty" }).getByText(level).click();
+    await pick(page, "Difficulty", level);
     await button(page, "Add to the table").click();
   }
   await button(page, "Change Bram's level").click();
-  await page.getByRole("group", { name: "Difficulty" }).getByText("Expert").click();
+  await pick(page, "Difficulty", "Expert");
   await button(page, "Done").click();
   assert.deepEqual(await page.locator(".rooms .level-badge").allInnerTexts(), ["Hard", "Expert"]);
   await button(page, "Start with 3 players").click();
@@ -381,6 +334,7 @@ await withServer(5310, async (base) => {
     { name: "three computers of different levels finish a game", run: versusComputer(browser, base) },
   ];
   if (!process.env.BASE_URL) jobs.push({ name: "online screens against the mock store", run: onlineFlow(browser, base) });
-  await runJobs(jobs);
+  const only = process.argv[2];
+  await runJobs(only ? jobs.filter((job) => job.name.includes(only)) : jobs);
   await browser.close();
 });

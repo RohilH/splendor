@@ -27,6 +27,7 @@ import { Confirm, Sheet } from "../../ui/Sheet";
 import { HowToPlay } from "../home/HowToPlay";
 import { CardBack, CardFace } from "./CardFace";
 import { useFlights } from "./flights";
+import { useGameKey } from "./useGameKey";
 import { BonusStrip, Holdings } from "./Holdings";
 import { MoveLine } from "./MoveLine";
 import { NobleTile, nobleLabel } from "./NobleTile";
@@ -76,7 +77,10 @@ const SeatBadge = ({ seat }: { seat: SeatInfo }) => (
   </>
 );
 
-export const Table = ({
+/** Every game gets a fresh table: no leftover choices, dialogs or animations. */
+export const Table = (props: TableProps) => <GameTable key={useGameKey(props.game)} {...props} />;
+
+const GameTable = ({
   game,
   viewer,
   personal,

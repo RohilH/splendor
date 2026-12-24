@@ -1,5 +1,5 @@
 import { Icon } from "../../art/icons";
-import { online, useOnline } from "./onlineStore";
+import { online, useOffline, useOnline } from "./onlineStore";
 
 export const ErrorNotice = () => {
   const error = useOnline((state) => state.error);
@@ -14,12 +14,13 @@ export const ErrorNotice = () => {
   );
 };
 
-export const ConnectionNotice = () => {
-  const status = useOnline((state) => state.status);
-  if (status === "connected") return null;
+export const ConnectionBanner = () => {
+  const inRoom = useOnline((state) => state.room !== null);
   return (
     <div className="reconnecting" role="status">
-      <Icon name="wifiOff" /> {status === "connecting" ? "Reconnecting…" : "You are offline. Trying again…"}
+      <Icon name="wifiOff" /> {inRoom ? "Reconnecting…" : "Connecting…"}
     </div>
   );
 };
+
+export const ConnectionNotice = () => (useOffline() ? <ConnectionBanner /> : null);

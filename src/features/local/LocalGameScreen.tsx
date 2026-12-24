@@ -56,7 +56,6 @@ export const LocalGameScreen = () => {
   return (
     <>
       <Table
-        key={gameState.players.map((player) => player.name).join()}
         game={view}
         viewer={viewer}
         personal={personal}

@@ -33,7 +33,9 @@ export const OnlineScreen = ({ code }: { code: string | null }) => {
     setJoining(true);
     const joined = await online().joinRoom(target);
     setJoining(false);
-    if (!joined) navigate("/online", true);
+    // A failed switch leaves you where you were.
+    const seat = online().room?.code;
+    if (!joined) navigate(seat ? `/r/${seat}` : "/online", true);
   };
 
   useEffect(() => {
@@ -77,12 +79,9 @@ export const OnlineScreen = ({ code }: { code: string | null }) => {
           onClose={() => setSwitchTo(null)}
           onConfirm={() => {
             const target = switchTo;
-            void online()
-              .leaveRoom()
-              .then(() => {
-                setSwitchTo(null);
-                return join(target);
-              });
+            setSwitchTo(null);
+            // The store gives up the old seat only once the new one is certain.
+            void join(target);
           }}
         >
           You are still in room {room.code}. Switching leaves it{room.status === "playing" ? ", and a bot takes over your seat" : ""}.
