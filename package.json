@@ -19,21 +19,13 @@
     "test:worker": "node worker/dev/prepare.mjs && vitest run --config vitest.worker.config.ts",
     "test:online:e2e": "node online.e2e.test.mjs",
     "train:q": "tsx scripts/trainQ.ts",
-    "test:deployed": "node worker/e2e/smoke.mjs"
+    "test:deployed": "node worker/e2e/smoke.mjs",
+    "test:e2e": "tsx e2e.test.mjs",
+    "test:layout": "tsx tests/ui/layout.ts"
   },
   "dependencies": {
-    "@chakra-ui/react": "^2.10.4",
-    "@chakra-ui/theme": "^3.4.6",
-    "@chakra-ui/theme-tools": "^2.2.6",
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@types/canvas-confetti": "^1.9.0",
-    "canvas-confetti": "^1.9.3",
-    "framer-motion": "^10.18.0",
     "react": "^18.3.1",
-    "react-confetti": "^6.2.2",
     "react-dom": "^18.3.1",
-    "react-use": "^17.6.0",
     "zustand": "^5.0.2"
   },
   "devDependencies": {
@@ -49,7 +41,6 @@
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
-    "puppeteer": "^24.37.5",
     "tsx": "^4.23.16",
     "typescript": "~5.6.2",
     "typescript-eslint": "^8.18.2",

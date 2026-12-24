@@ -199,7 +199,7 @@ export class Player {
 }
 
 /** Buys the most valuable affordable card, else collects for the cheapest one. */
-const chooseMove = (game, userId) => {
+export const chooseMove = (game, userId) => {
   if (game.pendingNobleSelectionPlayerId) return { type: "select_noble", nobleIndex: 0 };
   const me = game.players.find((player) => player.userId === userId);
   const missing = (card) =>
