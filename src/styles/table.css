@@ -1,0 +1,1916 @@
+/*
+ * One set of elements, three arrangements:
+ *   portrait            stacked: status, rivals, nobles, cards, bank, you
+ *   landscape           columns: rivals | nobles | cards | bank and you
+ *   squarish landscape  as above with the nobles in a row over the cards
+ * The card grid measures its own box, so cards are always as large as fits.
+ */
+.table {
+  --gap: 6px;
+  position: relative;
+  display: grid;
+  gap: var(--gap);
+  height: 100dvh;
+  padding: calc(4px + var(--safe-t)) calc(8px + var(--safe-r)) calc(8px + var(--safe-b)) calc(8px + var(--safe-l));
+  overflow: hidden;
+  background: var(--table)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240' fill='none' stroke='%231b353e' stroke-width='2'%3E%3Cpath d='M0 40C60 10 120 70 180 40S300 10 360 40M0 80C60 50 120 118 180 84S300 46 360 80M0 120C70 96 120 150 180 126S290 92 360 120M0 160C60 140 130 186 190 164S300 136 360 160M0 200C60 176 120 232 180 206S300 176 360 200M0 0C60-28 120 28 180 2S300-26 360 0M0 240C60 212 120 268 180 242S300 214 360 240'/%3E%3C/svg%3E");
+  grid-template:
+    "menu status log" 44px
+    "rivals rivals rivals" auto
+    "nobles nobles nobles" auto
+    "board board board" minmax(0, 1fr)
+    "bank bank bank" auto
+    "me me me" auto
+    "dock dock dock" auto
+    / 44px minmax(0, 1fr) 44px;
+}
+.area-menu { grid-area: menu; }
+.area-status { grid-area: status; }
+.area-log { grid-area: log; }
+.area-rivals { grid-area: rivals; }
+.area-nobles { grid-area: nobles; }
+.area-board { grid-area: board; }
+.area-bank { grid-area: bank; }
+.area-me { grid-area: me; }
+.area-reserve { grid-area: reserve; }
+.area-actions { grid-area: actions; }
+.area-feed { display: none; }
+.dock {
+  grid-area: dock;
+  display: flex;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+/* Status */
+.status {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  text-align: center;
+  animation: status-in 0.35s;
+}
+@keyframes status-in {
+  from { transform: translateY(-8px); opacity: 0; }
+}
+.status-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 1.125rem/1.15 var(--display);
+  min-width: 0;
+}
+.status-text {
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.is-my-turn .status-turn {
+  color: var(--gold);
+}
+.status-line {
+  height: 20px;
+  font-size: 0.8125rem;
+  line-height: 20px;
+  color: var(--muted);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.status-final {
+  color: var(--gold);
+}
+.timer {
+  flex: none;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--panel-up);
+  color: var(--text);
+  font: 700 0.875rem/1.35 var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.timer.is-low {
+  background: #ffd9d0;
+  color: #8f1500;
+}
+.move-visual {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.move-name {
+  color: var(--text);
+}
+.move-gems {
+  display: inline-flex;
+}
+.move-gems .gem {
+  width: 18px;
+  margin-right: -3px;
+}
+.move-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 20px;
+  padding: 0 5px 0 3px;
+  border-radius: 4px;
+  background: var(--panel-up);
+  color: #fff;
+}
+.move-card .gem {
+  width: 15px;
+}
+
+/* Suit colours used by counters */
+.suit-diamond { --suit: var(--diamond); --suit-ink: #12303d; }
+.suit-sapphire { --suit: var(--sapphire); --suit-ink: #fff; }
+.suit-emerald { --suit: var(--emerald); --suit-ink: #fff; }
+.suit-ruby { --suit: var(--ruby); --suit-ink: #fff; }
+.suit-onyx { --suit: #3f4552; --suit-ink: #fff; }
+.suit-gold { --suit: var(--suit-gold); --suit-ink: var(--gold-ink); }
+
+.points {
+  font: 800 1.625rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  animation: pop 0.4s;
+}
+.pop {
+  animation: pop 0.4s;
+}
+@keyframes pop {
+  40% { transform: scale(1.35); }
+}
+.bonus {
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--suit);
+  color: var(--suit-ink);
+  font: 800 0.875rem/1 var(--display);
+}
+.bonus.is-zero {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--suit);
+  color: var(--muted);
+}
+
+/* Rivals */
+.rivals {
+  display: flex;
+  gap: var(--gap);
+  min-width: 0;
+}
+.rivals li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.rival {
+  display: grid;
+  grid-template: "name points" auto "strip points" auto "counts counts" auto / minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 6px;
+  width: 100%;
+  height: 100%;
+  padding: 5px 7px 6px;
+  border-radius: 9px;
+  background: var(--panel);
+  text-align: left;
+  transition: box-shadow 0.2s;
+}
+.rival.is-active {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.rival-name {
+  grid-area: name;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  line-height: 1.15;
+}
+.rival .points {
+  grid-area: points;
+  font-size: 1.75rem;
+}
+.bonus-strip {
+  grid-area: strip;
+  display: flex;
+  gap: 2px;
+}
+.bonus-strip .bonus {
+  width: 18px;
+  height: 17px;
+  font-size: 0.8125rem;
+  border-radius: 3px;
+}
+.rival-counts {
+  grid-area: counts;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 13px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.rival-counts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.rival-counts .icon {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.8;
+}
+.rival-counts .is-full {
+  color: var(--gold);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+}
+/* Tight spots show strength as bars alone; the sheet and label spell it out. */
+.rival .level-badge {
+  font-size: 0;
+  gap: 0;
+}
+.players-4 .rival {
+  grid-template: "name points" auto "strip strip" auto "counts counts" auto / minmax(0, 1fr) auto;
+  gap: 3px 4px;
+}
+.players-4 .rival .points {
+  font-size: 1.25rem;
+}
+.players-4 .bonus-strip .bonus {
+  flex: 1;
+  width: auto;
+}
+.players-4 .rival-counts {
+  gap: 6px;
+}
+.rival-holdings {
+  display: none;
+}
+.seat-note {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #ffe6ab;
+  color: #402c00;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* Nobles */
+.nobles {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+  min-width: 0;
+}
+.nobles li {
+  flex: 0 1 112px;
+  min-width: 0;
+}
+.nobles button {
+  display: block;
+  width: 100%;
+  border-radius: 7px;
+}
+.nobles-empty {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+  flex: 1 1 auto !important;
+  text-align: center;
+}
+.noble {
+  position: relative;
+  display: block;
+  container: noble / size;
+  height: 48px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--panel-up);
+}
+/* Short and wide: face on the left, needs on the right. */
+@container noble (min-aspect-ratio: 19/10) {
+  .noble-portrait {
+    width: 96%;
+    transform: translateX(-24%);
+  }
+  .noble-needs {
+    inset: 0 0 0 auto !important;
+    align-items: center;
+    padding: 0 4px !important;
+  }
+}
+.noble-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Squarish: the whole face fits above the needs. */
+@container noble (min-aspect-ratio: 1/1) and (max-aspect-ratio: 19/10) {
+  .noble-portrait {
+    height: 88%;
+  }
+}
+.noble-points {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 20px;
+  border-radius: 0 0 6px 0;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font: 800 0.9375rem/1 var(--display);
+}
+.noble-needs {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+  padding: 1px 0 2px;
+  background: rgb(12 26 32 / 0.86);
+}
+.noble-needs .pip {
+  width: 20px;
+}
+.noble-needs .is-met,
+.face-cost .is-covered {
+  opacity: 0.55;
+}
+
+/* Cards */
+.board {
+  container: board / size;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+.board-grid {
+  --g: 5px;
+  --ratio: 1.72;
+  /* Deck column is a little over half a card wide. */
+  --cw: min(calc((100cqw - 4 * var(--g)) / 4.56), calc((100cqh - 2 * var(--g)) / 3 / 1.12));
+  --ch: min(calc((100cqh - 2 * var(--g)) / 3), calc(var(--cw) * var(--ratio)));
+  display: grid;
+  grid-template-columns: calc(var(--cw) * 0.56) repeat(4, var(--cw));
+  grid-auto-rows: var(--ch);
+  gap: var(--g);
+}
+.slot {
+  position: relative;
+  display: block;
+  min-width: 0;
+  border-radius: 8px;
+}
+.slot.is-empty {
+  border: 1.5px dashed #3d5f69;
+  background: rgb(12 26 32 / 0.35);
+}
+.slot-empty {
+  color: var(--muted);
+  font: 600 clamp(12px, 2.2cqw, 16px) / 1 var(--body);
+}
+.slot-deck.is-empty {
+  display: grid;
+  place-items: center;
+  cursor: default;
+}
+.slot-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  animation: deal 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+@keyframes deal {
+  from { transform: translateX(-30%) scale(0.86); opacity: 0; }
+}
+.face {
+  container: face / size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.35);
+}
+.face-art {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: max(2px, 2.4cqw) max(2px, 2.4cqw) 0;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+}
+.face-art > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.face-points {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 1.05em;
+  padding: 0.02em 0.16em 0.06em;
+  border-radius: 0 0 0.28em 0;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font: 800 clamp(20px, 30cqw, 60px) / 1 var(--display);
+  text-align: center;
+}
+.face-gem {
+  position: absolute;
+  top: 3cqw;
+  right: 3cqw;
+  width: clamp(20px, 31cqw, 58px);
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.55));
+}
+.face-tick {
+  position: absolute;
+  right: 3cqw;
+  bottom: 3cqw;
+  display: grid;
+  place-items: center;
+  width: clamp(16px, 20cqw, 32px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+.face-tick .icon {
+  width: 70%;
+  height: 70%;
+  stroke-width: 3.5;
+}
+.face-cost {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 4cqw;
+  padding: 2cqw 0 2.5cqw;
+}
+.face-cost .pip {
+  width: 34cqw;
+}
+/* Three costs share one row; four make a two by two block. */
+@container face (max-width: 95.9px) {
+  .face-cost .pip:first-child:nth-last-child(3),
+  .face-cost .pip:first-child:nth-last-child(3) ~ .pip {
+    width: 30cqw;
+    margin-inline: -1.8cqw;
+  }
+  /* Tighter, so the picture above keeps enough height. */
+  .face-cost:has(.pip:nth-child(4)) {
+    gap: 0 8cqw;
+    padding: 1cqw 0 1.5cqw;
+  }
+  .face-cost:has(.pip:nth-child(4)) .pip {
+    width: 29cqw;
+  }
+}
+@container face (min-width: 96px) {
+  .face-cost {
+    flex-wrap: nowrap;
+    gap: 1.5cqw;
+    padding: 3cqw 2cqw 3.5cqw;
+  }
+  .face-cost .pip {
+    width: 22.5cqw;
+  }
+  .face-points {
+    font-size: clamp(28px, 26cqw, 60px);
+  }
+  .face-gem {
+    width: 26cqw;
+  }
+  .face-tick {
+    width: clamp(18px, 16cqw, 34px);
+  }
+}
+/* Affordable: a tick and a gold price strip. Outlines ran together when most
+   of the board was affordable. */
+.is-affordable .face-cost {
+  background: #ffd36b;
+}
+.is-affordable .face-cost .is-covered {
+  opacity: 0.78;
+}
+.table:not(.is-my-turn) .board .is-affordable .face-cost,
+.table:not(.is-my-turn) .reserve .is-affordable .face-cost {
+  background: #f0dba6;
+}
+@media (hover: hover) {
+  .slot-card,
+  .slot-deck,
+  .nobles button,
+  .rival,
+  .bank-token {
+    transition: transform 0.15s;
+  }
+  .slot-card:hover,
+  .slot-deck:hover:not(:disabled),
+  .nobles button:hover {
+    transform: translateY(-3px);
+  }
+}
+.face-back {
+  background: var(--deep);
+}
+.face-back-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.face-back-level {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+  font: 800 clamp(14px, 34cqw, 40px) / 1 var(--display);
+}
+.face-back-count {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  min-width: 1.8em;
+  padding: 0.16em 0.35em;
+  transform: translateX(-50%);
+  border-radius: 0.4em;
+  background: rgb(12 26 32 / 0.85);
+  color: #fff;
+  font: 700 clamp(12px, 26cqw, 22px) / 1.1 var(--body);
+  text-align: center;
+}
+
+/* Bank */
+.bank {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--deep);
+}
+.bank-token {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 50px;
+  border-radius: 9px;
+}
+.chip {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--panel-up);
+  box-shadow: inset 0 0 0 3px var(--suit), 0 2px 0 rgb(0 0 0 / 0.4);
+}
+.chip .gem {
+  width: 62%;
+}
+.bank-count {
+  position: absolute;
+  right: calc(50% - 29px);
+  bottom: -1px;
+  display: grid;
+  place-items: center;
+  min-width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font: 800 0.9375rem/1 var(--display);
+}
+.bank-token.is-out .chip {
+  opacity: 0.35;
+}
+.bank-token[aria-disabled="true"] {
+  cursor: default;
+}
+.is-my-turn .bank-token[aria-disabled="true"]:not(.is-staged, .is-out) .chip {
+  opacity: 0.6;
+}
+.bank-token.is-staged .chip {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 3px var(--suit), 0 0 0 3px var(--gold), 0 5px 0 rgb(0 0 0 / 0.4);
+}
+.bank-staged {
+  position: absolute;
+  left: calc(50% - 30px);
+  top: -5px;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font: 800 0.8125rem/1.2 var(--display);
+}
+.bank-token.is-open:active .chip {
+  transform: scale(0.92);
+}
+
+/* Your holdings */
+.me {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.me-score {
+  display: grid;
+  grid-template: "p" auto "n" auto "t" auto / 1fr;
+  place-items: center;
+  align-content: center;
+  flex: none;
+  width: 56px;
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  line-height: 1.1;
+}
+.me-score .points {
+  font-size: 1.625rem;
+}
+.me-name {
+  max-width: 52px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.me-tokens {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4b636b;
+  font-variant-numeric: tabular-nums;
+}
+.me-tokens.is-over {
+  color: #b52a00;
+}
+.holdings {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  min-width: 0;
+}
+.holding {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  min-width: 0;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+.holding .bonus {
+  height: 20px;
+  font-size: 1rem;
+}
+.holding .tokens {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 26px;
+}
+.holding .tokens .gem {
+  width: 22px;
+}
+.holding .tokens b {
+  font: 800 1.125rem/1 var(--display);
+}
+.holding .tokens.is-zero {
+  opacity: 0.45;
+}
+.holding .is-staged {
+  color: var(--gold);
+}
+
+/* Reserved cards and actions */
+.reserve {
+  display: flex;
+  gap: 4px;
+}
+.reserve li {
+  width: 40px;
+  height: 56px;
+}
+.reserve-empty {
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1.5px var(--panel-up);
+  color: #58808c;
+}
+.reserve .face,
+.reserve .slot-card {
+  border-radius: 6px;
+}
+.reserve .face-cost {
+  display: none;
+}
+.reserve .face-art {
+  margin-bottom: 2px;
+  border-radius: 5px;
+}
+.reserve .face-points {
+  font-size: 17px;
+}
+.reserve .face-gem {
+  top: auto;
+  left: 50%;
+  right: auto;
+  bottom: 2px;
+  width: 24px;
+  transform: translateX(-50%);
+}
+.reserve .face-tick {
+  top: 1px;
+  right: 1px;
+  bottom: auto;
+  width: 15px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.actions > .button {
+  width: 100%;
+}
+.resume span {
+  display: grid;
+  line-height: 1.15;
+}
+.resume small {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.hint {
+  flex: 1;
+  padding: 0 4px 0 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.hint-message {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9px;
+  background: #ffd9d0;
+  color: #5c1407;
+  animation: nudge 0.3s;
+}
+@keyframes nudge {
+  25% { transform: translateX(-5px); }
+  70% { transform: translateX(4px); }
+}
+.staging {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.staged-gems {
+  display: flex;
+  min-width: 0;
+}
+.staged-gems button {
+  width: 28px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.staged-gems .gem {
+  width: 26px;
+}
+.staging .button {
+  padding: 0 18px;
+}
+
+/* Overlays */
+.table-banner {
+  position: absolute;
+  z-index: 6;
+  top: calc(50px + var(--safe-t));
+  left: 50%;
+  width: min(440px, calc(100% - 24px));
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.5));
+}
+.flyers {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flyer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.flyer-token .gem,
+.flyer-noble svg {
+  width: 100%;
+  height: 100%;
+}
+.flyer-token {
+  filter: drop-shadow(0 5px 5px rgb(0 0 0 / 0.45));
+}
+.flyer-noble svg {
+  border-radius: 8px;
+}
+.turn-splash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: splash 1.1s both;
+}
+.turn-splash span {
+  padding: 12px 32px 14px;
+  border-radius: 14px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font: 800 2rem/1.1 var(--display);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.5);
+}
+@keyframes splash {
+  0% { opacity: 0; transform: scale(0.85); }
+  15%, 65% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-20px); visibility: hidden; }
+}
+
+/* The narrowest phones */
+@media (max-width: 350px) {
+  .sheet-foot > .button {
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 0.9375rem;
+  }
+  .noble-needs .pip {
+    width: 18px;
+  }
+  .holding .tokens .gem {
+    width: 18px;
+  }
+  .holding .tokens b {
+    font-size: 1rem;
+  }
+  .reserve li {
+    width: 34px;
+  }
+  .staged-gems button {
+    width: 22px;
+  }
+  .staged-gems .gem {
+    width: 22px;
+  }
+  .staging .button {
+    padding: 0 12px;
+  }
+}
+
+/* Landscape */
+@media (orientation: landscape) {
+  .table {
+    --left: 104px;
+    --right: 176px;
+    padding-block: calc(6px + var(--safe-t)) calc(6px + var(--safe-b));
+    padding-inline: calc(6px + var(--safe-l)) calc(6px + var(--safe-r));
+    grid-template:
+      "menu log nobles board status" 44px
+      "rivals rivals nobles board bank" auto
+      "rivals rivals nobles board me" auto
+      "rivals rivals nobles board reserve" minmax(0, 1fr)
+      "rivals rivals nobles board actions" 48px
+      / calc(var(--left) / 2 - 3px) calc(var(--left) / 2 - 3px) auto minmax(0, 1fr) var(--right);
+  }
+  .area-menu,
+  .area-log {
+    width: 100%;
+  }
+  .dock {
+    display: contents;
+  }
+  .status {
+    text-align: left;
+  }
+  .status-turn {
+    justify-content: flex-start;
+  }
+  .rivals {
+    flex-direction: column;
+  }
+  .rivals li {
+    flex: 0 1 98px;
+    min-height: 0;
+  }
+  .rival {
+    grid-template: "name points" auto "strip strip" auto "counts counts" auto / minmax(0, 1fr) auto;
+    align-content: space-evenly;
+    padding: 4px 7px;
+  }
+  .rival .points,
+  .players-4 .rival .points {
+    font-size: 1.5rem;
+  }
+  .bonus-strip .bonus {
+    flex: 1;
+    width: auto;
+    height: 20px;
+  }
+  .rival-counts,
+  .players-4 .rival-counts {
+    gap: 5px;
+  }
+  .nobles {
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 56px;
+  }
+  .nobles li {
+    flex: 0 1 84px;
+    min-height: 0;
+  }
+  .nobles button,
+  .noble {
+    height: 100%;
+  }
+  .noble-needs .pip {
+    width: 18px;
+  }
+  .noble-portrait {
+    transform: scale(1.2);
+    transform-origin: top;
+  }
+  .bank {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bank-token {
+    height: 46px;
+  }
+  .chip {
+    width: 42px;
+    height: 42px;
+  }
+  .me {
+    flex-direction: row;
+  }
+  .me-score {
+    width: 38px;
+  }
+  .me-score .points {
+    font-size: 1.375rem;
+  }
+  .me-name {
+    display: none;
+  }
+  .me-tokens {
+    font-size: 0.6875rem;
+  }
+  .holdings {
+    gap: 2px;
+  }
+  .holding {
+    padding: 2px;
+    gap: 1px;
+    border-radius: 6px;
+  }
+  .holding .bonus {
+    height: 18px;
+    font-size: 0.875rem;
+  }
+  .holding .tokens {
+    flex-direction: column;
+    height: 35px;
+    gap: 0;
+  }
+  .holding .tokens .gem {
+    width: 16px;
+  }
+  .holding .tokens b {
+    font-size: 0.9375rem;
+  }
+  .reserve {
+    min-height: 0;
+    align-items: center;
+  }
+  .reserve li {
+    flex: 1 1 0;
+    max-width: 60px;
+    height: min(100%, 78px);
+  }
+  .hint {
+    font-size: 0.8125rem;
+  }
+  .hint-message {
+    padding: 2px 8px;
+  }
+  .staged-gems button {
+    width: 20px;
+  }
+  .staged-gems .gem {
+    width: 20px;
+  }
+  .staging .icon-button {
+    width: 40px;
+  }
+  .staging .button {
+    padding: 0 12px;
+  }
+  .table-banner {
+    top: calc(8px + var(--safe-t));
+  }
+}
+@media (orientation: landscape) and (min-width: 800px) {
+  .table {
+    --left: 132px;
+    --right: 216px;
+  }
+  .nobles {
+    width: 64px;
+  }
+  .holding .tokens .gem {
+    width: 19px;
+  }
+  .staged-gems button,
+  .staged-gems .gem {
+    width: 26px;
+  }
+}
+
+/* Tablets and desktops in landscape: room for full rival holdings. */
+@media (orientation: landscape) and (min-height: 600px) {
+  .table {
+    --gap: 12px;
+    --left: 204px;
+    --right: 252px;
+    padding: 14px;
+    grid-template:
+      "menu log nobles board status" 52px
+      "rivals rivals nobles board bank" auto
+      "rivals rivals nobles board me" auto
+      "rivals rivals nobles board reserve" auto
+      "rivals rivals nobles board actions" 60px
+      "rivals rivals nobles board feed" minmax(0, 1fr)
+      / 44px minmax(0, calc(var(--left) - 56px)) auto minmax(0, 1fr) var(--right);
+  }
+  .area-menu,
+  .area-log {
+    width: 44px;
+  }
+  .status-turn {
+    font-size: 1.5rem;
+  }
+  .status-line {
+    font-size: 0.9375rem;
+    height: 22px;
+    line-height: 22px;
+  }
+  .rivals li {
+    flex: 0 1 auto;
+  }
+  .rival,
+  .players-4 .rival {
+    grid-template: "name points" auto "counts points" auto "holdings holdings" auto / minmax(0, 1fr) auto;
+    gap: 5px 8px;
+    padding: 10px 12px 12px;
+    border-radius: 12px;
+  }
+  .rival-name {
+    font-size: 1.0625rem;
+  }
+  .rival .level-badge {
+    font-size: 0.8125rem;
+    gap: 5px;
+  }
+  .rival .points,
+  .players-4 .rival .points {
+    font-size: 2.25rem;
+  }
+  .rival .bonus-strip {
+    display: none;
+  }
+  .rival-holdings {
+    display: block;
+    grid-area: holdings;
+  }
+  .rival-holdings .holding {
+    background: var(--deep);
+  }
+  .rival-counts,
+  .players-4 .rival-counts {
+    height: 18px;
+    margin-bottom: 4px;
+    font-size: 0.8125rem;
+    gap: 10px;
+  }
+  .rival-counts .icon {
+    width: 14px;
+    height: 14px;
+  }
+  .nobles {
+    width: 92px;
+  }
+  .nobles li {
+    flex: 0 1 112px;
+  }
+  .noble {
+    border-radius: 9px;
+  }
+  .noble-points {
+    width: 26px;
+    height: 28px;
+    font-size: 1.25rem;
+  }
+  .noble-needs .pip {
+    width: 27px;
+  }
+  .board-grid {
+    --g: 10px;
+    --ratio: 1.66;
+  }
+  .board {
+    align-items: start;
+  }
+  .bank {
+    gap: 6px;
+    padding: 10px 8px;
+  }
+  .bank-token {
+    height: 66px;
+  }
+  .chip {
+    width: 60px;
+    height: 60px;
+  }
+  .bank-count {
+    right: calc(50% - 38px);
+    min-width: 26px;
+    height: 26px;
+    font-size: 1.125rem;
+  }
+  .bank-staged {
+    left: calc(50% - 38px);
+    font-size: 1rem;
+  }
+  .me-score {
+    width: 60px;
+  }
+  .me-score .points {
+    font-size: 2rem;
+  }
+  .me-name {
+    display: block;
+  }
+  .me-tokens {
+    font-size: 0.8125rem;
+  }
+  .holding {
+    padding: 3px;
+    gap: 3px;
+  }
+  .holding .bonus {
+    height: 24px;
+    font-size: 1.0625rem;
+  }
+  .holding .tokens {
+    height: 42px;
+  }
+  .holding .tokens .gem {
+    width: 22px;
+  }
+  .holding .tokens b {
+    font-size: 1.125rem;
+  }
+  .rival-holdings .bonus {
+    height: 21px;
+    font-size: 0.9375rem;
+  }
+  .rival-holdings .tokens {
+    height: 36px;
+  }
+  .rival-holdings .tokens .gem {
+    width: 18px;
+  }
+  .rival-holdings .tokens b {
+    font-size: 1rem;
+  }
+  .reserve {
+    gap: 8px;
+  }
+  .reserve li {
+    flex: 1 1 0;
+    max-width: none;
+    height: 112px;
+  }
+  .reserve .face-cost {
+    display: flex;
+    justify-content: center;
+    gap: 1px;
+  }
+  .reserve .face-cost .pip.pip.pip {
+    width: 24cqw;
+    margin-inline: 0;
+  }
+  .reserve .face-gem {
+    top: 3px;
+    right: 3px;
+    left: auto;
+    bottom: auto;
+    transform: none;
+  }
+  .reserve .face-points {
+    font-size: 24px;
+  }
+  .reserve .face-tick {
+    top: auto;
+    bottom: 3px;
+    right: 3px;
+    width: 20px;
+  }
+  .hint {
+    font-size: 0.9375rem;
+  }
+  .staged-gems button,
+  .staged-gems .gem {
+    width: 32px;
+  }
+  .staging .icon-button {
+    width: 44px;
+  }
+  .staging .button {
+    padding: 0 18px;
+  }
+  .area-feed {
+    display: block;
+    grid-area: feed;
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgb(12 26 32 / 0.6);
+    mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
+  }
+  .feed h2 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  .feed .log-list li {
+    min-height: 30px;
+    font-size: 0.875rem;
+  }
+}
+
+/* iPad-like shapes: nobles go over the cards so the cards can be wide. */
+@media (orientation: landscape) and (min-height: 600px) and (max-aspect-ratio: 17/10) {
+  .table {
+    grid-template:
+      "menu log nobles status" 52px
+      "rivals rivals nobles bank" calc(104px - 52px - var(--gap))
+      "rivals rivals board bank" auto
+      "rivals rivals board me" auto
+      "rivals rivals board reserve" auto
+      "rivals rivals board actions" 60px
+      "rivals rivals board feed" minmax(0, 1fr)
+      / 44px minmax(0, calc(var(--left) - 56px)) minmax(0, 1fr) var(--right);
+  }
+  .nobles {
+    flex-direction: row;
+    justify-content: center;
+    width: auto;
+    height: 104px;
+  }
+  .nobles li {
+    flex: 0 1 112px;
+  }
+}
+@media (orientation: landscape) and (min-width: 1180px) and (min-height: 600px) {
+  .table {
+    --left: 224px;
+    --right: 264px;
+  }
+}
+@media (orientation: landscape) and (min-width: 1400px) and (min-height: 800px) {
+  .table {
+    --gap: 16px;
+    --left: 256px;
+    --right: 304px;
+    padding: 18px;
+  }
+  .nobles {
+    min-width: 116px;
+  }
+  .nobles li {
+    flex-basis: 132px;
+  }
+  .noble-needs .pip {
+    width: 34px;
+  }
+  .bank-token {
+    height: 78px;
+  }
+  .chip {
+    width: 70px;
+    height: 70px;
+  }
+  .bank-count {
+    right: calc(50% - 44px);
+    min-width: 30px;
+    height: 30px;
+    font-size: 1.25rem;
+  }
+  .reserve li {
+    height: 138px;
+  }
+  .holding .tokens .gem {
+    width: 26px;
+  }
+  .holding .tokens {
+    height: 50px;
+  }
+  .holding .tokens b {
+    font-size: 1.25rem;
+  }
+}
+@media (orientation: landscape) and (min-width: 1700px) and (min-height: 950px) {
+  .table {
+    --left: 304px;
+    --right: 352px;
+  }
+  .nobles {
+    min-width: 136px;
+  }
+  .nobles li {
+    flex-basis: 172px;
+  }
+  .noble-needs .pip {
+    width: 42px;
+  }
+
+  .bank-token {
+    height: 92px;
+  }
+  .chip {
+    width: 82px;
+    height: 82px;
+  }
+  .bank-count {
+    right: calc(50% - 50px);
+  }
+  .reserve li {
+    height: 168px;
+  }
+  .holding .bonus {
+    height: 30px;
+    font-size: 1.25rem;
+  }
+}
+
+/* Taller phones: give the slack to rivals, nobles and the bank. */
+@media (orientation: portrait) and (min-height: 760px) {
+  .table {
+    --gap: 8px;
+  }
+  .rival {
+    padding: 8px 9px;
+    gap: 6px;
+  }
+  .noble {
+    height: 68px;
+  }
+  .noble-needs .pip {
+    width: 22px;
+  }
+  .bank-token {
+    height: 58px;
+  }
+  .chip {
+    width: 52px;
+    height: 52px;
+  }
+  .holding .bonus {
+    height: 24px;
+  }
+  .holding .tokens {
+    height: 32px;
+  }
+  .holding .tokens .gem {
+    width: 25px;
+  }
+  .reserve li {
+    width: 48px;
+    height: 68px;
+  }
+  .reserve .face-gem {
+    width: 28px;
+  }
+  .bonus-strip .bonus {
+    height: 19px;
+  }
+}
+@media (orientation: portrait) and (min-width: 600px) and (min-height: 760px) {
+  .table {
+    --gap: 12px;
+    padding: 12px 20px 20px;
+    grid-template-rows: 52px auto auto minmax(0, 1fr) auto auto auto;
+  }
+  .status-turn {
+    font-size: 1.5rem;
+  }
+  .status-line {
+    font-size: 0.9375rem;
+  }
+  .rival,
+  .players-4 .rival {
+    grid-template: "name points" auto "counts points" auto "holdings holdings" auto / minmax(0, 1fr) auto;
+    gap: 5px 8px;
+  }
+  .rival .points,
+  .players-4 .rival .points {
+    font-size: 2rem;
+  }
+  .rival .level-badge {
+    font-size: 0.8125rem;
+    gap: 5px;
+  }
+  .rival-name {
+    font-size: 1.0625rem;
+  }
+  .rival .bonus-strip {
+    display: none;
+  }
+  .rival-holdings {
+    display: block;
+    grid-area: holdings;
+  }
+  .rival-holdings .holding {
+    background: var(--deep);
+  }
+  .rival-holdings .tokens {
+    height: 24px;
+  }
+  .rival-holdings .tokens .gem {
+    width: 17px;
+  }
+  .rival-holdings .tokens b {
+    font-size: 0.9375rem;
+  }
+  .rival-counts {
+    height: 16px;
+    margin-bottom: 3px;
+    font-size: 0.8125rem;
+  }
+  .nobles li {
+    flex-basis: 124px;
+  }
+  .noble {
+    height: 84px;
+  }
+  .noble-needs .pip {
+    width: 27px;
+  }
+  .noble-points {
+    width: 26px;
+    height: 28px;
+    font-size: 1.25rem;
+  }
+  .board-grid {
+    --g: 9px;
+    --ratio: 1.42;
+  }
+  .bank {
+    padding: 8px;
+  }
+  .bank-token {
+    height: 72px;
+  }
+  .chip {
+    width: 66px;
+    height: 66px;
+  }
+  .bank-count {
+    right: calc(50% - 40px);
+    min-width: 28px;
+    height: 28px;
+    font-size: 1.1875rem;
+  }
+  .me-score {
+    width: 84px;
+  }
+  .me-name {
+    max-width: 78px;
+  }
+  .reserve li {
+    width: 74px;
+    height: 100px;
+  }
+  .reserve .face-gem {
+    width: 36px;
+  }
+  .hint {
+    font-size: 1.0625rem;
+    text-align: right;
+  }
+  .hint-message {
+    justify-content: center;
+  }
+  .staged-gems button,
+  .staged-gems .gem {
+    width: 40px;
+  }
+  .staging .button {
+    min-width: 150px;
+    margin-left: 8px;
+  }
+}
+
+/* Dialog contents */
+.card-detail {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+}
+.card-detail-art {
+  height: 188px;
+}
+.card-detail-art.is-noble,
+.card-detail-art.is-noble .noble {
+  height: 150px;
+}
+.card-detail-art .noble-points,
+.noble-choice .noble-points {
+  width: 34px;
+  height: 36px;
+  font-size: 1.625rem;
+}
+.card-detail-art .noble-needs .pip,
+.noble-choice .noble-needs .pip {
+  width: 34px;
+}
+.card-detail-text {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.card-gives .gem {
+  display: inline-block;
+  width: 22px;
+  vertical-align: -5px;
+}
+.price {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.price th,
+.price td {
+  padding: 3px 2px;
+  text-align: right;
+  font-weight: 600;
+}
+.price thead th {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.price th:first-child {
+  text-align: left;
+}
+.price tbody th {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+.price tbody tr {
+  border-top: 1px solid var(--panel-up);
+}
+.price .gem {
+  width: 20px;
+}
+.price-name {
+  font-weight: 500;
+  color: var(--muted);
+}
+.is-short {
+  color: var(--bad);
+  font-weight: 800 !important;
+}
+.is-fine {
+  color: var(--good);
+}
+.verdict {
+  font-weight: 700;
+  line-height: 1.3;
+}
+.verdict.is-good {
+  color: var(--good);
+}
+.notice {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #ffe6ab;
+  color: #402c00;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.noble-progress li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  font-weight: 600;
+}
+.noble-progress .gem {
+  width: 22px;
+}
+@media (max-width: 420px) {
+  .card-detail {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .card-detail-art {
+    height: 152px;
+  }
+  .price-name {
+    display: none;
+  }
+}
+
+.discard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.discard-grid li {
+  position: relative;
+}
+.discard-token {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 72px;
+  border-radius: 12px;
+  background: var(--panel-up);
+}
+.discard-token:disabled {
+  opacity: 0.6;
+}
+.discard-token .gem {
+  width: 36px;
+}
+.discard-token b {
+  font: 800 1.5rem/1 var(--display);
+}
+.discard-token small {
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.discard-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 44px;
+  margin-top: 4px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-weight: 800;
+}
+.noble-choice-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+.noble-choice-button {
+  flex: 1 1 0;
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--panel-up);
+  text-align: center;
+}
+.noble-choice-button .noble {
+  height: min(170px, 34dvh);
+  margin-bottom: 6px;
+}
+.noble-choice-button small {
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .noble-choice-button:hover {
+    box-shadow: 0 0 0 3px var(--gold);
+  }
+}
+
+.player-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.player-facts > b {
+  color: var(--gold);
+  font: 800 1.375rem/1 var(--display);
+}
+.player-sheet h3 {
+  margin: 18px 0 8px;
+  font-size: 1.0625rem;
+}
+.player-sheet .holding {
+  background: var(--panel-up);
+}
+.mini-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+  gap: 8px;
+}
+.mini-cards li {
+  height: 96px;
+}
+.mini-cards .is-noble,
+.mini-cards .is-noble .noble {
+  height: 72px;
+}
+.log-list li {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  border-top: 1px solid var(--panel-up);
+  color: var(--muted);
+  font-weight: 600;
+}
+.log-list li:first-child {
+  border-top: 0;
+}
+
+/* Results */
+.results .sheet-head h2 {
+  font-size: 2.125rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+.scores {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.scores th,
+.scores td {
+  padding: 6px 8px;
+  text-align: center;
+  font-weight: 700;
+}
+.scores thead th {
+  padding-block: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.scores th:first-child {
+  text-align: left;
+}
+.scores tbody tr > * {
+  background: var(--panel-up);
+}
+.scores tbody tr > :first-child {
+  border-radius: 10px 0 0 10px;
+}
+.scores tbody tr > :last-child {
+  border-radius: 0 10px 10px 0;
+}
+.score-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rank {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  font: 800 1.25rem/1 var(--display);
+}
+.score-name small {
+  display: flex;
+  white-space: nowrap;
+  gap: 10px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.score-total {
+  font: 800 1.625rem/1 var(--display);
+}
+.scores tbody .is-winner > * {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+.is-winner .score-name small,
+.is-winner .level-badge {
+  color: #48616a;
+}
+.is-winner .level-bars i {
+  background: #b9c5c7;
+}
+.is-winner .level-bars .on {
+  background: #a56a00;
+}
+@media (max-height: 500px) {
+  .results .sheet-head h2 {
+    font-size: 1.625rem;
+  }
+  .scores {
+    margin-top: 2px;
+    border-spacing: 0 3px;
+  }
+  .scores th,
+  .scores td {
+    padding-block: 2px;
+    line-height: 1.2;
+  }
+}
+.shower {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shower span {
+  position: absolute;
+  top: -40px;
+  width: 26px;
+  opacity: 0;
+  animation: fall 2.6s ease-in 1 both;
+}
+@keyframes fall {
+  0% { transform: none; opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(110dvh) rotate(260deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shower,
+  .turn-splash {
+    display: none;
+  }
+}
+/* Six in a row where height is scarce and width is not. */
+@media (max-height: 500px) and (min-width: 600px) {
+  .discard-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
