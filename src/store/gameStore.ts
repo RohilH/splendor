@@ -1,153 +1,77 @@
 import { create } from "zustand";
-import {
-  createInitialGameState,
-  applyGameAction,
-} from "../../shared/game/engine";
+import { applyGameAction, createInitialGameState } from "../../shared/game/engine";
 import type { GameServerState } from "../../shared/game/engine";
-import type { OnlineGameAction } from "../../shared/game/actions";
-import { createAgent, type AiAgent, type AiDifficulty } from "../../shared/ai";
+import type { BotDifficulty, OnlineGameAction } from "../../shared/onlineTypes";
+import { load, save } from "../lib/storage";
 
-const localUserId = (index: number): string => `local-${index}`;
+export const localUserId = (index: number): string => `local-${index}`;
 
-interface CpuConfig {
-  playerIndex: number;
-  difficulty: AiDifficulty;
+/** Difficulty of the bot in each seat, or null for a person on this device. */
+export type LocalSeats = Array<BotDifficulty | null>;
+
+export const SAVE_KEY = "fivestone.local-game";
+const SAVE_VERSION = 1;
+
+interface SavedGame {
+  version: number;
+  seats: LocalSeats;
+  gameState: GameServerState;
 }
 
 interface LocalGameStore {
   gameState: GameServerState | null;
-  debugMode: boolean;
-  /** Show "N left" counts on the deck backs (off for hardcore play). */
-  showDeckCounts: boolean;
-  cpuPlayers: Map<number, AiAgent>;
-  cpuDifficulties: Map<number, AiDifficulty>;
-  isCpuThinking: boolean;
-
-  initializeGame: (
-    numPlayers: number,
-    playerNames: string[],
-    debugMode?: boolean,
-    cpuConfig?: CpuConfig[],
-    showDeckCounts?: boolean,
-  ) => void;
-
+  seats: LocalSeats;
+  initializeGame: (numPlayers: number, playerNames: string[], debugMode?: boolean, seats?: LocalSeats) => void;
+  /** Applies an action for whoever's turn it is; returns why it was refused. */
   dispatch: (action: OnlineGameAction) => string | undefined;
-
-  executeCpuTurn: () => boolean;
-
-  isCpuPlayer: (playerIndex: number) => boolean;
-
+  /** Same names and seats, fresh deal; the first player moves on by one. */
+  rematch: () => void;
   reset: () => void;
 }
 
+const readSave = (): Pick<LocalGameStore, "gameState" | "seats"> => {
+  const saved = load<SavedGame | null>(SAVE_KEY, null);
+  const usable =
+    saved?.version === SAVE_VERSION &&
+    Array.isArray(saved.seats) &&
+    saved.gameState?.players?.length === saved.seats.length;
+  return usable ? { gameState: saved.gameState, seats: saved.seats } : { gameState: null, seats: [] };
+};
+
+const persist = (gameState: GameServerState, seats: LocalSeats): void =>
+  save(SAVE_KEY, { version: SAVE_VERSION, seats, gameState } satisfies SavedGame);
+
 export const useGameStore = create<LocalGameStore>((set, get) => ({
-  gameState: null,
-  debugMode: false,
-  showDeckCounts: true,
-  cpuPlayers: new Map(),
-  cpuDifficulties: new Map(),
-  isCpuThinking: false,
+  ...readSave(),
 
-  initializeGame: (
-    _numPlayers,
-    playerNames,
-    debugMode = false,
-    cpuConfig = [],
-    showDeckCounts = true,
-  ) => {
-    const players = playerNames.map((name, index) => ({
-      userId: localUserId(index),
-      name,
-    }));
+  initializeGame: (numPlayers, playerNames, debugMode = false, seats) => {
+    const players = playerNames.slice(0, numPlayers).map((name, index) => ({ userId: localUserId(index), name }));
     const gameState = createInitialGameState(players, debugMode);
-
-    const cpuPlayers = new Map<number, AiAgent>();
-    const cpuDifficulties = new Map<number, AiDifficulty>();
-    for (const cfg of cpuConfig) {
-      cpuPlayers.set(cfg.playerIndex, createAgent(cfg.difficulty));
-      cpuDifficulties.set(cfg.playerIndex, cfg.difficulty);
-    }
-
-    set({ gameState, debugMode, cpuPlayers, cpuDifficulties, showDeckCounts });
+    const allSeats = seats ?? players.map(() => null);
+    persist(gameState, allSeats);
+    set({ gameState, seats: allSeats });
   },
 
   dispatch: (action) => {
-    const { gameState } = get();
+    const { gameState, seats } = get();
     if (!gameState) return "No active game.";
-
-    const actorUserId = localUserId(gameState.currentPlayer);
-    const result = applyGameAction(gameState, actorUserId, action);
-
+    const result = applyGameAction(gameState, localUserId(gameState.currentPlayer), action);
     if (result.error) return result.error;
+    persist(result.state, seats);
     set({ gameState: result.state });
     return undefined;
   },
 
-  executeCpuTurn: () => {
-    const { gameState, cpuPlayers } = get();
-    if (!gameState || gameState.isGameOver) return false;
-
-    const pi = gameState.currentPlayer;
-
-    // Handle pending noble selection for CPU
-    if (gameState.pendingNobleSelectionPlayerId) {
-      const pendingPlayerIndex = gameState.players.findIndex(
-        (p) => p.userId === gameState.pendingNobleSelectionPlayerId,
-      );
-      if (pendingPlayerIndex >= 0 && cpuPlayers.has(pendingPlayerIndex)) {
-        set({ isCpuThinking: true });
-        // Select first available noble (simple but effective)
-        const result = applyGameAction(
-          gameState,
-          gameState.pendingNobleSelectionPlayerId,
-          { type: "select_noble", nobleIndex: 0 },
-        );
-        if (!result.error) {
-          set({ gameState: result.state, isCpuThinking: false });
-          return true;
-        }
-        set({ isCpuThinking: false });
-      }
-      return false;
-    }
-
-    const agent = cpuPlayers.get(pi);
-    if (!agent) return false;
-
-    set({ isCpuThinking: true });
-    const action = agent.pickAction(gameState, pi);
-    const actorUserId = localUserId(pi);
-    const result = applyGameAction(gameState, actorUserId, action);
-
-    if (result.error) {
-      // Fallback to end_turn
-      const fallback = applyGameAction(gameState, actorUserId, { type: "end_turn" });
-      if (!fallback.error) {
-        set({ gameState: fallback.state, isCpuThinking: false });
-        return true;
-      }
-      set({ isCpuThinking: false });
-      return false;
-    }
-
-    set({ gameState: result.state, isCpuThinking: false });
-    return true;
+  rematch: () => {
+    const { gameState, seats, initializeGame } = get();
+    if (!gameState) return;
+    const names = gameState.players.map((player) => player.name);
+    const rotate = <T,>(items: T[]): T[] => [...items.slice(1), items[0]];
+    initializeGame(names.length, rotate(names), gameState.debugMode, rotate(seats));
   },
 
-  isCpuPlayer: (playerIndex: number) => {
-    return get().cpuPlayers.has(playerIndex);
+  reset: () => {
+    save(SAVE_KEY, null);
+    set({ gameState: null, seats: [] });
   },
-
-  reset: () =>
-    set({
-      gameState: null,
-      debugMode: false,
-      showDeckCounts: true,
-      cpuPlayers: new Map(),
-      cpuDifficulties: new Map(),
-      isCpuThinking: false,
-    }),
 }));
-
-export { localUserId };
-export type { CpuConfig };
