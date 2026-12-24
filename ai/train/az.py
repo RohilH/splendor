@@ -3,7 +3,7 @@
 A fraction of self-play decisions is made by tree search; the network learns the
 search policy there, and TD(lambda) outcome targets everywhere.
 Resumable: python az.py --n 2 --out DIR --init ppo/latest.pt"""
-import argparse, ctypes, glob, json, os, random, time
+import argparse, ctypes, glob, json, os, random, signal, time
 import numpy as np, torch, torch.nn.functional as F
 from model import LIB, NA, OBS, Net
 
@@ -48,7 +48,11 @@ def snap(path):
     e = Net(net.h); e.load_state_dict(ema); e.save_bin(path)
 def save():
     torch.save(dict(net=net.state_dict(), ema=ema, opt=opt.state_dict(), it=it, samples=samples, games=games, used=used, h=net.h), ck + ".tmp"); os.replace(ck + ".tmp", ck)
-while used < a.hours * 3600:
+stop = False
+def on_term(*_):
+    global stop; stop = True
+signal.signal(signal.SIGTERM, on_term)  # finish the iteration, save, exit
+while used < a.hours * 3600 and not stop:
     fr = used / (a.hours * 3600); lr = a.lr + (a.lr_end - a.lr) * fr
     for g in opt.param_groups: g["lr"] = lr
     snaps = sorted(glob.glob(f"{a.out}/snap_*.bin"))
@@ -77,4 +81,5 @@ while used < a.hours * 3600:
     open(f"{a.out}/log.jsonl", "a").write(json.dumps(dict(it=it, h=round(used / 3600, 4), samples=samples, games=games, plies=round(st[1] / st[0], 1), rounds=round(st[2] / st[0], 2),
         pool_win=round(st[5] / max(st[4], 1), 3), kl=round(m[0], 4), vloss=round(m[1], 4), pi_ent=round(m[2], 3), t_roll=round(t1 - t0, 1), t_learn=round(now - t1, 1), lr=round(lr, 6))) + "\n")
     if used >= next_save: save(); snap(f"{a.out}/snap_{int(used):06d}.bin"); next_save = used + 300
-save(); snap(f"{a.out}/final.bin")
+save()
+if not stop: snap(f"{a.out}/final.bin")

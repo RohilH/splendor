@@ -20,9 +20,11 @@ pub struct Params {
     pub cv: f32,      // scale of the Q term at the root
     pub widen: f32,   // chance outcomes per edge: 1 + widen * sqrt(visits)
     pub puct_root: bool,
+    pub eps: f32,     // share of uniform exploration when picking root candidates
+    pub ban: u32,     // see game::restrict; applies to the searching player only
 }
 impl Default for Params {
-    fn default() -> Self { Params { sims: 64, m: 12, c: 1.0, fpu: 0.05, gumbel: 0.0, cv: 12.0, widen: 1.0, puct_root: false } }
+    fn default() -> Self { Params { sims: 64, m: 12, c: 1.0, fpu: 0.05, gumbel: 0.0, cv: 50.0, widen: 1.0, puct_root: false, eps: 0.0, ban: 0 } }
 }
 impl Params {
     /// "key=value;key=value" overrides, for experiments.
@@ -31,7 +33,7 @@ impl Params {
         for kv in s.split(';').filter(|x| !x.is_empty()) {
             let (k, v) = kv.split_once('=').unwrap();
             let f: f32 = v.parse().unwrap();
-            match k { "s" => p.sims = f as u32, "m" => p.m = f as usize, "c" => p.c = f, "fpu" => p.fpu = f, "g" => p.gumbel = f, "cv" => p.cv = f, "w" => p.widen = f, "puct" => p.puct_root = f > 0.0, _ => panic!("{k}") }
+            match k { "s" => p.sims = f as u32, "m" => p.m = f as usize, "c" => p.c = f, "fpu" => p.fpu = f, "g" => p.gumbel = f, "cv" => p.cv = f, "w" => p.widen = f, "e" => p.eps = f, "ban" => p.ban = f as u32, "puct" => p.puct_root = f > 0.0, _ => panic!("{k}") }
         }
         p
     }
@@ -115,6 +117,7 @@ impl Tree {
         let nd = &mut self.nodes[self.leaf];
         let mut m = [false; N_ACTIONS];
         nd.g.legal(&mut m, true);
+        if nd.g.cur == self.me { restrict(&mut m, p.ban); }
         let raw: Vec<(usize, f32)> = (0..N_ACTIONS).filter(|&i| m[i]).map(|i| (i, lg[i])).collect();
         softmax_masked(lg, &m);
         nd.e = raw.iter().map(|&(a, l)| Edge { a: a as u8, p: lg[a], l, n: 0, w: 0.0, kids: vec![] }).collect();
@@ -122,8 +125,10 @@ impl Tree {
         nd.ready = true;
         let v = nd.v;
         if self.leaf == 0 {
-            let mut c: Vec<(usize, f32)> = self.nodes[0].e.iter().enumerate().map(|(i, _)| {
-                (i, if p.gumbel > 0.0 { -(-(rng.f32().max(1e-9)).ln()).ln() * p.gumbel } else { 0.0 })
+            let mut c: Vec<(usize, f32)> = self.nodes[0].e.iter().enumerate().map(|(i, x)| {
+                let noise = if p.gumbel > 0.0 { -(-(rng.f32().max(1e-9)).ln()).ln() * p.gumbel } else { 0.0 };
+                let mixed = (1.0 - p.eps) * x.p + p.eps / self.nodes[0].e.len() as f32;
+                (i, noise + if p.eps > 0.0 { (mixed / x.p.max(1e-12)).ln() } else { 0.0 })
             }).collect();
             let e = &self.nodes[0].e;
             c.sort_by(|x, y| (e[y.0].l + y.1).total_cmp(&(e[x.0].l + x.1)));

@@ -20,7 +20,7 @@ pub unsafe extern "C" fn sp_rollout(n: i64, games: i64, h: i64, params: *const f
     obs: *mut i8, mask: *mut u8, act: *mut i32, logp: *mut f32, adv: *mut f32, ret: *mut f32, val: *mut f32, stats: *mut f64,
     search: *const std::ffi::c_char, search_frac: f32, pi: *mut f32) -> i64 {
     let p = std::slice::from_raw_parts(params, np as usize);
-    let mut agents = vec![Agent::Net(Arc::new(Net::from_flat(h as usize, p)), 1.0)];
+    let mut agents = vec![Agent::Net(Arc::new(Net::from_flat(h as usize, p)), 1.0, 0)];
     for s in std::ffi::CStr::from_ptr(pool).to_str().unwrap().split(',').filter(|s| !s.is_empty()) { agents.push(Agent::parse(s)); }
     let sp = std::ffi::CStr::from_ptr(search).to_str().unwrap();
     let srch = if search_frac > 0.0 { Some((crate::mcts::Params::parse(sp), search_frac)) } else { None };

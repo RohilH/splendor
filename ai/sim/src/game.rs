@@ -382,3 +382,27 @@ impl Game {
         s
     }
 }
+
+/// Handicaps for counterfactual experiments ("how much does it cost never to reserve?").
+pub const BAN_RESERVE: u32 = 1;
+pub const BAN_BLIND: u32 = 2;
+pub const BAN_DOUBLE: u32 = 4;
+pub const BAN_BUY1: u32 = 8;
+pub const BAN_BUY2: u32 = 16;
+pub const BAN_BUY3: u32 = 32;
+pub const BAN_NOBLES: u32 = 64; // plays as if no nobles were on the board
+pub const BAN_RESERVE_LOW: u32 = 128; // only level-3 cards may be reserved
+pub const BAN_RESERVE_TOP: u32 = 256; // no level-3 reserves
+/// Removes banned actions unless nothing else is legal.
+pub fn restrict(m: &mut [bool; N_ACTIONS], ban: u32) {
+    if ban & !BAN_NOBLES == 0 { return; }
+    let old = *m;
+    let mut off = |f: u32, r: std::ops::Range<usize>| if ban & f != 0 { m[r].fill(false); };
+    off(BAN_RESERVE, 45..60);
+    off(BAN_BLIND, 57..60);
+    off(BAN_DOUBLE, 10..15);
+    off(BAN_BUY1, 30..34); off(BAN_BUY2, 34..38); off(BAN_BUY3, 38..42);
+    off(BAN_RESERVE_LOW, 45..53); off(BAN_RESERVE_LOW, 57..59);
+    off(BAN_RESERVE_TOP, 53..57); off(BAN_RESERVE_TOP, 59..60);
+    if !m.iter().any(|&b| b) { *m = old; }
+}

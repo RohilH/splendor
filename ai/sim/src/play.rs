@@ -14,7 +14,7 @@ pub enum Agent {
     Heuristic,
     Planner([f32; NW]),
     /// Softmax temperature; 0 = greedy.
-    Net(Arc<Net>, f32),
+    Net(Arc<Net>, f32, u32),
     Search(Arc<Net>, crate::mcts::Params),
 }
 
@@ -25,7 +25,7 @@ impl Agent {
             "random" => Agent::Random,
             "heuristic" => Agent::Heuristic,
             "planner" => Agent::Planner(PLANNER),
-            "net" => Agent::Net(Arc::new(Net::load(f[1]).expect(f[1])), f.get(2).map_or(0.0, |x| x.parse().unwrap())),
+            "net" => Agent::Net(Arc::new(Net::load(f[1]).expect(f[1])), f.get(2).map_or(0.0, |x| x.parse().unwrap()), f.get(3).map_or(0, |x| x.parse().unwrap())),
             // mcts:<weights>:s=64;c=1.0;...
             "mcts" => Agent::Search(Arc::new(Net::load(f[1]).expect(f[1])), crate::mcts::Params::parse(f.get(2).unwrap_or(&""))),
             _ => panic!("unknown agent {s}"),
@@ -85,7 +85,7 @@ pub fn rollout(n: usize, games: usize, agents: &[Agent], pool_frac: f32, perm_fr
         for (ai, ag) in agents.iter().enumerate() {
             let who: Vec<usize> = live.iter().cloned().filter(|&i| gs[i].1[gs[i].0.cur] == ai).collect();
             if who.is_empty() { continue; }
-            if let Agent::Net(net, temp) = ag {
+            if let Agent::Net(net, temp, _) = ag {
                 for chunk in who.chunks(256) {
                     let k = chunk.len();
                     obs.resize(k * OBS, 0); lg.resize(k * N_ACTIONS, 0.0); vl.resize(k * 4, 0.0);
@@ -195,39 +195,60 @@ pub fn arena(n: usize, deals: usize, a: &Agent, b: &Agent, seed: u64, threads: u
     (m, (v / k).sqrt(), res.iter().map(|r| r.1).sum::<f64>() / k)
 }
 
+/// Actions of one agent for a batch of positions.
+pub fn decide(ag: &Agent, gs: &[&Game], buf: &mut Buf, rng: &mut Rng) -> Vec<usize> {
+    let ban = match ag { Agent::Net(_, _, b) => *b, Agent::Search(_, p) => p.ban, _ => 0 };
+    let blinded: Vec<Game>;
+    let mut view: Vec<&Game> = gs.to_vec();
+    if ban & BAN_NOBLES != 0 {
+        // A pending noble choice still needs the real board.
+        blinded = gs.iter().map(|g| { let mut h = (*g).clone(); if h.phase != Phase::Noble { h.nnob = 0; } h }).collect();
+        view = blinded.iter().collect();
+    }
+    match ag {
+        Agent::Net(net, temp, ban) => {
+            let mut out = vec![];
+            for c in view.chunks(256) {
+                let k = c.len();
+                let (mut obs, mut lg, mut vl) = (vec![0i8; k * OBS], vec![0f32; k * N_ACTIONS], vec![0f32; k * 4]);
+                for (j, g) in c.iter().enumerate() { encode(g, g.cur, &mut obs[j * OBS..(j + 1) * OBS]); }
+                net.forward(&obs, k, buf, &mut lg, &mut vl);
+                for (j, g) in c.iter().enumerate() {
+                    let mut m = [false; N_ACTIONS];
+                    g.legal(&mut m, true);
+                    restrict(&mut m, *ban);
+                    out.push(pick(&mut lg[j * N_ACTIONS..(j + 1) * N_ACTIONS], &m, *temp, rng).0);
+                }
+            }
+            out
+        }
+        Agent::Search(net, p) => {
+            // forced moves need no search
+            let mut out: Vec<Option<usize>> = view.iter().map(|g| {
+                let mut m = [false; N_ACTIONS];
+                if g.legal(&mut m, true) == 1 { m.iter().position(|&b| b) } else { None }
+            }).collect();
+            let todo: Vec<usize> = (0..view.len()).filter(|&i| out[i].is_none()).collect();
+            for c in todo.chunks(128) {
+                let v: Vec<&Game> = c.iter().map(|&i| view[i]).collect();
+                for (&i, o) in c.iter().zip(crate::mcts::search(&v, net, p, buf, rng)) { out[i] = Some(o.action); }
+            }
+            out.into_iter().map(|x| x.unwrap()).collect()
+        }
+        _ => view.iter().map(|g| scripted(g, ag, rng)).collect(),
+    }
+}
+
 fn play_all(gs: &mut [(Game, usize)], a: &Agent, b: &Agent, rng: &mut Rng) {
-    let mut live: Vec<usize> = (0..gs.len()).collect();
     let mut buf = Buf::default();
-    let (mut obs, mut lg, mut vl): (Vec<i8>, Vec<f32>, Vec<f32>) = (vec![], vec![], vec![]);
-    while !live.is_empty() {
+    loop {
+        let live: Vec<usize> = (0..gs.len()).filter(|&i| !gs[i].0.over && gs[i].0.round < MAX_ROUNDS).collect();
+        if live.is_empty() { return; }
         for (ai, ag) in [a, b].iter().enumerate() {
             let who: Vec<usize> = live.iter().cloned().filter(|&i| !gs[i].0.over && (gs[i].0.cur == gs[i].1) == (ai == 0)).collect();
-            if let Agent::Net(net, temp) = ag {
-                for chunk in who.chunks(256) {
-                    let k = chunk.len();
-                    obs.resize(k * OBS, 0); lg.resize(k * N_ACTIONS, 0.0); vl.resize(k * 4, 0.0);
-                    for (j, &i) in chunk.iter().enumerate() { let g = &gs[i].0; encode(g, g.cur, &mut obs[j * OBS..(j + 1) * OBS]); }
-                    net.forward(&obs, k, &mut buf, &mut lg, &mut vl);
-                    for (j, &i) in chunk.iter().enumerate() {
-                        let mut m = [false; N_ACTIONS];
-                        gs[i].0.legal(&mut m, true);
-                        let (x, _) = pick(&mut lg[j * N_ACTIONS..(j + 1) * N_ACTIONS], &m, *temp, rng);
-                        gs[i].0.step(x);
-                    }
-                }
-            } else if let Agent::Search(net, p) = ag {
-                for chunk in who.chunks(128) {
-                    // forced moves need no search
-                    let mut todo = vec![];
-                    for &i in chunk {
-                        let mut m = [false; N_ACTIONS];
-                        if gs[i].0.legal(&mut m, true) == 1 { gs[i].0.step(m.iter().position(|&b| b).unwrap()); } else { todo.push(i); }
-                    }
-                    let r = { let v: Vec<&Game> = todo.iter().map(|&i| &gs[i].0).collect(); crate::mcts::search(&v, net, p, &mut buf, rng) };
-                    for (&i, o) in todo.iter().zip(&r) { gs[i].0.step(o.action); }
-                }
-            } else { for i in who { let x = scripted(&gs[i].0, ag, rng); gs[i].0.step(x); } }
+            if who.is_empty() { continue; }
+            let acts = { let v: Vec<&Game> = who.iter().map(|&i| &gs[i].0).collect(); decide(ag, &v, &mut buf, rng) };
+            for (i, x) in who.into_iter().zip(acts) { gs[i].0.step(x); }
         }
-        live.retain(|&i| !gs[i].0.over && gs[i].0.round < MAX_ROUNDS);
     }
 }
