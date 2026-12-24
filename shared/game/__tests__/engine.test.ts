@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { applyGameAction, createInitialGameState } from "../engine";
 import type { GameServerState } from "../engine";
-import type { Card, Noble, GemType } from "../../../shared/types/game";
+import type { Card, Noble, GemType } from "../../types/game";
 
 const createPlayers = () => [
   { userId: "u1", name: "Alice" },
