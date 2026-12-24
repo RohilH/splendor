@@ -200,9 +200,13 @@ pub fn decide(ag: &Agent, gs: &[&Game], buf: &mut Buf, rng: &mut Rng) -> Vec<usi
     let ban = match ag { Agent::Net(_, _, b) => *b, Agent::Search(_, p) => p.ban, _ => 0 };
     let blinded: Vec<Game>;
     let mut view: Vec<&Game> = gs.to_vec();
-    if ban & BAN_NOBLES != 0 {
+    if ban & (BAN_NOBLES | PROJECT2 | PROJECT3) != 0 {
         // A pending noble choice still needs the real board.
-        blinded = gs.iter().map(|g| { let mut h = (*g).clone(); if h.phase != Phase::Noble { h.nnob = 0; } h }).collect();
+        blinded = gs.iter().map(|g| { 
+            let mut h = if ban & PROJECT2 != 0 { g.project(2) } else if ban & PROJECT3 != 0 { g.project(3) } else { (*g).clone() };
+            if ban & BAN_NOBLES != 0 && h.phase != Phase::Noble { h.nnob = 0; }
+            h
+        }).collect();
         view = blinded.iter().collect();
     }
     match ag {

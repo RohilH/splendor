@@ -393,9 +393,28 @@ pub const BAN_BUY3: u32 = 32;
 pub const BAN_NOBLES: u32 = 64; // plays as if no nobles were on the board
 pub const BAN_RESERVE_LOW: u32 = 128; // only level-3 cards may be reserved
 pub const BAN_RESERVE_TOP: u32 = 256; // no level-3 reserves
+/// Cross-play: show the network a table of 2 or 3, the player and the leading opponent(s).
+pub const PROJECT2: u32 = 512;
+pub const PROJECT3: u32 = 1024;
+impl Game {
+    pub fn project(&self, k: usize) -> Game {
+        let mut g = self.clone();
+        if self.n <= k { return g; }
+        let mut opp: Vec<usize> = (0..self.n).filter(|&q| q != self.cur).collect();
+        opp.sort_by_key(|&q| -(self.p[q].pts as i32 * 100 + self.p[q].ncards as i32));
+        opp.truncate(k - 1);
+        opp.sort_by_key(|&q| (q + self.n - self.cur) % self.n);
+        // keep the seat order relative to the round
+        let me = opp.iter().filter(|&&q| q < self.cur).count();
+        g.n = k; g.cur = me;
+        g.p[me] = self.p[self.cur];
+        for (i, &q) in opp.iter().enumerate() { g.p[(me + 1 + i) % k] = self.p[q]; }
+        g
+    }
+}
 /// Removes banned actions unless nothing else is legal.
 pub fn restrict(m: &mut [bool; N_ACTIONS], ban: u32) {
-    if ban & !BAN_NOBLES == 0 { return; }
+    if ban & (BAN_NOBLES - 1) == 0 && ban & (BAN_RESERVE_LOW | BAN_RESERVE_TOP) == 0 { return; }
     let old = *m;
     let mut off = |f: u32, r: std::ops::Range<usize>| if ban & f != 0 { m[r].fill(false); };
     off(BAN_RESERVE, 45..60);

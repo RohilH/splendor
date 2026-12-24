@@ -3,7 +3,8 @@
 A fraction of self-play decisions is made by tree search; the network learns the
 search policy there, and TD(lambda) outcome targets everywhere.
 Resumable: python az.py --n 2 --out DIR --init ppo/latest.pt"""
-import argparse, ctypes, glob, json, os, random, signal, time
+import argparse, copy, ctypes, glob, json, os, random, signal, time
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np, torch, torch.nn.functional as F
 from model import LIB, NA, OBS, Net
 
@@ -26,7 +27,7 @@ ap.add_argument("--pool", type=float, default=0.15)
 ap.add_argument("--seed", type=int, default=1)
 a = ap.parse_args()
 
-torch.set_num_threads(a.threads)
+torch.set_num_threads(1)  # parallelism comes from one model replica per thread, which scales better
 os.makedirs(a.out, exist_ok=True)
 ck = f"{a.out}/latest.pt"
 d = torch.load(ck if os.path.exists(ck) else a.init)
@@ -48,6 +49,15 @@ def snap(path):
     e = Net(net.h); e.load_state_dict(ema); e.save_bin(path)
 def save():
     torch.save(dict(net=net.state_dict(), ema=ema, opt=opt.state_dict(), it=it, samples=samples, games=games, used=used, h=net.h), ck + ".tmp"); os.replace(ck + ".tmp", ck)
+replicas = [copy.deepcopy(net) for _ in range(a.threads - 1)]
+pool_ = ThreadPoolExecutor(a.threads)
+def partial_step(m, ix, D):
+    lg, v = m(D[0][ix]); s = D[2][ix] > 0
+    vl = -(D[3][ix, :n] * F.log_softmax(v[:, :n], 1)).sum(1).mean()
+    lp = F.log_softmax(lg[s].masked_fill(D[1][ix][s] == 0, -1e9), 1); t = D[4][ix][s]
+    pl = -(t * lp).sum(1).mean(); hs = -(t * t.clamp(min=1e-12).log()).sum(1).mean()
+    ((pl + vl) / a.threads).backward()
+    return pl.item() - hs.item(), vl.item(), hs.item()
 stop = False
 def on_term(*_):
     global stop; stop = True
@@ -67,15 +77,13 @@ while used < a.hours * 3600 and not stop:
     N = len(D[0]); steps = max(1, int(k * a.passes / a.mb)); logs = []
     for _ in range(steps):
         ix = torch.randint(0, N, (a.mb,))
-        lg, v = net(D[0][ix]); s = D[2][ix] > 0
-        vl = -(D[3][ix, :n] * F.log_softmax(v[:, :n], 1)).sum(1).mean()
-        lp = F.log_softmax(lg[s].masked_fill(D[1][ix][s] == 0, -1e9), 1); t = D[4][ix][s]
-        pl = -(t * lp).sum(1).mean(); hs = -(t * t.clamp(min=1e-12).log()).sum(1).mean()
-        (pl + vl).backward()
+        for r in replicas: r.load_state_dict(net.state_dict())
+        logs.append(np.mean(list(pool_.map(partial_step, [net] + replicas, ix.chunk(a.threads), [D] * a.threads)), 0))
+        for r in replicas:
+            for p, q in zip(net.parameters(), r.parameters()): p.grad.add_(q.grad); q.grad = None
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); opt.zero_grad()
         with torch.no_grad():
             for kk, vv in net.state_dict().items(): ema[kk].lerp_(vv, 0.005)
-        logs.append((pl.item() - hs.item(), vl.item(), hs.item()))
     it += 1; samples += k; games += int(st[0]); now = time.time(); used += now - last; last = now
     m = np.mean(logs, 0)
     open(f"{a.out}/log.jsonl", "a").write(json.dumps(dict(it=it, h=round(used / 3600, 4), samples=samples, games=games, plies=round(st[1] / st[0], 1), rounds=round(st[2] / st[0], 2),

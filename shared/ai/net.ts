@@ -157,25 +157,29 @@ const apply = (l: Layer, x: Float32Array, xo: number, y: Float32Array, yo: numbe
   const { i: ni, o: no, w, b } = l;
   if (add) for (let k = 0; k < no; k++) y[yo + k] += b[k];
   else for (let k = 0; k < no; k++) y[yo + k] = b[k];
-  // Fuse four active inputs per pass: far fewer loads and stores on y.
+  // Fuse up to eight active inputs per pass: far fewer loads and stores on y.
   let c = 0;
-  let r0 = 0, r1 = 0, r2 = 0, x0 = 0, x1 = 0, x2 = 0;
   for (let j = 0; j < ni; j++) {
     const v = x[xo + j];
     if (v === 0) continue;
-    if (c === 0) { r0 = j * no; x0 = v; c = 1; }
-    else if (c === 1) { r1 = j * no; x1 = v; c = 2; }
-    else if (c === 2) { r2 = j * no; x2 = v; c = 3; }
-    else {
-      const r3 = j * no;
-      for (let k = 0; k < no; k++) y[yo + k] += w[r0 + k] * x0 + w[r1 + k] * x1 + w[r2 + k] * x2 + w[r3 + k] * v;
-      c = 0;
+    rows[c] = j * no;
+    vals[c++] = v;
+    if (c < 8) continue;
+    c = 0;
+    const r0 = rows[0], r1 = rows[1], r2 = rows[2], r3 = rows[3], r4 = rows[4], r5 = rows[5], r6 = rows[6], r7 = rows[7];
+    const x0 = vals[0], x1 = vals[1], x2 = vals[2], x3 = vals[3], x4 = vals[4], x5 = vals[5], x6 = vals[6], x7 = vals[7];
+    for (let k = 0; k < no; k++) {
+      y[yo + k] += w[r0 + k] * x0 + w[r1 + k] * x1 + w[r2 + k] * x2 + w[r3 + k] * x3 +
+        w[r4 + k] * x4 + w[r5 + k] * x5 + w[r6 + k] * x6 + w[r7 + k] * x7;
     }
   }
-  if (c > 0) for (let k = 0; k < no; k++) y[yo + k] += w[r0 + k] * x0;
-  if (c > 1) for (let k = 0; k < no; k++) y[yo + k] += w[r1 + k] * x1;
-  if (c > 2) for (let k = 0; k < no; k++) y[yo + k] += w[r2 + k] * x2;
+  for (let t = 0; t < c; t++) {
+    const r = rows[t], v = vals[t];
+    for (let k = 0; k < no; k++) y[yo + k] += w[r + k] * v;
+  }
 };
+const rows = new Int32Array(8);
+const vals = new Float64Array(8);
 
 const relu = (x: Float32Array, n: number): void => {
   for (let i = 0; i < n; i++) if (x[i] < 0) x[i] = 0;
