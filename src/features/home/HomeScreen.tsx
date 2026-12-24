@@ -81,8 +81,8 @@ export const HomeScreen = () => {
             text="Join an open room or invite friends"
             onClick={() => navigate("/online")}
           />
-          <Entry icon="bot" title="Play vs computer" text="One to three opponents, each at its own level" onClick={() => navigate("/new/computer")} />
-          <Entry icon="people" title="Pass and play" text="Share this screen, add computers if you like" onClick={() => navigate("/new/friends")} />
+          <Entry icon="bot" title="Play vs computer" text="Set a level for each opponent" onClick={() => navigate("/new/computer")} />
+          <Entry icon="people" title="Pass and play" text="Share one screen, bots welcome" onClick={() => navigate("/new/friends")} />
           <div className="home-small">
             <button type="button" className="button" onClick={() => setHelp(true)}>
               <Icon name="help" /> How to play
