@@ -10,6 +10,7 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
+import { DEFAULT_ROOM_SETTINGS } from "../../../shared/protocol/messages";
 import { useOnlineSessionStore } from "../../store/onlineSessionStore";
 import { AuthScreen } from "../auth/AuthScreen";
 import { LobbyScreen } from "../lobby/LobbyScreen";
@@ -24,7 +25,8 @@ export const OnlineMultiplayerScreen = ({ onBack }: { onBack: () => void }) => {
     status,
     error,
     initialize,
-    claimName,
+    setName,
+    watchLobby,
     logout,
     clearError,
     createRoom,
@@ -40,13 +42,15 @@ export const OnlineMultiplayerScreen = ({ onBack }: { onBack: () => void }) => {
     void initialize();
   }, [initialize]);
 
+  useEffect(() => watchLobby(), [watchLobby]);
+
   if (!user) {
     return (
       <Box p={4}>
         <AuthScreen
           onBack={onBack}
           error={error}
-          onClaimName={claimName}
+          onClaimName={setName}
         />
       </Box>
     );
@@ -111,7 +115,7 @@ export const OnlineMultiplayerScreen = ({ onBack }: { onBack: () => void }) => {
           currentUserId={user.id}
           roomCodeInput={roomCodeInput}
           onRoomCodeInputChange={setRoomCodeInput}
-          onCreateRoom={createRoom}
+          onCreateRoom={() => void createRoom(DEFAULT_ROOM_SETTINGS)}
           onJoinRoom={joinRoom}
           onLeaveRoom={leaveRoom}
           onStartGame={startGame}
