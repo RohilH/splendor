@@ -55,7 +55,7 @@ export const loadAgent = async (
     candidates: 12,
     explore: 1,
     fpu: 0.05,
-    valueScale: 12,
+    valueScale: 50,
     widen: 1,
   };
   return agent((s) => search(s, net, limits, rng).action);
