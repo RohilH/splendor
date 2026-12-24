@@ -104,6 +104,18 @@ const fullGame = (browser, base, { players, viewport, seed }) => async () => {
   await results.waitFor();
   assert.equal(await results.locator("tbody tr").count(), players);
   assert.match(await results.locator("h2").innerText(), /win/);
+  assert.deepEqual(game.log.map((entry) => entry.seq), game.log.map((_, i) => i + 1), "the log starts at the first move");
+  assert.ok(game.log.length > 40, "a whole game is longer than the old limit");
+  await button(results, "Close").click();
+  const feed = page.locator(".feed-scroll");
+  const panel = await feed.isVisible();
+  if (!panel) await button(page, "All moves").click();
+  const list = panel ? feed : page.locator("dialog .log-list");
+  assert.equal(await list.locator("li").count(), game.log.length, "every move is listed");
+  await list.locator("li").last().scrollIntoViewIfNeeded();
+  await list.locator("li").last().click({ trial: true });
+  if (!panel) await button(page, "Close").click();
+  await button(page, "Results").click();
   const before = game.players.map((p) => p.name);
   await results.getByRole("button", { name: "Play again" }).click();
   await page.waitForFunction((key) => JSON.parse(localStorage.getItem(key)).gameState.stateVersion === 0, KEY);

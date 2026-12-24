@@ -153,6 +153,14 @@ it("a new game never shares its bank with another game", () => {
   expect(newGame().gems.ruby).toBe(4);
 });
 
+it("keeps every move in the log", () => {
+  let state = newGame();
+  for (let turn = 0; turn < 150; turn += 1) {
+    state = applyGameAction(state, PLAYERS[turn % 2].userId, { type: "end_turn" }).state;
+  }
+  expect(state.log.map((entry) => entry.seq)).toEqual(Array.from({ length: 150 }, (_, i) => i + 1));
+});
+
 describe("a position nobody can ever leave", () => {
   const dear: Card = { level: 3, gem: "ruby", points: 5, cost: { ruby: 7, onyx: 7 } };
   const locked = (): GameServerState => {

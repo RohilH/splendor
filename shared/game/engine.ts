@@ -75,7 +75,6 @@ const GEM_TYPES: GemType[] = [
 const MAX_GEMS_PER_PLAYER = 10;
 const MAX_RESERVED_CARDS = 3;
 const WINNING_POINTS = 15;
-const MAX_LOG_ENTRIES = 40;
 
 const shuffleArray = <T>(array: T[], rng: () => number): T[] => {
   const shuffled = [...array];
@@ -105,7 +104,7 @@ const appendLog = (
 ): void => {
   const log = state.log ?? [];
   const seq = (log[log.length - 1]?.seq ?? 0) + 1;
-  state.log = [...log, { ...entry, seq }].slice(-MAX_LOG_ENTRIES);
+  state.log = [...log, { ...entry, seq }];
 };
 
 /** Client input is untrusted JSON: only known gems and whole, positive counts. */

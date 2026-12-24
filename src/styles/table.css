@@ -1279,13 +1279,23 @@
     padding: 0 18px;
   }
   .area-feed {
-    display: block;
+    display: flex;
+    flex-direction: column;
     grid-area: feed;
     min-height: 0;
     overflow: hidden;
     padding: 12px 14px;
     border-radius: 12px;
     background: rgb(12 26 32 / 0.6);
+  }
+  .feed-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    padding-bottom: 20px;
     mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
   }
   .feed h2 {
