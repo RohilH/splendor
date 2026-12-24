@@ -30,10 +30,12 @@ const getWorker = (): Worker => {
 
 const inPage = async (state: GameServerState, playerIndex: number, difficulty: BotDifficulty) => {
   const { loadAgent } = await import("./loadAgent");
-  return (await loadAgent(difficulty, state.players.length)).pickAction(state, playerIndex);
+  // Short: this blocks the page, and only runs where workers do not.
+  return (await loadAgent(difficulty, state.players.length, { timeLimitMs: 150 })).pickAction(state, playerIndex);
 };
 
-const TIMEOUT_MS = 8000;
+/** Generous, because the first move may still be downloading its model. */
+const TIMEOUT_MS = 15_000;
 
 export const pickBotAction = async (
   state: GameServerState,

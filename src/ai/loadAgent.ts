@@ -11,8 +11,13 @@ export interface BotAgent {
  * replace this whole file with:
  *   export { loadAgent } from "../../shared/ai";
  */
-export const loadAgent = async (difficulty: BotDifficulty, playerCount: number): Promise<BotAgent> => {
+export const loadAgent = async (
+  difficulty: BotDifficulty,
+  playerCount: number,
+  options: { timeLimitMs?: number } = {},
+): Promise<BotAgent> => {
   void playerCount;
+  void options;
   const agent = createAgent(difficulty === "expert" ? "hard" : difficulty);
   return {
     pickAction: (state, playerIndex) =>
