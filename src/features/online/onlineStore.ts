@@ -28,6 +28,7 @@ export interface OnlineSessionApi {
   leaveRoom: () => Promise<void>;
   updateSettings: (settings: RoomSettings) => void;
   addBot: (difficulty: BotDifficulty) => void;
+  setBotDifficulty: (userId: string, difficulty: BotDifficulty) => void;
   removePlayer: (userId: string) => void;
   startGame: () => void;
   resumeControl: () => void;
