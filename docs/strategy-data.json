@@ -1,0 +1,10305 @@
+{
+ "about": "Self-play of the final networks. All +- values are 95% confidence intervals from sampling only. 'expert_self_play' uses 100 search iterations per decision, 'network_self_play' the raw network at temperature 0.25.",
+ "players": {
+  "2": {
+   "strength": {
+    "hard vs heuristic": {
+     "win_pct": 99.94,
+     "ci95": 0.04,
+     "baseline_pct": 50.0,
+     "rounds": 26.9
+    },
+    "hard vs net_hist_h2.bin": {
+     "win_pct": 59.38,
+     "ci95": 0.88,
+     "baseline_pct": 50.0,
+     "rounds": 26.9
+    },
+    "hard vs net_hist_ppo2.bin": {
+     "win_pct": 96.1,
+     "ci95": 0.35,
+     "baseline_pct": 50.0,
+     "rounds": 26.5
+    },
+    "hard vs net_hist_q2.bin": {
+     "win_pct": 78.4,
+     "ci95": 0.75,
+     "baseline_pct": 50.0,
+     "rounds": 26.5
+    },
+    "hard vs planner": {
+     "win_pct": 97.16,
+     "ci95": 0.3,
+     "baseline_pct": 50.0,
+     "rounds": 25.5
+    },
+    "hard vs random": {
+     "win_pct": 100.0,
+     "ci95": 0.01,
+     "baseline_pct": 50.0,
+     "rounds": 25.8
+    },
+    "medium vs original heuristic": {
+     "win_pct": 89.21,
+     "ci95": 0.71,
+     "baseline_pct": 50.0,
+     "rounds": 29.3
+    },
+    "expert1500 vs net_final2.bin": {
+     "win_pct": 91.04,
+     "ci95": 3.7,
+     "baseline_pct": 50.0,
+     "rounds": 26.7
+    },
+    "expert1500 vs planner": {
+     "win_pct": 100.0,
+     "ci95": 0.0,
+     "baseline_pct": 50.0,
+     "rounds": 25.0
+    },
+    "expert1500b vs net_final2.bin": {
+     "win_pct": 87.25,
+     "ci95": 3.47,
+     "baseline_pct": 50.0,
+     "rounds": 26.6
+    },
+    "expert400 vs net_final2.bin": {
+     "win_pct": 84.92,
+     "ci95": 2.83,
+     "baseline_pct": 50.0,
+     "rounds": 26.8
+    },
+    "expert400 vs planner": {
+     "win_pct": 99.5,
+     "ci95": 0.56,
+     "baseline_pct": 50.0,
+     "rounds": 25.1
+    },
+    "deep vs expert at 400 iterations": {
+     "win_pct": 61.25,
+     "ci95": 6.97,
+     "baseline_pct": 50.0,
+     "rounds": 27.2
+    }
+   },
+   "handicaps_one_seat_vs_unrestricted": {
+    "never reserves": {
+     "win_pct": 17.2,
+     "ci95": 3.44,
+     "baseline_pct": 50.0,
+     "rounds": 26.6
+    },
+    "never reserves face down": {
+     "win_pct": 43.6,
+     "ci95": 4.16,
+     "baseline_pct": 50.0,
+     "rounds": 27.3
+    },
+    "never takes two of a colour": {
+     "win_pct": 49.9,
+     "ci95": 4.19,
+     "baseline_pct": 50.0,
+     "rounds": 27.2
+    },
+    "never buys level 1 cards from the board": {
+     "win_pct": 35.2,
+     "ci95": 4.31,
+     "baseline_pct": 50.0,
+     "rounds": 27.9
+    },
+    "never buys level 2 cards from the board": {
+     "win_pct": 40.5,
+     "ci95": 3.92,
+     "baseline_pct": 50.0,
+     "rounds": 27.6
+    },
+    "never buys level 3 cards from the board": {
+     "win_pct": 47.4,
+     "ci95": 4.29,
+     "baseline_pct": 50.0,
+     "rounds": 27.3
+    },
+    "ignores the nobles": {
+     "win_pct": 36.4,
+     "ci95": 4.3,
+     "baseline_pct": 50.0,
+     "rounds": 27.1
+    },
+    "reserves only level 3 cards": {
+     "win_pct": 33.8,
+     "ci95": 4.21,
+     "baseline_pct": 50.0,
+     "rounds": 26.6
+    },
+    "never reserves level 3 cards": {
+     "win_pct": 41.6,
+     "ci95": 3.93,
+     "baseline_pct": 50.0,
+     "rounds": 27.2
+    }
+   },
+   "head_start_win_pct": {
+    "one free white bonus": [
+     82.5,
+     0.7
+    ],
+    "one free blue bonus": [
+     82.1,
+     0.7
+    ],
+    "one free green bonus": [
+     82.9,
+     0.7
+    ],
+    "one free red bonus": [
+     82.2,
+     0.7
+    ],
+    "one free black bonus": [
+     82.4,
+     0.7
+    ],
+    "one free gold": [
+     61.2,
+     0.9
+    ],
+    "one free point": [
+     61.6,
+     0.9
+    ],
+    "three free points": [
+     82.8,
+     0.7
+    ]
+   },
+   "forced_first_move_win_pct": {
+    "take three": [
+     47.5,
+     0.9
+    ],
+    "take two of a colour": [
+     41.9,
+     0.9
+    ],
+    "reserve level 1": [
+     42.3,
+     0.9
+    ],
+    "reserve level 2": [
+     40.4,
+     0.9
+    ],
+    "reserve level 3": [
+     36.9,
+     0.9
+    ],
+    "blind level 1": [
+     43.2,
+     0.9
+    ],
+    "blind level 2": [
+     41.1,
+     0.9
+    ],
+    "blind level 3": [
+     38.2,
+     0.9
+    ]
+   },
+   "expert_self_play": {
+    "players": 2,
+    "games": 2400,
+    "baseline": 0.5,
+    "win_by_seat": [
+     [
+      0.514,
+      0.02
+     ],
+     [
+      0.486,
+      0.02
+     ]
+    ],
+    "rounds": {
+     "mean": [
+      27.13,
+      0.069
+     ],
+     "p10": 25,
+     "p50": 27,
+     "p90": 29
+    },
+    "features": {
+     "points": {
+      "winner": [
+       15.715,
+       0.039
+      ],
+      "loser": [
+       11.924,
+       0.102
+      ]
+     },
+     "cards": {
+      "winner": [
+       11.193,
+       0.095
+      ],
+      "loser": [
+       10.634,
+       0.094
+      ]
+     },
+     "nobles": {
+      "winner": [
+       0.541,
+       0.028
+      ],
+      "loser": [
+       0.21,
+       0.018
+      ]
+     },
+     "cards_L1": {
+      "winner": [
+       6.033,
+       0.11
+      ],
+      "loser": [
+       6.211,
+       0.104
+      ]
+     },
+     "points_L1": {
+      "winner": [
+       0.81,
+       0.033
+      ],
+      "loser": [
+       0.798,
+       0.033
+      ]
+     },
+     "cards_L2": {
+      "winner": [
+       3.507,
+       0.061
+      ],
+      "loser": [
+       3.343,
+       0.061
+      ]
+     },
+     "points_L2": {
+      "winner": [
+       6.47,
+       0.119
+      ],
+      "loser": [
+       6.011,
+       0.116
+      ]
+     },
+     "cards_L3": {
+      "winner": [
+       1.652,
+       0.031
+      ],
+      "loser": [
+       1.08,
+       0.031
+      ]
+     },
+     "points_L3": {
+      "winner": [
+       6.812,
+       0.131
+      ],
+      "loser": [
+       4.485,
+       0.13
+      ]
+     },
+     "reserves": {
+      "winner": [
+       5.423,
+       0.069
+      ],
+      "loser": [
+       5.671,
+       0.06
+      ]
+     },
+     "blind_reserves": {
+      "winner": [
+       0.579,
+       0.037
+      ],
+      "loser": [
+       0.813,
+       0.042
+      ]
+     },
+     "reserves_L1": {
+      "winner": [
+       1.112,
+       0.035
+      ],
+      "loser": [
+       1.123,
+       0.035
+      ]
+     },
+     "reserves_L2": {
+      "winner": [
+       2.283,
+       0.059
+      ],
+      "loser": [
+       2.38,
+       0.057
+      ]
+     },
+     "reserves_L3": {
+      "winner": [
+       2.028,
+       0.045
+      ],
+      "loser": [
+       2.169,
+       0.043
+      ]
+     },
+     "first_reserve_round": {
+      "winner": [
+       4.412,
+       0.102
+      ],
+      "loser": [
+       4.435,
+       0.101
+      ]
+     },
+     "gold_taken": {
+      "winner": [
+       5.416,
+       0.069
+      ],
+      "loser": [
+       5.648,
+       0.06
+      ]
+     },
+     "gold_spent": {
+      "winner": [
+       5.319,
+       0.07
+      ],
+      "loser": [
+       4.805,
+       0.064
+      ]
+     },
+     "take3": {
+      "winner": [
+       10.186,
+       0.057
+      ],
+      "loser": [
+       10.44,
+       0.062
+      ]
+     },
+     "double": {
+      "winner": [
+       0.193,
+       0.018
+      ],
+      "loser": [
+       0.187,
+       0.018
+      ]
+     },
+     "tokens_returned": {
+      "winner": [
+       1.379,
+       0.073
+      ],
+      "loser": [
+       2.015,
+       0.097
+      ]
+     },
+     "denying_reserves": {
+      "winner": [
+       1.513,
+       0.045
+      ],
+      "loser": [
+       1.583,
+       0.047
+      ]
+     },
+     "avg_tokens_held": {
+      "winner": [
+       6.593,
+       0.023
+      ],
+      "loser": [
+       6.787,
+       0.024
+      ]
+     },
+     "unbought_reserves": {
+      "winner": [
+       1.602,
+       0.035
+      ],
+      "loser": [
+       2.548,
+       0.027
+      ]
+     },
+     "cards_after_round10": {
+      "winner": [
+       2.837,
+       0.026
+      ],
+      "loser": [
+       2.78,
+       0.025
+      ]
+     },
+     "points_after_round10": {
+      "winner": [
+       1.11,
+       0.048
+      ],
+      "loser": [
+       1.075,
+       0.047
+      ]
+     },
+     "cards_after_round15": {
+      "winner": [
+       5.06,
+       0.041
+      ],
+      "loser": [
+       4.925,
+       0.038
+      ]
+     },
+     "points_after_round15": {
+      "winner": [
+       2.904,
+       0.076
+      ],
+      "loser": [
+       2.739,
+       0.072
+      ]
+     },
+     "colours_owned_evenness": {
+      "winner": [
+       0.673,
+       0.031
+      ],
+      "loser": [
+       0.626,
+       0.029
+      ]
+     }
+    },
+    "winner_point_share": {
+     "L1": 0.052,
+     "L2": 0.412,
+     "L3": 0.433,
+     "nobles": 0.103
+    },
+    "winner_nobles_dist": {
+     "0": 0.574,
+     "1": 0.322,
+     "2": 0.095,
+     "3": 0.01
+    },
+    "win_by_nobles": {
+     "0": {
+      "n": 3323,
+      "win": [
+       0.415,
+       0.017
+      ]
+     },
+     "1": {
+      "n": 1181,
+      "win": [
+       0.652,
+       0.027
+      ]
+     },
+     "2": {
+      "n": 271,
+      "win": [
+       0.834,
+       0.044
+      ]
+     },
+     "3": {
+      "n": 25,
+      "win": [
+       0.92,
+       0.106
+      ]
+     }
+    },
+    "opening": {
+     "take 3": {
+      "share": 0.983,
+      "win": [
+       0.499,
+       0.014
+      ]
+     },
+     "take 2 same": {
+      "share": 0.007,
+      "win": [
+       0.562,
+       0.172
+      ]
+     },
+     "reserve L1": {
+      "share": 0.01,
+      "win": [
+       0.55,
+       0.136
+      ]
+     }
+    },
+    "reserve_count_win": {
+     "1": {
+      "share": 0.007,
+      "win": [
+       0.844,
+       0.126
+      ]
+     },
+     "2": {
+      "share": 0.024,
+      "win": [
+       0.86,
+       0.064
+      ]
+     },
+     "3": {
+      "share": 0.075,
+      "win": [
+       0.557,
+       0.051
+      ]
+     },
+     "4": {
+      "share": 0.145,
+      "win": [
+       0.504,
+       0.037
+      ]
+     },
+     "5": {
+      "share": 0.221,
+      "win": [
+       0.487,
+       0.03
+      ]
+     },
+     "6": {
+      "share": 0.526,
+      "win": [
+       0.475,
+       0.019
+      ]
+     }
+    },
+    "reserve_round_hist": [
+     4849,
+     5772,
+     4719,
+     4650,
+     4829,
+     1816,
+     15
+    ],
+    "cards": [
+     {
+      "id": 0,
+      "card": "L1 black 0pt cost 1white+1blue+1green+1red",
+      "shown": 965,
+      "bought_rate": 0.889,
+      "from_reserve": 0.11,
+      "early_buys": 532,
+      "regression": [
+       0.107,
+       0.047
+      ]
+     },
+     {
+      "id": 32,
+      "card": "L1 red 0pt cost 1white+1blue+1green+1black",
+      "shown": 977,
+      "bought_rate": 0.886,
+      "from_reserve": 0.1,
+      "early_buys": 533,
+      "regression": [
+       0.072,
+       0.047
+      ]
+     },
+     {
+      "id": 4,
+      "card": "L1 black 0pt cost 2green+1red",
+      "shown": 997,
+      "bought_rate": 0.884,
+      "from_reserve": 0.271,
+      "early_buys": 555,
+      "regression": [
+       0.102,
+       0.046
+      ]
+     },
+     {
+      "id": 16,
+      "card": "L1 white 0pt cost 1blue+1green+1red+1black",
+      "shown": 938,
+      "bought_rate": 0.884,
+      "from_reserve": 0.106,
+      "early_buys": 489,
+      "regression": [
+       0.063,
+       0.048
+      ]
+     },
+     {
+      "id": 24,
+      "card": "L1 green 0pt cost 1white+1blue+1red+1black",
+      "shown": 1008,
+      "bought_rate": 0.884,
+      "from_reserve": 0.129,
+      "early_buys": 549,
+      "regression": [
+       0.013,
+       0.046
+      ]
+     },
+     {
+      "id": 8,
+      "card": "L1 blue 0pt cost 1white+1green+1red+1black",
+      "shown": 997,
+      "bought_rate": 0.873,
+      "from_reserve": 0.069,
+      "early_buys": 542,
+      "regression": [
+       0.031,
+       0.047
+      ]
+     },
+     {
+      "id": 20,
+      "card": "L1 white 0pt cost 2red+1black",
+      "shown": 980,
+      "bought_rate": 0.864,
+      "from_reserve": 0.272,
+      "early_buys": 528,
+      "regression": [
+       0.072,
+       0.047
+      ]
+     },
+     {
+      "id": 36,
+      "card": "L1 red 0pt cost 2blue+1green",
+      "shown": 1001,
+      "bought_rate": 0.863,
+      "from_reserve": 0.308,
+      "early_buys": 539,
+      "regression": [
+       0.065,
+       0.046
+      ]
+     },
+     {
+      "id": 12,
+      "card": "L1 blue 0pt cost 1white+2black",
+      "shown": 965,
+      "bought_rate": 0.862,
+      "from_reserve": 0.224,
+      "early_buys": 490,
+      "regression": [
+       0.063,
+       0.048
+      ]
+     },
+     {
+      "id": 28,
+      "card": "L1 green 0pt cost 2white+1blue",
+      "shown": 1007,
+      "bought_rate": 0.854,
+      "from_reserve": 0.31,
+      "early_buys": 531,
+      "regression": [
+       0.044,
+       0.046
+      ]
+     },
+     {
+      "id": 31,
+      "card": "L1 green 1pt cost 4black",
+      "shown": 987,
+      "bought_rate": 0.805,
+      "from_reserve": 0.298,
+      "early_buys": 401,
+      "regression": [
+       0.051,
+       0.053
+      ]
+     },
+     {
+      "id": 7,
+      "card": "L1 black 1pt cost 4blue",
+      "shown": 1038,
+      "bought_rate": 0.786,
+      "from_reserve": 0.413,
+      "early_buys": 325,
+      "regression": [
+       0.076,
+       0.058
+      ]
+     },
+     {
+      "id": 39,
+      "card": "L1 red 1pt cost 4white",
+      "shown": 988,
+      "bought_rate": 0.778,
+      "from_reserve": 0.414,
+      "early_buys": 327,
+      "regression": [
+       0.086,
+       0.058
+      ]
+     },
+     {
+      "id": 23,
+      "card": "L1 white 1pt cost 4green",
+      "shown": 985,
+      "bought_rate": 0.772,
+      "from_reserve": 0.445,
+      "early_buys": 328,
+      "regression": [
+       0.094,
+       0.058
+      ]
+     },
+     {
+      "id": 54,
+      "card": "L2 white 2pt cost 1green+4red+2black",
+      "shown": 981,
+      "bought_rate": 0.771,
+      "from_reserve": 0.586,
+      "early_buys": 437,
+      "regression": [
+       0.062,
+       0.051
+      ]
+     },
+     {
+      "id": 1,
+      "card": "L1 black 0pt cost 1white+2blue+1green+1red",
+      "shown": 976,
+      "bought_rate": 0.756,
+      "from_reserve": 0.051,
+      "early_buys": 326,
+      "regression": [
+       0.044,
+       0.058
+      ]
+     },
+     {
+      "id": 5,
+      "card": "L1 black 0pt cost 2white+2green",
+      "shown": 1006,
+      "bought_rate": 0.756,
+      "from_reserve": 0.051,
+      "early_buys": 398,
+      "regression": [
+       0.068,
+       0.053
+      ]
+     },
+     {
+      "id": 25,
+      "card": "L1 green 0pt cost 1white+1blue+1red+2black",
+      "shown": 984,
+      "bought_rate": 0.756,
+      "from_reserve": 0.05,
+      "early_buys": 349,
+      "regression": [
+       0.033,
+       0.056
+      ]
+     },
+     {
+      "id": 21,
+      "card": "L1 white 0pt cost 2blue+2black",
+      "shown": 1051,
+      "bought_rate": 0.755,
+      "from_reserve": 0.077,
+      "early_buys": 435,
+      "regression": [
+       0.048,
+       0.051
+      ]
+     },
+     {
+      "id": 33,
+      "card": "L1 red 0pt cost 2white+1blue+1green+1black",
+      "shown": 938,
+      "bought_rate": 0.754,
+      "from_reserve": 0.024,
+      "early_buys": 297,
+      "regression": [
+       -0.015,
+       0.06
+      ]
+     },
+     {
+      "id": 17,
+      "card": "L1 white 0pt cost 1blue+2green+1red+1black",
+      "shown": 974,
+      "bought_rate": 0.752,
+      "from_reserve": 0.06,
+      "early_buys": 337,
+      "regression": [
+       0.052,
+       0.057
+      ]
+     },
+     {
+      "id": 15,
+      "card": "L1 blue 1pt cost 4red",
+      "shown": 964,
+      "bought_rate": 0.75,
+      "from_reserve": 0.349,
+      "early_buys": 307,
+      "regression": [
+       0.069,
+       0.059
+      ]
+     },
+     {
+      "id": 22,
+      "card": "L1 white 0pt cost 3blue",
+      "shown": 929,
+      "bought_rate": 0.743,
+      "from_reserve": 0.214,
+      "early_buys": 385,
+      "regression": [
+       -0.0,
+       0.054
+      ]
+     },
+     {
+      "id": 42,
+      "card": "L2 black 2pt cost 1blue+4green+2red",
+      "shown": 1002,
+      "bought_rate": 0.742,
+      "from_reserve": 0.639,
+      "early_buys": 416,
+      "regression": [
+       0.088,
+       0.051
+      ]
+     },
+     {
+      "id": 60,
+      "card": "L2 green 2pt cost 4white+2blue+1black",
+      "shown": 947,
+      "bought_rate": 0.74,
+      "from_reserve": 0.602,
+      "early_buys": 386,
+      "regression": [
+       0.045,
+       0.052
+      ]
+     },
+     {
+      "id": 9,
+      "card": "L1 blue 0pt cost 1white+1green+2red+1black",
+      "shown": 1013,
+      "bought_rate": 0.733,
+      "from_reserve": 0.035,
+      "early_buys": 305,
+      "regression": [
+       0.087,
+       0.059
+      ]
+     },
+     {
+      "id": 49,
+      "card": "L2 blue 2pt cost 2white+1red+4black",
+      "shown": 953,
+      "bought_rate": 0.733,
+      "from_reserve": 0.639,
+      "early_buys": 379,
+      "regression": [
+       0.096,
+       0.053
+      ]
+     },
+     {
+      "id": 6,
+      "card": "L1 black 0pt cost 3green",
+      "shown": 1016,
+      "bought_rate": 0.732,
+      "from_reserve": 0.266,
+      "early_buys": 468,
+      "regression": [
+       0.076,
+       0.049
+      ]
+     },
+     {
+      "id": 13,
+      "card": "L1 blue 0pt cost 2green+2black",
+      "shown": 997,
+      "bought_rate": 0.73,
+      "from_reserve": 0.045,
+      "early_buys": 393,
+      "regression": [
+       0.074,
+       0.053
+      ]
+     },
+     {
+      "id": 29,
+      "card": "L1 green 0pt cost 2blue+2red",
+      "shown": 1002,
+      "bought_rate": 0.722,
+      "from_reserve": 0.148,
+      "early_buys": 373,
+      "regression": [
+       0.019,
+       0.054
+      ]
+     },
+     {
+      "id": 64,
+      "card": "L2 red 1pt cost 2white+2red+3black",
+      "shown": 1017,
+      "bought_rate": 0.722,
+      "from_reserve": 0.243,
+      "early_buys": 372,
+      "regression": [
+       0.021,
+       0.054
+      ]
+     },
+     {
+      "id": 30,
+      "card": "L1 green 0pt cost 3red",
+      "shown": 971,
+      "bought_rate": 0.711,
+      "from_reserve": 0.288,
+      "early_buys": 395,
+      "regression": [
+       0.027,
+       0.053
+      ]
+     },
+     {
+      "id": 38,
+      "card": "L1 red 0pt cost 3white",
+      "shown": 984,
+      "bought_rate": 0.71,
+      "from_reserve": 0.192,
+      "early_buys": 407,
+      "regression": [
+       0.054,
+       0.052
+      ]
+     },
+     {
+      "id": 66,
+      "card": "L2 red 2pt cost 1white+4blue+2green",
+      "shown": 985,
+      "bought_rate": 0.709,
+      "from_reserve": 0.619,
+      "early_buys": 386,
+      "regression": [
+       0.066,
+       0.053
+      ]
+     },
+     {
+      "id": 14,
+      "card": "L1 blue 0pt cost 3black",
+      "shown": 958,
+      "bought_rate": 0.688,
+      "from_reserve": 0.314,
+      "early_buys": 356,
+      "regression": [
+       0.029,
+       0.055
+      ]
+     },
+     {
+      "id": 52,
+      "card": "L2 white 1pt cost 3green+2red+2black",
+      "shown": 1003,
+      "bought_rate": 0.687,
+      "from_reserve": 0.235,
+      "early_buys": 396,
+      "regression": [
+       0.009,
+       0.052
+      ]
+     },
+     {
+      "id": 37,
+      "card": "L1 red 0pt cost 2white+2red",
+      "shown": 974,
+      "bought_rate": 0.686,
+      "from_reserve": 0.052,
+      "early_buys": 342,
+      "regression": [
+       0.049,
+       0.055
+      ]
+     },
+     {
+      "id": 34,
+      "card": "L1 red 0pt cost 2white+1green+2black",
+      "shown": 996,
+      "bought_rate": 0.68,
+      "from_reserve": 0.025,
+      "early_buys": 226,
+      "regression": [
+       0.04,
+       0.067
+      ]
+     },
+     {
+      "id": 2,
+      "card": "L1 black 0pt cost 2white+2blue+1red",
+      "shown": 1022,
+      "bought_rate": 0.666,
+      "from_reserve": 0.053,
+      "early_buys": 246,
+      "regression": [
+       0.079,
+       0.065
+      ]
+     },
+     {
+      "id": 18,
+      "card": "L1 white 0pt cost 2blue+2green+1black",
+      "shown": 999,
+      "bought_rate": 0.661,
+      "from_reserve": 0.03,
+      "early_buys": 251,
+      "regression": [
+       0.059,
+       0.065
+      ]
+     },
+     {
+      "id": 44,
+      "card": "L2 black 2pt cost 5white",
+      "shown": 959,
+      "bought_rate": 0.644,
+      "from_reserve": 0.694,
+      "early_buys": 390,
+      "regression": [
+       0.107,
+       0.053
+      ]
+     },
+     {
+      "id": 68,
+      "card": "L2 red 2pt cost 5black",
+      "shown": 1016,
+      "bought_rate": 0.643,
+      "from_reserve": 0.646,
+      "early_buys": 422,
+      "regression": [
+       0.043,
+       0.052
+      ]
+     },
+     {
+      "id": 10,
+      "card": "L1 blue 0pt cost 1white+2green+2red",
+      "shown": 1025,
+      "bought_rate": 0.641,
+      "from_reserve": 0.026,
+      "early_buys": 273,
+      "regression": [
+       0.056,
+       0.063
+      ]
+     },
+     {
+      "id": 59,
+      "card": "L2 green 1pt cost 2white+3blue+2black",
+      "shown": 1024,
+      "bought_rate": 0.64,
+      "from_reserve": 0.25,
+      "early_buys": 337,
+      "regression": [
+       0.022,
+       0.056
+      ]
+     },
+     {
+      "id": 40,
+      "card": "L2 black 1pt cost 3white+2blue+2green",
+      "shown": 1007,
+      "bought_rate": 0.635,
+      "from_reserve": 0.244,
+      "early_buys": 347,
+      "regression": [
+       0.061,
+       0.055
+      ]
+     },
+     {
+      "id": 26,
+      "card": "L1 green 0pt cost 1blue+2red+2black",
+      "shown": 1010,
+      "bought_rate": 0.617,
+      "from_reserve": 0.042,
+      "early_buys": 259,
+      "regression": [
+       0.036,
+       0.064
+      ]
+     },
+     {
+      "id": 46,
+      "card": "L2 blue 1pt cost 2blue+2green+3red",
+      "shown": 965,
+      "bought_rate": 0.616,
+      "from_reserve": 0.114,
+      "early_buys": 335,
+      "regression": [
+       0.019,
+       0.056
+      ]
+     },
+     {
+      "id": 3,
+      "card": "L1 black 0pt cost 1green+3red+1black",
+      "shown": 991,
+      "bought_rate": 0.615,
+      "from_reserve": 0.053,
+      "early_buys": 188,
+      "regression": [
+       0.059,
+       0.073
+      ]
+     },
+     {
+      "id": 56,
+      "card": "L2 white 2pt cost 5red",
+      "shown": 993,
+      "bought_rate": 0.612,
+      "from_reserve": 0.696,
+      "early_buys": 347,
+      "regression": [
+       0.028,
+       0.056
+      ]
+     },
+     {
+      "id": 62,
+      "card": "L2 green 2pt cost 5green",
+      "shown": 1019,
+      "bought_rate": 0.611,
+      "from_reserve": 0.583,
+      "early_buys": 409,
+      "regression": [
+       0.071,
+       0.052
+      ]
+     },
+     {
+      "id": 35,
+      "card": "L1 red 0pt cost 1white+1red+3black",
+      "shown": 1024,
+      "bought_rate": 0.599,
+      "from_reserve": 0.036,
+      "early_buys": 186,
+      "regression": [
+       0.038,
+       0.074
+      ]
+     },
+     {
+      "id": 57,
+      "card": "L2 white 3pt cost 6white",
+      "shown": 920,
+      "bought_rate": 0.573,
+      "from_reserve": 0.639,
+      "early_buys": 334,
+      "regression": [
+       0.053,
+       0.057
+      ]
+     },
+     {
+      "id": 45,
+      "card": "L2 black 3pt cost 6black",
+      "shown": 961,
+      "bought_rate": 0.56,
+      "from_reserve": 0.652,
+      "early_buys": 323,
+      "regression": [
+       0.082,
+       0.058
+      ]
+     },
+     {
+      "id": 27,
+      "card": "L1 green 0pt cost 1white+3blue+1green",
+      "shown": 1006,
+      "bought_rate": 0.549,
+      "from_reserve": 0.062,
+      "early_buys": 158,
+      "regression": [
+       0.059,
+       0.079
+      ]
+     },
+     {
+      "id": 50,
+      "card": "L2 blue 2pt cost 5blue",
+      "shown": 1004,
+      "bought_rate": 0.539,
+      "from_reserve": 0.551,
+      "early_buys": 342,
+      "regression": [
+       0.065,
+       0.056
+      ]
+     },
+     {
+      "id": 11,
+      "card": "L1 blue 0pt cost 1blue+3green+1red",
+      "shown": 989,
+      "bought_rate": 0.532,
+      "from_reserve": 0.011,
+      "early_buys": 181,
+      "regression": [
+       0.03,
+       0.075
+      ]
+     },
+     {
+      "id": 63,
+      "card": "L2 green 3pt cost 6green",
+      "shown": 1006,
+      "bought_rate": 0.516,
+      "from_reserve": 0.64,
+      "early_buys": 294,
+      "regression": [
+       0.087,
+       0.06
+      ]
+     },
+     {
+      "id": 69,
+      "card": "L2 red 3pt cost 6red",
+      "shown": 997,
+      "bought_rate": 0.488,
+      "from_reserve": 0.702,
+      "early_buys": 263,
+      "regression": [
+       0.097,
+       0.064
+      ]
+     },
+     {
+      "id": 19,
+      "card": "L1 white 0pt cost 3white+1blue+1black",
+      "shown": 1033,
+      "bought_rate": 0.478,
+      "from_reserve": 0.038,
+      "early_buys": 129,
+      "regression": [
+       0.01,
+       0.086
+      ]
+     },
+     {
+      "id": 41,
+      "card": "L2 black 1pt cost 3white+3green+2black",
+      "shown": 1002,
+      "bought_rate": 0.463,
+      "from_reserve": 0.144,
+      "early_buys": 168,
+      "regression": [
+       0.0,
+       0.076
+      ]
+     },
+     {
+      "id": 51,
+      "card": "L2 blue 3pt cost 6blue",
+      "shown": 979,
+      "bought_rate": 0.459,
+      "from_reserve": 0.657,
+      "early_buys": 244,
+      "regression": [
+       0.161,
+       0.065
+      ]
+     },
+     {
+      "id": 53,
+      "card": "L2 white 1pt cost 2white+3blue+3red",
+      "shown": 1043,
+      "bought_rate": 0.431,
+      "from_reserve": 0.118,
+      "early_buys": 141,
+      "regression": [
+       -0.048,
+       0.082
+      ]
+     },
+     {
+      "id": 47,
+      "card": "L2 blue 1pt cost 2blue+3green+3black",
+      "shown": 1011,
+      "bought_rate": 0.428,
+      "from_reserve": 0.097,
+      "early_buys": 162,
+      "regression": [
+       0.115,
+       0.077
+      ]
+     },
+     {
+      "id": 67,
+      "card": "L2 red 2pt cost 3white+5black",
+      "shown": 1008,
+      "bought_rate": 0.408,
+      "from_reserve": 0.389,
+      "early_buys": 134,
+      "regression": [
+       0.036,
+       0.085
+      ]
+     },
+     {
+      "id": 65,
+      "card": "L2 red 1pt cost 3blue+2red+3black",
+      "shown": 1003,
+      "bought_rate": 0.399,
+      "from_reserve": 0.09,
+      "early_buys": 149,
+      "regression": [
+       0.023,
+       0.08
+      ]
+     },
+     {
+      "id": 73,
+      "card": "L3 black 5pt cost 7red+3black",
+      "shown": 1058,
+      "bought_rate": 0.391,
+      "from_reserve": 0.816,
+      "early_buys": 146,
+      "regression": [
+       0.132,
+       0.083
+      ]
+     },
+     {
+      "id": 58,
+      "card": "L2 green 1pt cost 3white+2green+3red",
+      "shown": 997,
+      "bought_rate": 0.389,
+      "from_reserve": 0.106,
+      "early_buys": 113,
+      "regression": [
+       0.084,
+       0.091
+      ]
+     },
+     {
+      "id": 87,
+      "card": "L3 red 4pt cost 7green",
+      "shown": 1122,
+      "bought_rate": 0.388,
+      "from_reserve": 0.807,
+      "early_buys": 204,
+      "regression": [
+       0.19,
+       0.073
+      ]
+     },
+     {
+      "id": 71,
+      "card": "L3 black 4pt cost 7red",
+      "shown": 1050,
+      "bought_rate": 0.379,
+      "from_reserve": 0.857,
+      "early_buys": 185,
+      "regression": [
+       0.134,
+       0.075
+      ]
+     },
+     {
+      "id": 81,
+      "card": "L3 white 5pt cost 3white+7black",
+      "shown": 1085,
+      "bought_rate": 0.377,
+      "from_reserve": 0.8,
+      "early_buys": 109,
+      "regression": [
+       0.139,
+       0.094
+      ]
+     },
+     {
+      "id": 55,
+      "card": "L2 white 2pt cost 5red+3black",
+      "shown": 968,
+      "bought_rate": 0.375,
+      "from_reserve": 0.466,
+      "early_buys": 103,
+      "regression": [
+       0.038,
+       0.095
+      ]
+     },
+     {
+      "id": 48,
+      "card": "L2 blue 2pt cost 5white+3blue",
+      "shown": 1008,
+      "bought_rate": 0.373,
+      "from_reserve": 0.293,
+      "early_buys": 115,
+      "regression": [
+       0.087,
+       0.09
+      ]
+     },
+     {
+      "id": 75,
+      "card": "L3 blue 4pt cost 7white",
+      "shown": 1089,
+      "bought_rate": 0.371,
+      "from_reserve": 0.807,
+      "early_buys": 190,
+      "regression": [
+       0.189,
+       0.073
+      ]
+     },
+     {
+      "id": 61,
+      "card": "L2 green 2pt cost 5blue+3green",
+      "shown": 1000,
+      "bought_rate": 0.365,
+      "from_reserve": 0.405,
+      "early_buys": 119,
+      "regression": [
+       0.071,
+       0.09
+      ]
+     },
+     {
+      "id": 83,
+      "card": "L3 green 4pt cost 7blue",
+      "shown": 1103,
+      "bought_rate": 0.361,
+      "from_reserve": 0.814,
+      "early_buys": 175,
+      "regression": [
+       0.155,
+       0.077
+      ]
+     },
+     {
+      "id": 89,
+      "card": "L3 red 5pt cost 7green+3red",
+      "shown": 1018,
+      "bought_rate": 0.36,
+      "from_reserve": 0.828,
+      "early_buys": 106,
+      "regression": [
+       0.219,
+       0.095
+      ]
+     },
+     {
+      "id": 79,
+      "card": "L3 white 4pt cost 7black",
+      "shown": 1064,
+      "bought_rate": 0.353,
+      "from_reserve": 0.771,
+      "early_buys": 187,
+      "regression": [
+       0.046,
+       0.075
+      ]
+     },
+     {
+      "id": 80,
+      "card": "L3 white 4pt cost 3white+3red+6black",
+      "shown": 1083,
+      "bought_rate": 0.331,
+      "from_reserve": 0.64,
+      "early_buys": 61,
+      "regression": [
+       0.03,
+       0.121
+      ]
+     },
+     {
+      "id": 43,
+      "card": "L2 black 2pt cost 5green+3red",
+      "shown": 997,
+      "bought_rate": 0.329,
+      "from_reserve": 0.375,
+      "early_buys": 108,
+      "regression": [
+       0.082,
+       0.093
+      ]
+     },
+     {
+      "id": 84,
+      "card": "L3 green 4pt cost 3white+6blue+3green",
+      "shown": 1102,
+      "bought_rate": 0.328,
+      "from_reserve": 0.674,
+      "early_buys": 46,
+      "regression": [
+       0.118,
+       0.136
+      ]
+     },
+     {
+      "id": 85,
+      "card": "L3 green 5pt cost 7blue+3green",
+      "shown": 1131,
+      "bought_rate": 0.328,
+      "from_reserve": 0.795,
+      "early_buys": 123,
+      "regression": [
+       0.202,
+       0.089
+      ]
+     },
+     {
+      "id": 77,
+      "card": "L3 blue 5pt cost 7white+3blue",
+      "shown": 1028,
+      "bought_rate": 0.323,
+      "from_reserve": 0.801,
+      "early_buys": 90,
+      "regression": [
+       0.092,
+       0.102
+      ]
+     },
+     {
+      "id": 72,
+      "card": "L3 black 4pt cost 3green+6red+3black",
+      "shown": 1095,
+      "bought_rate": 0.317,
+      "from_reserve": 0.72,
+      "early_buys": 38,
+      "regression": [
+       -0.007,
+       0.149
+      ]
+     },
+     {
+      "id": 76,
+      "card": "L3 blue 4pt cost 6white+3blue+3black",
+      "shown": 1080,
+      "bought_rate": 0.281,
+      "from_reserve": 0.658,
+      "early_buys": 49,
+      "regression": [
+       0.07,
+       0.133
+      ]
+     },
+     {
+      "id": 88,
+      "card": "L3 red 4pt cost 3blue+6green+3red",
+      "shown": 1114,
+      "bought_rate": 0.268,
+      "from_reserve": 0.719,
+      "early_buys": 45,
+      "regression": [
+       0.063,
+       0.138
+      ]
+     },
+     {
+      "id": 86,
+      "card": "L3 red 3pt cost 3white+5blue+3green+3black",
+      "shown": 1075,
+      "bought_rate": 0.204,
+      "from_reserve": 0.251,
+      "early_buys": 2,
+      "regression": [
+       0.155,
+       0.361
+      ]
+     },
+     {
+      "id": 82,
+      "card": "L3 green 3pt cost 5white+3blue+3red+3black",
+      "shown": 1105,
+      "bought_rate": 0.186,
+      "from_reserve": 0.254,
+      "early_buys": 0,
+      "regression": [
+       0.0,
+       0.426
+      ]
+     },
+     {
+      "id": 78,
+      "card": "L3 white 3pt cost 3blue+3green+5red+3black",
+      "shown": 1091,
+      "bought_rate": 0.18,
+      "from_reserve": 0.281,
+      "early_buys": 1,
+      "regression": [
+       -0.058,
+       0.39
+      ]
+     },
+     {
+      "id": 74,
+      "card": "L3 blue 3pt cost 3white+3green+3red+5black",
+      "shown": 1106,
+      "bought_rate": 0.175,
+      "from_reserve": 0.258,
+      "early_buys": 0,
+      "regression": [
+       0.0,
+       0.426
+      ]
+     },
+     {
+      "id": 70,
+      "card": "L3 black 3pt cost 3white+3blue+5green+3red",
+      "shown": 1112,
+      "bought_rate": 0.166,
+      "from_reserve": 0.151,
+      "early_buys": 0,
+      "regression": [
+       0.0,
+       0.426
+      ]
+     }
+    ],
+    "bonus_colours_winner": {
+     "white": [
+      2.224,
+      0.051
+     ],
+     "blue": [
+      2.181,
+      0.058
+     ],
+     "green": [
+      2.269,
+      0.056
+     ],
+     "red": [
+      2.232,
+      0.052
+     ],
+     "black": [
+      2.287,
+      0.052
+     ]
+    },
+    "bonus_colours_loser": {
+     "white": [
+      2.169,
+      0.049
+     ],
+     "blue": [
+      2.015,
+      0.057
+     ],
+     "green": [
+      2.092,
+      0.053
+     ],
+     "red": [
+      2.164,
+      0.051
+     ],
+     "black": [
+      2.195,
+      0.05
+     ]
+    },
+    "clusters": [
+     {
+      "share": 0.186,
+      "win": [
+       0.651,
+       0.031
+      ],
+      "total_cards": 14.021,
+      "game_rounds": 27.134,
+      "L1 cards": 9.896,
+      "L2 points": 4.392,
+      "L3 points": 5.432,
+      "noble points": 3.879,
+      "reserves": 3.707,
+      "cards by round 10": 3.299
+     },
+     {
+      "share": 0.259,
+      "win": [
+       0.446,
+       0.027
+      ],
+      "total_cards": 9.21,
+      "game_rounds": 27.355,
+      "L1 cards": 3.718,
+      "L2 points": 8.788,
+      "L3 points": 4.047,
+      "noble points": 0.149,
+      "reserves": 6.914,
+      "cards by round 10": 2.328
+     },
+     {
+      "share": 0.241,
+      "win": [
+       0.351,
+       0.027
+      ],
+      "total_cards": 11.554,
+      "game_rounds": 26.988,
+      "L1 cards": 6.653,
+      "L2 points": 7.579,
+      "L3 points": 3.113,
+      "noble points": 1.117,
+      "reserves": 4.843,
+      "cards by round 10": 3.004
+     },
+     {
+      "share": 0.314,
+      "win": [
+       0.57,
+       0.025
+      ],
+      "total_cards": 9.997,
+      "game_rounds": 27.051,
+      "L1 cards": 5.46,
+      "L2 points": 4.21,
+      "L3 points": 9.095,
+      "noble points": 0.305,
+      "reserves": 6.063,
+      "cards by round 10": 2.764
+     }
+    ]
+   },
+   "network_self_play": {
+    "players": 2,
+    "games": 20000,
+    "baseline": 0.5,
+    "win_by_seat": [
+     [
+      0.507,
+      0.007
+     ],
+     [
+      0.493,
+      0.007
+     ]
+    ],
+    "rounds": {
+     "mean": [
+      27.031,
+      0.023
+     ],
+     "p10": 25,
+     "p50": 27,
+     "p90": 29
+    },
+    "features": {
+     "points": {
+      "winner": [
+       15.748,
+       0.014
+      ],
+      "loser": [
+       11.755,
+       0.035
+      ]
+     },
+     "cards": {
+      "winner": [
+       11.187,
+       0.034
+      ],
+      "loser": [
+       10.539,
+       0.033
+      ]
+     },
+     "nobles": {
+      "winner": [
+       0.512,
+       0.01
+      ],
+      "loser": [
+       0.194,
+       0.006
+      ]
+     },
+     "cards_L1": {
+      "winner": [
+       5.942,
+       0.039
+      ],
+      "loser": [
+       6.14,
+       0.036
+      ]
+     },
+     "points_L1": {
+      "winner": [
+       0.806,
+       0.011
+      ],
+      "loser": [
+       0.806,
+       0.012
+      ]
+     },
+     "cards_L2": {
+      "winner": [
+       3.632,
+       0.022
+      ],
+      "loser": [
+       3.375,
+       0.021
+      ]
+     },
+     "points_L2": {
+      "winner": [
+       6.734,
+       0.043
+      ],
+      "loser": [
+       6.104,
+       0.04
+      ]
+     },
+     "cards_L3": {
+      "winner": [
+       1.613,
+       0.011
+      ],
+      "loser": [
+       1.024,
+       0.011
+      ]
+     },
+     "points_L3": {
+      "winner": [
+       6.67,
+       0.047
+      ],
+      "loser": [
+       4.263,
+       0.044
+      ]
+     },
+     "reserves": {
+      "winner": [
+       5.32,
+       0.024
+      ],
+      "loser": [
+       5.586,
+       0.021
+      ]
+     },
+     "blind_reserves": {
+      "winner": [
+       0.426,
+       0.011
+      ],
+      "loser": [
+       0.711,
+       0.014
+      ]
+     },
+     "reserves_L1": {
+      "winner": [
+       0.99,
+       0.011
+      ],
+      "loser": [
+       1.027,
+       0.012
+      ]
+     },
+     "reserves_L2": {
+      "winner": [
+       2.281,
+       0.021
+      ],
+      "loser": [
+       2.295,
+       0.02
+      ]
+     },
+     "reserves_L3": {
+      "winner": [
+       2.048,
+       0.015
+      ],
+      "loser": [
+       2.264,
+       0.015
+      ]
+     },
+     "first_reserve_round": {
+      "winner": [
+       4.447,
+       0.036
+      ],
+      "loser": [
+       4.375,
+       0.034
+      ]
+     },
+     "gold_taken": {
+      "winner": [
+       5.298,
+       0.024
+      ],
+      "loser": [
+       5.552,
+       0.021
+      ]
+     },
+     "gold_spent": {
+      "winner": [
+       5.181,
+       0.024
+      ],
+      "loser": [
+       4.687,
+       0.022
+      ]
+     },
+     "take3": {
+      "winner": [
+       10.239,
+       0.02
+      ],
+      "loser": [
+       10.534,
+       0.022
+      ]
+     },
+     "double": {
+      "winner": [
+       0.165,
+       0.006
+      ],
+      "loser": [
+       0.181,
+       0.006
+      ]
+     },
+     "tokens_returned": {
+      "winner": [
+       1.489,
+       0.026
+      ],
+      "loser": [
+       2.149,
+       0.037
+      ]
+     },
+     "denying_reserves": {
+      "winner": [
+       1.462,
+       0.015
+      ],
+      "loser": [
+       1.555,
+       0.016
+      ]
+     },
+     "avg_tokens_held": {
+      "winner": [
+       6.603,
+       0.008
+      ],
+      "loser": [
+       6.835,
+       0.008
+      ]
+     },
+     "unbought_reserves": {
+      "winner": [
+       1.562,
+       0.012
+      ],
+      "loser": [
+       2.489,
+       0.01
+      ]
+     },
+     "cards_after_round10": {
+      "winner": [
+       2.858,
+       0.009
+      ],
+      "loser": [
+       2.797,
+       0.009
+      ]
+     },
+     "points_after_round10": {
+      "winner": [
+       1.146,
+       0.017
+      ],
+      "loser": [
+       1.07,
+       0.016
+      ]
+     },
+     "cards_after_round15": {
+      "winner": [
+       5.078,
+       0.015
+      ],
+      "loser": [
+       4.957,
+       0.013
+      ]
+     },
+     "points_after_round15": {
+      "winner": [
+       2.978,
+       0.026
+      ],
+      "loser": [
+       2.75,
+       0.025
+      ]
+     },
+     "colours_owned_evenness": {
+      "winner": [
+       0.67,
+       0.011
+      ],
+      "loser": [
+       0.633,
+       0.01
+      ]
+     }
+    },
+    "winner_point_share": {
+     "L1": 0.051,
+     "L2": 0.428,
+     "L3": 0.424,
+     "nobles": 0.098
+    },
+    "winner_nobles_dist": {
+     "0": 0.599,
+     "1": 0.302,
+     "2": 0.087,
+     "3": 0.012
+    },
+    "win_by_nobles": {
+     "0": {
+      "n": 28501,
+      "win": [
+       0.421,
+       0.006
+      ]
+     },
+     "1": {
+      "n": 9147,
+      "win": [
+       0.658,
+       0.01
+      ]
+     },
+     "2": {
+      "n": 2104,
+      "win": [
+       0.825,
+       0.016
+      ]
+     },
+     "3": {
+      "n": 248,
+      "win": [
+       0.964,
+       0.023
+      ]
+     }
+    },
+    "opening": {
+     "take 3": {
+      "share": 0.99,
+      "win": [
+       0.5,
+       0.005
+      ]
+     },
+     "take 2 same": {
+      "share": 0.004,
+      "win": [
+       0.546,
+       0.074
+      ]
+     },
+     "reserve L1": {
+      "share": 0.005,
+      "win": [
+       0.505,
+       0.066
+      ]
+     }
+    },
+    "reserve_count_win": {
+     "1": {
+      "share": 0.008,
+      "win": [
+       0.818,
+       0.042
+      ]
+     },
+     "2": {
+      "share": 0.031,
+      "win": [
+       0.718,
+       0.025
+      ]
+     },
+     "3": {
+      "share": 0.083,
+      "win": [
+       0.585,
+       0.017
+      ]
+     },
+     "4": {
+      "share": 0.151,
+      "win": [
+       0.502,
+       0.013
+      ]
+     },
+     "5": {
+      "share": 0.22,
+      "win": [
+       0.477,
+       0.01
+      ]
+     },
+     "6": {
+      "share": 0.507,
+      "win": [
+       0.476,
+       0.007
+      ]
+     }
+    },
+    "reserve_round_hist": [
+     40470,
+     46374,
+     38724,
+     36731,
+     39652,
+     16152,
+     107
+    ],
+    "cards": [
+     {
+      "id": 0,
+      "card": "L1 black 0pt cost 1white+1blue+1green+1red",
+      "shown": 8205,
+      "bought_rate": 0.897,
+      "from_reserve": 0.095,
+      "early_buys": 4490,
+      "regression": [
+       0.046,
+       0.016
+      ]
+     },
+     {
+      "id": 32,
+      "card": "L1 red 0pt cost 1white+1blue+1green+1black",
+      "shown": 8126,
+      "bought_rate": 0.896,
+      "from_reserve": 0.104,
+      "early_buys": 4483,
+      "regression": [
+       0.054,
+       0.016
+      ]
+     },
+     {
+      "id": 16,
+      "card": "L1 white 0pt cost 1blue+1green+1red+1black",
+      "shown": 8163,
+      "bought_rate": 0.89,
+      "from_reserve": 0.096,
+      "early_buys": 4384,
+      "regression": [
+       0.044,
+       0.016
+      ]
+     },
+     {
+      "id": 4,
+      "card": "L1 black 0pt cost 2green+1red",
+      "shown": 8022,
+      "bought_rate": 0.886,
+      "from_reserve": 0.251,
+      "early_buys": 4427,
+      "regression": [
+       0.069,
+       0.016
+      ]
+     },
+     {
+      "id": 8,
+      "card": "L1 blue 0pt cost 1white+1green+1red+1black",
+      "shown": 8043,
+      "bought_rate": 0.884,
+      "from_reserve": 0.06,
+      "early_buys": 4433,
+      "regression": [
+       0.052,
+       0.016
+      ]
+     },
+     {
+      "id": 24,
+      "card": "L1 green 0pt cost 1white+1blue+1red+1black",
+      "shown": 8055,
+      "bought_rate": 0.883,
+      "from_reserve": 0.107,
+      "early_buys": 4391,
+      "regression": [
+       0.06,
+       0.016
+      ]
+     },
+     {
+      "id": 20,
+      "card": "L1 white 0pt cost 2red+1black",
+      "shown": 8113,
+      "bought_rate": 0.88,
+      "from_reserve": 0.233,
+      "early_buys": 4463,
+      "regression": [
+       0.045,
+       0.016
+      ]
+     },
+     {
+      "id": 36,
+      "card": "L1 red 0pt cost 2blue+1green",
+      "shown": 8189,
+      "bought_rate": 0.878,
+      "from_reserve": 0.325,
+      "early_buys": 4353,
+      "regression": [
+       0.06,
+       0.017
+      ]
+     },
+     {
+      "id": 12,
+      "card": "L1 blue 0pt cost 1white+2black",
+      "shown": 8164,
+      "bought_rate": 0.872,
+      "from_reserve": 0.225,
+      "early_buys": 4537,
+      "regression": [
+       0.051,
+       0.016
+      ]
+     },
+     {
+      "id": 28,
+      "card": "L1 green 0pt cost 2white+1blue",
+      "shown": 8124,
+      "bought_rate": 0.857,
+      "from_reserve": 0.291,
+      "early_buys": 4344,
+      "regression": [
+       0.07,
+       0.017
+      ]
+     },
+     {
+      "id": 31,
+      "card": "L1 green 1pt cost 4black",
+      "shown": 8168,
+      "bought_rate": 0.826,
+      "from_reserve": 0.275,
+      "early_buys": 3038,
+      "regression": [
+       0.102,
+       0.019
+      ]
+     },
+     {
+      "id": 23,
+      "card": "L1 white 1pt cost 4green",
+      "shown": 8252,
+      "bought_rate": 0.798,
+      "from_reserve": 0.405,
+      "early_buys": 2845,
+      "regression": [
+       0.044,
+       0.02
+      ]
+     },
+     {
+      "id": 7,
+      "card": "L1 black 1pt cost 4blue",
+      "shown": 8202,
+      "bought_rate": 0.782,
+      "from_reserve": 0.442,
+      "early_buys": 2618,
+      "regression": [
+       0.048,
+       0.021
+      ]
+     },
+     {
+      "id": 54,
+      "card": "L2 white 2pt cost 1green+4red+2black",
+      "shown": 8122,
+      "bought_rate": 0.782,
+      "from_reserve": 0.576,
+      "early_buys": 3714,
+      "regression": [
+       0.075,
+       0.017
+      ]
+     },
+     {
+      "id": 60,
+      "card": "L2 green 2pt cost 4white+2blue+1black",
+      "shown": 8144,
+      "bought_rate": 0.772,
+      "from_reserve": 0.655,
+      "early_buys": 3481,
+      "regression": [
+       0.08,
+       0.018
+      ]
+     },
+     {
+      "id": 39,
+      "card": "L1 red 1pt cost 4white",
+      "shown": 8135,
+      "bought_rate": 0.771,
+      "from_reserve": 0.39,
+      "early_buys": 2639,
+      "regression": [
+       0.083,
+       0.02
+      ]
+     },
+     {
+      "id": 15,
+      "card": "L1 blue 1pt cost 4red",
+      "shown": 8172,
+      "bought_rate": 0.763,
+      "from_reserve": 0.351,
+      "early_buys": 2630,
+      "regression": [
+       0.085,
+       0.021
+      ]
+     },
+     {
+      "id": 33,
+      "card": "L1 red 0pt cost 2white+1blue+1green+1black",
+      "shown": 8111,
+      "bought_rate": 0.763,
+      "from_reserve": 0.034,
+      "early_buys": 2815,
+      "regression": [
+       0.048,
+       0.02
+      ]
+     },
+     {
+      "id": 49,
+      "card": "L2 blue 2pt cost 2white+1red+4black",
+      "shown": 8141,
+      "bought_rate": 0.759,
+      "from_reserve": 0.624,
+      "early_buys": 3558,
+      "regression": [
+       0.067,
+       0.018
+      ]
+     },
+     {
+      "id": 17,
+      "card": "L1 white 0pt cost 1blue+2green+1red+1black",
+      "shown": 8175,
+      "bought_rate": 0.758,
+      "from_reserve": 0.032,
+      "early_buys": 2753,
+      "regression": [
+       0.033,
+       0.02
+      ]
+     },
+     {
+      "id": 42,
+      "card": "L2 black 2pt cost 1blue+4green+2red",
+      "shown": 8142,
+      "bought_rate": 0.758,
+      "from_reserve": 0.633,
+      "early_buys": 3611,
+      "regression": [
+       0.059,
+       0.018
+      ]
+     },
+     {
+      "id": 9,
+      "card": "L1 blue 0pt cost 1white+1green+2red+1black",
+      "shown": 8118,
+      "bought_rate": 0.757,
+      "from_reserve": 0.019,
+      "early_buys": 2725,
+      "regression": [
+       0.036,
+       0.02
+      ]
+     },
+     {
+      "id": 1,
+      "card": "L1 black 0pt cost 1white+2blue+1green+1red",
+      "shown": 8152,
+      "bought_rate": 0.753,
+      "from_reserve": 0.037,
+      "early_buys": 2767,
+      "regression": [
+       0.049,
+       0.02
+      ]
+     },
+     {
+      "id": 5,
+      "card": "L1 black 0pt cost 2white+2green",
+      "shown": 8099,
+      "bought_rate": 0.742,
+      "from_reserve": 0.042,
+      "early_buys": 3278,
+      "regression": [
+       0.043,
+       0.019
+      ]
+     },
+     {
+      "id": 21,
+      "card": "L1 white 0pt cost 2blue+2black",
+      "shown": 8094,
+      "bought_rate": 0.74,
+      "from_reserve": 0.055,
+      "early_buys": 3043,
+      "regression": [
+       0.05,
+       0.019
+      ]
+     },
+     {
+      "id": 22,
+      "card": "L1 white 0pt cost 3blue",
+      "shown": 8129,
+      "bought_rate": 0.73,
+      "from_reserve": 0.195,
+      "early_buys": 3375,
+      "regression": [
+       0.059,
+       0.018
+      ]
+     },
+     {
+      "id": 25,
+      "card": "L1 green 0pt cost 1white+1blue+1red+2black",
+      "shown": 8148,
+      "bought_rate": 0.727,
+      "from_reserve": 0.04,
+      "early_buys": 2673,
+      "regression": [
+       0.049,
+       0.02
+      ]
+     },
+     {
+      "id": 38,
+      "card": "L1 red 0pt cost 3white",
+      "shown": 8107,
+      "bought_rate": 0.725,
+      "from_reserve": 0.182,
+      "early_buys": 3625,
+      "regression": [
+       0.063,
+       0.018
+      ]
+     },
+     {
+      "id": 6,
+      "card": "L1 black 0pt cost 3green",
+      "shown": 8182,
+      "bought_rate": 0.722,
+      "from_reserve": 0.249,
+      "early_buys": 3609,
+      "regression": [
+       0.05,
+       0.018
+      ]
+     },
+     {
+      "id": 66,
+      "card": "L2 red 2pt cost 1white+4blue+2green",
+      "shown": 8234,
+      "bought_rate": 0.72,
+      "from_reserve": 0.659,
+      "early_buys": 3229,
+      "regression": [
+       0.075,
+       0.018
+      ]
+     },
+     {
+      "id": 13,
+      "card": "L1 blue 0pt cost 2green+2black",
+      "shown": 8148,
+      "bought_rate": 0.717,
+      "from_reserve": 0.049,
+      "early_buys": 3095,
+      "regression": [
+       0.033,
+       0.019
+      ]
+     },
+     {
+      "id": 29,
+      "card": "L1 green 0pt cost 2blue+2red",
+      "shown": 8110,
+      "bought_rate": 0.715,
+      "from_reserve": 0.115,
+      "early_buys": 3245,
+      "regression": [
+       0.041,
+       0.019
+      ]
+     },
+     {
+      "id": 37,
+      "card": "L1 red 0pt cost 2white+2red",
+      "shown": 8006,
+      "bought_rate": 0.709,
+      "from_reserve": 0.041,
+      "early_buys": 3022,
+      "regression": [
+       0.027,
+       0.019
+      ]
+     },
+     {
+      "id": 30,
+      "card": "L1 green 0pt cost 3red",
+      "shown": 8085,
+      "bought_rate": 0.7,
+      "from_reserve": 0.275,
+      "early_buys": 3301,
+      "regression": [
+       0.056,
+       0.019
+      ]
+     },
+     {
+      "id": 14,
+      "card": "L1 blue 0pt cost 3black",
+      "shown": 8184,
+      "bought_rate": 0.695,
+      "from_reserve": 0.289,
+      "early_buys": 3347,
+      "regression": [
+       0.036,
+       0.019
+      ]
+     },
+     {
+      "id": 52,
+      "card": "L2 white 1pt cost 3green+2red+2black",
+      "shown": 8404,
+      "bought_rate": 0.69,
+      "from_reserve": 0.181,
+      "early_buys": 3134,
+      "regression": [
+       0.027,
+       0.019
+      ]
+     },
+     {
+      "id": 34,
+      "card": "L1 red 0pt cost 2white+1green+2black",
+      "shown": 8291,
+      "bought_rate": 0.674,
+      "from_reserve": 0.026,
+      "early_buys": 2117,
+      "regression": [
+       0.061,
+       0.023
+      ]
+     },
+     {
+      "id": 64,
+      "card": "L2 red 1pt cost 2white+2red+3black",
+      "shown": 8279,
+      "bought_rate": 0.67,
+      "from_reserve": 0.232,
+      "early_buys": 3074,
+      "regression": [
+       0.044,
+       0.019
+      ]
+     },
+     {
+      "id": 59,
+      "card": "L2 green 1pt cost 2white+3blue+2black",
+      "shown": 8300,
+      "bought_rate": 0.669,
+      "from_reserve": 0.2,
+      "early_buys": 2926,
+      "regression": [
+       0.038,
+       0.019
+      ]
+     },
+     {
+      "id": 18,
+      "card": "L1 white 0pt cost 2blue+2green+1black",
+      "shown": 8226,
+      "bought_rate": 0.658,
+      "from_reserve": 0.026,
+      "early_buys": 1940,
+      "regression": [
+       0.041,
+       0.023
+      ]
+     },
+     {
+      "id": 40,
+      "card": "L2 black 1pt cost 3white+2blue+2green",
+      "shown": 8276,
+      "bought_rate": 0.655,
+      "from_reserve": 0.178,
+      "early_buys": 2970,
+      "regression": [
+       0.038,
+       0.019
+      ]
+     },
+     {
+      "id": 2,
+      "card": "L1 black 0pt cost 2white+2blue+1red",
+      "shown": 8099,
+      "bought_rate": 0.653,
+      "from_reserve": 0.022,
+      "early_buys": 2047,
+      "regression": [
+       0.05,
+       0.023
+      ]
+     },
+     {
+      "id": 68,
+      "card": "L2 red 2pt cost 5black",
+      "shown": 8205,
+      "bought_rate": 0.649,
+      "from_reserve": 0.683,
+      "early_buys": 3324,
+      "regression": [
+       0.109,
+       0.019
+      ]
+     },
+     {
+      "id": 44,
+      "card": "L2 black 2pt cost 5white",
+      "shown": 8239,
+      "bought_rate": 0.643,
+      "from_reserve": 0.648,
+      "early_buys": 3312,
+      "regression": [
+       0.107,
+       0.019
+      ]
+     },
+     {
+      "id": 10,
+      "card": "L1 blue 0pt cost 1white+2green+2red",
+      "shown": 8159,
+      "bought_rate": 0.634,
+      "from_reserve": 0.012,
+      "early_buys": 2022,
+      "regression": [
+       0.023,
+       0.023
+      ]
+     },
+     {
+      "id": 56,
+      "card": "L2 white 2pt cost 5red",
+      "shown": 8118,
+      "bought_rate": 0.631,
+      "from_reserve": 0.705,
+      "early_buys": 3015,
+      "regression": [
+       0.068,
+       0.019
+      ]
+     },
+     {
+      "id": 62,
+      "card": "L2 green 2pt cost 5green",
+      "shown": 8281,
+      "bought_rate": 0.611,
+      "from_reserve": 0.575,
+      "early_buys": 3268,
+      "regression": [
+       0.067,
+       0.018
+      ]
+     },
+     {
+      "id": 46,
+      "card": "L2 blue 1pt cost 2blue+2green+3red",
+      "shown": 8451,
+      "bought_rate": 0.608,
+      "from_reserve": 0.09,
+      "early_buys": 2937,
+      "regression": [
+       0.03,
+       0.019
+      ]
+     },
+     {
+      "id": 26,
+      "card": "L1 green 0pt cost 1blue+2red+2black",
+      "shown": 8148,
+      "bought_rate": 0.603,
+      "from_reserve": 0.027,
+      "early_buys": 1980,
+      "regression": [
+       0.063,
+       0.023
+      ]
+     },
+     {
+      "id": 50,
+      "card": "L2 blue 2pt cost 5blue",
+      "shown": 8269,
+      "bought_rate": 0.592,
+      "from_reserve": 0.609,
+      "early_buys": 3157,
+      "regression": [
+       0.066,
+       0.019
+      ]
+     },
+     {
+      "id": 3,
+      "card": "L1 black 0pt cost 1green+3red+1black",
+      "shown": 8413,
+      "bought_rate": 0.588,
+      "from_reserve": 0.028,
+      "early_buys": 1535,
+      "regression": [
+       0.048,
+       0.026
+      ]
+     },
+     {
+      "id": 57,
+      "card": "L2 white 3pt cost 6white",
+      "shown": 8250,
+      "bought_rate": 0.582,
+      "from_reserve": 0.65,
+      "early_buys": 2865,
+      "regression": [
+       0.116,
+       0.02
+      ]
+     },
+     {
+      "id": 35,
+      "card": "L1 red 0pt cost 1white+1red+3black",
+      "shown": 8293,
+      "bought_rate": 0.559,
+      "from_reserve": 0.029,
+      "early_buys": 1535,
+      "regression": [
+       0.035,
+       0.026
+      ]
+     },
+     {
+      "id": 45,
+      "card": "L2 black 3pt cost 6black",
+      "shown": 8184,
+      "bought_rate": 0.542,
+      "from_reserve": 0.679,
+      "early_buys": 2649,
+      "regression": [
+       0.09,
+       0.021
+      ]
+     },
+     {
+      "id": 27,
+      "card": "L1 green 0pt cost 1white+3blue+1green",
+      "shown": 8125,
+      "bought_rate": 0.539,
+      "from_reserve": 0.038,
+      "early_buys": 1403,
+      "regression": [
+       0.023,
+       0.027
+      ]
+     },
+     {
+      "id": 63,
+      "card": "L2 green 3pt cost 6green",
+      "shown": 8205,
+      "bought_rate": 0.52,
+      "from_reserve": 0.677,
+      "early_buys": 2533,
+      "regression": [
+       0.106,
+       0.021
+      ]
+     },
+     {
+      "id": 11,
+      "card": "L1 blue 0pt cost 1blue+3green+1red",
+      "shown": 8207,
+      "bought_rate": 0.519,
+      "from_reserve": 0.015,
+      "early_buys": 1530,
+      "regression": [
+       0.042,
+       0.026
+      ]
+     },
+     {
+      "id": 69,
+      "card": "L2 red 3pt cost 6red",
+      "shown": 8321,
+      "bought_rate": 0.507,
+      "from_reserve": 0.738,
+      "early_buys": 2401,
+      "regression": [
+       0.091,
+       0.021
+      ]
+     },
+     {
+      "id": 51,
+      "card": "L2 blue 3pt cost 6blue",
+      "shown": 8131,
+      "bought_rate": 0.485,
+      "from_reserve": 0.694,
+      "early_buys": 2174,
+      "regression": [
+       0.126,
+       0.022
+      ]
+     },
+     {
+      "id": 19,
+      "card": "L1 white 0pt cost 3white+1blue+1black",
+      "shown": 8357,
+      "bought_rate": 0.484,
+      "from_reserve": 0.015,
+      "early_buys": 1333,
+      "regression": [
+       0.051,
+       0.028
+      ]
+     },
+     {
+      "id": 41,
+      "card": "L2 black 1pt cost 3white+3green+2black",
+      "shown": 8328,
+      "bought_rate": 0.454,
+      "from_reserve": 0.095,
+      "early_buys": 1438,
+      "regression": [
+       0.039,
+       0.026
+      ]
+     },
+     {
+      "id": 67,
+      "card": "L2 red 2pt cost 3white+5black",
+      "shown": 8250,
+      "bought_rate": 0.433,
+      "from_reserve": 0.383,
+      "early_buys": 1256,
+      "regression": [
+       0.048,
+       0.028
+      ]
+     },
+     {
+      "id": 55,
+      "card": "L2 white 2pt cost 5red+3black",
+      "shown": 8316,
+      "bought_rate": 0.42,
+      "from_reserve": 0.396,
+      "early_buys": 1091,
+      "regression": [
+       0.012,
+       0.03
+      ]
+     },
+     {
+      "id": 58,
+      "card": "L2 green 1pt cost 3white+2green+3red",
+      "shown": 8347,
+      "bought_rate": 0.42,
+      "from_reserve": 0.095,
+      "early_buys": 1107,
+      "regression": [
+       0.028,
+       0.03
+      ]
+     },
+     {
+      "id": 65,
+      "card": "L2 red 1pt cost 3blue+2red+3black",
+      "shown": 8434,
+      "bought_rate": 0.417,
+      "from_reserve": 0.125,
+      "early_buys": 1119,
+      "regression": [
+       0.057,
+       0.03
+      ]
+     },
+     {
+      "id": 47,
+      "card": "L2 blue 1pt cost 2blue+3green+3black",
+      "shown": 8494,
+      "bought_rate": 0.411,
+      "from_reserve": 0.072,
+      "early_buys": 1391,
+      "regression": [
+       0.052,
+       0.027
+      ]
+     },
+     {
+      "id": 53,
+      "card": "L2 white 1pt cost 2white+3blue+3red",
+      "shown": 8357,
+      "bought_rate": 0.411,
+      "from_reserve": 0.078,
+      "early_buys": 1137,
+      "regression": [
+       -0.0,
+       0.029
+      ]
+     },
+     {
+      "id": 61,
+      "card": "L2 green 2pt cost 5blue+3green",
+      "shown": 8400,
+      "bought_rate": 0.39,
+      "from_reserve": 0.386,
+      "early_buys": 1097,
+      "regression": [
+       0.04,
+       0.03
+      ]
+     },
+     {
+      "id": 48,
+      "card": "L2 blue 2pt cost 5white+3blue",
+      "shown": 8432,
+      "bought_rate": 0.389,
+      "from_reserve": 0.29,
+      "early_buys": 1179,
+      "regression": [
+       0.079,
+       0.029
+      ]
+     },
+     {
+      "id": 43,
+      "card": "L2 black 2pt cost 5green+3red",
+      "shown": 8441,
+      "bought_rate": 0.38,
+      "from_reserve": 0.31,
+      "early_buys": 1013,
+      "regression": [
+       0.039,
+       0.031
+      ]
+     },
+     {
+      "id": 73,
+      "card": "L3 black 5pt cost 7red+3black",
+      "shown": 9048,
+      "bought_rate": 0.376,
+      "from_reserve": 0.891,
+      "early_buys": 1144,
+      "regression": [
+       0.156,
+       0.03
+      ]
+     },
+     {
+      "id": 87,
+      "card": "L3 red 4pt cost 7green",
+      "shown": 8965,
+      "bought_rate": 0.367,
+      "from_reserve": 0.833,
+      "early_buys": 1593,
+      "regression": [
+       0.162,
+       0.026
+      ]
+     },
+     {
+      "id": 71,
+      "card": "L3 black 4pt cost 7red",
+      "shown": 8948,
+      "bought_rate": 0.36,
+      "from_reserve": 0.844,
+      "early_buys": 1561,
+      "regression": [
+       0.168,
+       0.026
+      ]
+     },
+     {
+      "id": 75,
+      "card": "L3 blue 4pt cost 7white",
+      "shown": 8997,
+      "bought_rate": 0.359,
+      "from_reserve": 0.826,
+      "early_buys": 1465,
+      "regression": [
+       0.15,
+       0.027
+      ]
+     },
+     {
+      "id": 83,
+      "card": "L3 green 4pt cost 7blue",
+      "shown": 9036,
+      "bought_rate": 0.358,
+      "from_reserve": 0.83,
+      "early_buys": 1461,
+      "regression": [
+       0.153,
+       0.027
+      ]
+     },
+     {
+      "id": 79,
+      "card": "L3 white 4pt cost 7black",
+      "shown": 9088,
+      "bought_rate": 0.355,
+      "from_reserve": 0.793,
+      "early_buys": 1445,
+      "regression": [
+       0.151,
+       0.027
+      ]
+     },
+     {
+      "id": 81,
+      "card": "L3 white 5pt cost 3white+7black",
+      "shown": 9046,
+      "bought_rate": 0.354,
+      "from_reserve": 0.842,
+      "early_buys": 1032,
+      "regression": [
+       0.169,
+       0.032
+      ]
+     },
+     {
+      "id": 85,
+      "card": "L3 green 5pt cost 7blue+3green",
+      "shown": 9052,
+      "bought_rate": 0.343,
+      "from_reserve": 0.853,
+      "early_buys": 939,
+      "regression": [
+       0.153,
+       0.033
+      ]
+     },
+     {
+      "id": 80,
+      "card": "L3 white 4pt cost 3white+3red+6black",
+      "shown": 8922,
+      "bought_rate": 0.338,
+      "from_reserve": 0.692,
+      "early_buys": 431,
+      "regression": [
+       0.105,
+       0.047
+      ]
+     },
+     {
+      "id": 89,
+      "card": "L3 red 5pt cost 7green+3red",
+      "shown": 8982,
+      "bought_rate": 0.332,
+      "from_reserve": 0.864,
+      "early_buys": 967,
+      "regression": [
+       0.174,
+       0.032
+      ]
+     },
+     {
+      "id": 72,
+      "card": "L3 black 4pt cost 3green+6red+3black",
+      "shown": 9033,
+      "bought_rate": 0.317,
+      "from_reserve": 0.725,
+      "early_buys": 485,
+      "regression": [
+       0.061,
+       0.045
+      ]
+     },
+     {
+      "id": 84,
+      "card": "L3 green 4pt cost 3white+6blue+3green",
+      "shown": 9005,
+      "bought_rate": 0.299,
+      "from_reserve": 0.724,
+      "early_buys": 406,
+      "regression": [
+       0.075,
+       0.048
+      ]
+     },
+     {
+      "id": 77,
+      "card": "L3 blue 5pt cost 7white+3blue",
+      "shown": 9084,
+      "bought_rate": 0.295,
+      "from_reserve": 0.852,
+      "early_buys": 816,
+      "regression": [
+       0.163,
+       0.035
+      ]
+     },
+     {
+      "id": 76,
+      "card": "L3 blue 4pt cost 6white+3blue+3black",
+      "shown": 9055,
+      "bought_rate": 0.278,
+      "from_reserve": 0.689,
+      "early_buys": 358,
+      "regression": [
+       0.068,
+       0.051
+      ]
+     },
+     {
+      "id": 88,
+      "card": "L3 red 4pt cost 3blue+6green+3red",
+      "shown": 8887,
+      "bought_rate": 0.277,
+      "from_reserve": 0.713,
+      "early_buys": 366,
+      "regression": [
+       0.057,
+       0.051
+      ]
+     },
+     {
+      "id": 82,
+      "card": "L3 green 3pt cost 5white+3blue+3red+3black",
+      "shown": 9222,
+      "bought_rate": 0.18,
+      "from_reserve": 0.312,
+      "early_buys": 15,
+      "regression": [
+       0.021,
+       0.215
+      ]
+     },
+     {
+      "id": 86,
+      "card": "L3 red 3pt cost 3white+5blue+3green+3black",
+      "shown": 9138,
+      "bought_rate": 0.176,
+      "from_reserve": 0.265,
+      "early_buys": 22,
+      "regression": [
+       0.104,
+       0.185
+      ]
+     },
+     {
+      "id": 74,
+      "card": "L3 blue 3pt cost 3white+3green+3red+5black",
+      "shown": 9094,
+      "bought_rate": 0.172,
+      "from_reserve": 0.261,
+      "early_buys": 27,
+      "regression": [
+       -0.068,
+       0.17
+      ]
+     },
+     {
+      "id": 78,
+      "card": "L3 white 3pt cost 3blue+3green+5red+3black",
+      "shown": 9114,
+      "bought_rate": 0.16,
+      "from_reserve": 0.252,
+      "early_buys": 11,
+      "regression": [
+       -0.025,
+       0.241
+      ]
+     },
+     {
+      "id": 70,
+      "card": "L3 black 3pt cost 3white+3blue+5green+3red",
+      "shown": 9082,
+      "bought_rate": 0.156,
+      "from_reserve": 0.26,
+      "early_buys": 14,
+      "regression": [
+       0.055,
+       0.221
+      ]
+     }
+    ],
+    "bonus_colours_winner": {
+     "white": [
+      2.278,
+      0.018
+     ],
+     "blue": [
+      2.162,
+      0.021
+     ],
+     "green": [
+      2.22,
+      0.02
+     ],
+     "red": [
+      2.247,
+      0.018
+     ],
+     "black": [
+      2.28,
+      0.018
+     ]
+    },
+    "bonus_colours_loser": {
+     "white": [
+      2.144,
+      0.017
+     ],
+     "blue": [
+      2.06,
+      0.019
+     ],
+     "green": [
+      2.086,
+      0.019
+     ],
+     "red": [
+      2.11,
+      0.018
+     ],
+     "black": [
+      2.14,
+      0.017
+     ]
+    },
+    "clusters": [
+     {
+      "share": 0.199,
+      "win": [
+       0.615,
+       0.011
+      ],
+      "total_cards": 13.995,
+      "game_rounds": 26.921,
+      "L1 cards": 9.773,
+      "L2 points": 4.836,
+      "L3 points": 4.802,
+      "noble points": 3.751,
+      "reserves": 3.578,
+      "cards by round 10": 3.272
+     },
+     {
+      "share": 0.246,
+      "win": [
+       0.477,
+       0.01
+      ],
+      "total_cards": 8.979,
+      "game_rounds": 27.221,
+      "L1 cards": 3.633,
+      "L2 points": 8.296,
+      "L3 points": 4.59,
+      "noble points": 0.164,
+      "reserves": 6.966,
+      "cards by round 10": 2.153
+     },
+     {
+      "share": 0.314,
+      "win": [
+       0.539,
+       0.009
+      ],
+      "total_cards": 10.157,
+      "game_rounds": 26.935,
+      "L1 cards": 5.72,
+      "L2 points": 4.203,
+      "L3 points": 8.753,
+      "noble points": 0.284,
+      "reserves": 5.742,
+      "cards by round 10": 2.935
+     },
+     {
+      "share": 0.241,
+      "win": [
+       0.377,
+       0.01
+      ],
+      "total_cards": 11.124,
+      "game_rounds": 27.052,
+      "L1 cards": 5.817,
+      "L2 points": 8.728,
+      "L3 points": 2.661,
+      "noble points": 0.747,
+      "reserves": 5.092,
+      "cards by round 10": 3.01
+     }
+    ]
+   }
+  },
+  "3": {
+   "strength": {
+    "hard vs heuristic": {
+     "win_pct": 97.88,
+     "ci95": 0.26,
+     "baseline_pct": 33.3,
+     "rounds": 27.4
+    },
+    "hard vs net_hist_h3.bin": {
+     "win_pct": 38.1,
+     "ci95": 0.87,
+     "baseline_pct": 33.3,
+     "rounds": 25.1
+    },
+    "hard vs net_hist_ppo3.bin": {
+     "win_pct": 85.12,
+     "ci95": 0.68,
+     "baseline_pct": 33.3,
+     "rounds": 25.7
+    },
+    "hard vs net_hist_q3.bin": {
+     "win_pct": 43.32,
+     "ci95": 0.92,
+     "baseline_pct": 33.3,
+     "rounds": 25.5
+    },
+    "hard vs planner": {
+     "win_pct": 88.92,
+     "ci95": 0.58,
+     "baseline_pct": 33.3,
+     "rounds": 24.8
+    },
+    "hard vs random": {
+     "win_pct": 99.92,
+     "ci95": 0.05,
+     "baseline_pct": 33.3,
+     "rounds": 25.5
+    },
+    "medium vs original heuristic": {
+     "win_pct": 86.29,
+     "ci95": 0.65,
+     "baseline_pct": 33.3,
+     "rounds": 29.6
+    },
+    "expert1500 vs net_final3.bin": {
+     "win_pct": 63.54,
+     "ci95": 6.45,
+     "baseline_pct": 33.3,
+     "rounds": 25.3
+    },
+    "expert1500 vs planner": {
+     "win_pct": 96.25,
+     "ci95": 2.6,
+     "baseline_pct": 33.3,
+     "rounds": 24.5
+    },
+    "expert1500b vs net_final3.bin": {
+     "win_pct": 61.83,
+     "ci95": 5.42,
+     "baseline_pct": 33.3,
+     "rounds": 25.3
+    },
+    "expert400 vs net_final3.bin": {
+     "win_pct": 53.89,
+     "ci95": 3.97,
+     "baseline_pct": 33.3,
+     "rounds": 25.3
+    },
+    "expert400 vs planner": {
+     "win_pct": 96.0,
+     "ci95": 1.64,
+     "baseline_pct": 33.3,
+     "rounds": 24.4
+    },
+    "deep vs expert at 400 iterations": {
+     "win_pct": 35.53,
+     "ci95": 7.42,
+     "baseline_pct": 33.3,
+     "rounds": 25.5
+    }
+   },
+   "handicaps_one_seat_vs_unrestricted": {
+    "never reserves": {
+     "win_pct": 11.78,
+     "ci95": 2.91,
+     "baseline_pct": 33.3,
+     "rounds": 25.5
+    },
+    "never reserves face down": {
+     "win_pct": 33.22,
+     "ci95": 4.02,
+     "baseline_pct": 33.3,
+     "rounds": 25.5
+    },
+    "never takes two of a colour": {
+     "win_pct": 35.78,
+     "ci95": 4.1,
+     "baseline_pct": 33.3,
+     "rounds": 25.5
+    },
+    "never buys level 1 cards from the board": {
+     "win_pct": 17.78,
+     "ci95": 3.48,
+     "baseline_pct": 33.3,
+     "rounds": 26.1
+    },
+    "never buys level 2 cards from the board": {
+     "win_pct": 27.44,
+     "ci95": 3.96,
+     "baseline_pct": 33.3,
+     "rounds": 25.7
+    },
+    "never buys level 3 cards from the board": {
+     "win_pct": 28.33,
+     "ci95": 4.05,
+     "baseline_pct": 33.3,
+     "rounds": 25.6
+    },
+    "ignores the nobles": {
+     "win_pct": 23.0,
+     "ci95": 3.76,
+     "baseline_pct": 33.3,
+     "rounds": 25.6
+    },
+    "reserves only level 3 cards": {
+     "win_pct": 26.56,
+     "ci95": 3.84,
+     "baseline_pct": 33.3,
+     "rounds": 25.3
+    },
+    "never reserves level 3 cards": {
+     "win_pct": 20.89,
+     "ci95": 3.58,
+     "baseline_pct": 33.3,
+     "rounds": 25.5
+    }
+   },
+   "head_start_win_pct": {
+    "one free white bonus": [
+     67.0,
+     0.8
+    ],
+    "one free blue bonus": [
+     62.4,
+     0.9
+    ],
+    "one free green bonus": [
+     65.7,
+     0.8
+    ],
+    "one free red bonus": [
+     64.6,
+     0.9
+    ],
+    "one free black bonus": [
+     62.4,
+     0.9
+    ],
+    "one free gold": [
+     43.2,
+     0.9
+    ],
+    "one free point": [
+     44.9,
+     0.9
+    ],
+    "three free points": [
+     67.8,
+     0.8
+    ]
+   },
+   "forced_first_move_win_pct": {
+    "take three": [
+     31.9,
+     0.8
+    ],
+    "take two of a colour": [
+     28.3,
+     0.8
+    ],
+    "reserve level 1": [
+     26.0,
+     0.8
+    ],
+    "reserve level 2": [
+     25.2,
+     0.8
+    ],
+    "reserve level 3": [
+     24.5,
+     0.8
+    ],
+    "blind level 1": [
+     28.6,
+     0.8
+    ],
+    "blind level 2": [
+     27.7,
+     0.8
+    ],
+    "blind level 3": [
+     25.6,
+     0.8
+    ]
+   },
+   "expert_self_play": {
+    "players": 3,
+    "games": 1500,
+    "baseline": 0.333,
+    "win_by_seat": [
+     [
+      0.34,
+      0.024
+     ],
+     [
+      0.341,
+      0.024
+     ],
+     [
+      0.32,
+      0.023
+     ]
+    ],
+    "rounds": {
+     "mean": [
+      25.515,
+      0.081
+     ],
+     "p10": 24,
+     "p50": 25,
+     "p90": 28
+    },
+    "features": {
+     "points": {
+      "winner": [
+       15.813,
+       0.053
+      ],
+      "loser": [
+       11.913,
+       0.091
+      ]
+     },
+     "cards": {
+      "winner": [
+       10.028,
+       0.119
+      ],
+      "loser": [
+       9.616,
+       0.085
+      ]
+     },
+     "nobles": {
+      "winner": [
+       0.512,
+       0.037
+      ],
+      "loser": [
+       0.207,
+       0.017
+      ]
+     },
+     "cards_L1": {
+      "winner": [
+       5.081,
+       0.131
+      ],
+      "loser": [
+       5.401,
+       0.091
+      ]
+     },
+     "points_L1": {
+      "winner": [
+       0.635,
+       0.038
+      ],
+      "loser": [
+       0.678,
+       0.027
+      ]
+     },
+     "cards_L2": {
+      "winner": [
+       3.19,
+       0.071
+      ],
+      "loser": [
+       3.052,
+       0.052
+      ]
+     },
+     "points_L2": {
+      "winner": [
+       6.174,
+       0.143
+      ],
+      "loser": [
+       5.699,
+       0.101
+      ]
+     },
+     "cards_L3": {
+      "winner": [
+       1.757,
+       0.039
+      ],
+      "loser": [
+       1.163,
+       0.028
+      ]
+     },
+     "points_L3": {
+      "winner": [
+       7.468,
+       0.168
+      ],
+      "loser": [
+       4.916,
+       0.12
+      ]
+     },
+     "reserves": {
+      "winner": [
+       4.956,
+       0.079
+      ],
+      "loser": [
+       4.981,
+       0.053
+      ]
+     },
+     "blind_reserves": {
+      "winner": [
+       0.855,
+       0.046
+      ],
+      "loser": [
+       1.171,
+       0.038
+      ]
+     },
+     "reserves_L1": {
+      "winner": [
+       0.51,
+       0.034
+      ],
+      "loser": [
+       0.528,
+       0.024
+      ]
+     },
+     "reserves_L2": {
+      "winner": [
+       2.334,
+       0.068
+      ],
+      "loser": [
+       2.31,
+       0.047
+      ]
+     },
+     "reserves_L3": {
+      "winner": [
+       2.112,
+       0.053
+      ],
+      "loser": [
+       2.144,
+       0.04
+      ]
+     },
+     "first_reserve_round": {
+      "winner": [
+       5.099,
+       0.135
+      ],
+      "loser": [
+       4.972,
+       0.089
+      ]
+     },
+     "gold_taken": {
+      "winner": [
+       4.942,
+       0.079
+      ],
+      "loser": [
+       4.963,
+       0.053
+      ]
+     },
+     "gold_spent": {
+      "winner": [
+       4.844,
+       0.08
+      ],
+      "loser": [
+       4.313,
+       0.052
+      ]
+     },
+     "take3": {
+      "winner": [
+       9.196,
+       0.074
+      ],
+      "loser": [
+       9.461,
+       0.053
+      ]
+     },
+     "double": {
+      "winner": [
+       0.364,
+       0.031
+      ],
+      "loser": [
+       0.332,
+       0.021
+      ]
+     },
+     "tokens_returned": {
+      "winner": [
+       1.679,
+       0.106
+      ],
+      "loser": [
+       2.3,
+       0.1
+      ]
+     },
+     "denying_reserves": {
+      "winner": [
+       0.943,
+       0.047
+      ],
+      "loser": [
+       0.979,
+       0.034
+      ]
+     },
+     "avg_tokens_held": {
+      "winner": [
+       6.38,
+       0.032
+      ],
+      "loser": [
+       6.652,
+       0.023
+      ]
+     },
+     "unbought_reserves": {
+      "winner": [
+       1.464,
+       0.042
+      ],
+      "loser": [
+       2.269,
+       0.03
+      ]
+     },
+     "cards_after_round10": {
+      "winner": [
+       2.758,
+       0.036
+      ],
+      "loser": [
+       2.668,
+       0.024
+      ]
+     },
+     "points_after_round10": {
+      "winner": [
+       1.127,
+       0.064
+      ],
+      "loser": [
+       1.095,
+       0.043
+      ]
+     },
+     "cards_after_round15": {
+      "winner": [
+       4.845,
+       0.056
+      ],
+      "loser": [
+       4.728,
+       0.039
+      ]
+     },
+     "points_after_round15": {
+      "winner": [
+       3.416,
+       0.103
+      ],
+      "loser": [
+       3.022,
+       0.066
+      ]
+     },
+     "colours_owned_evenness": {
+      "winner": [
+       0.325,
+       0.034
+      ],
+      "loser": [
+       0.383,
+       0.023
+      ]
+     }
+    },
+    "winner_point_share": {
+     "L1": 0.04,
+     "L2": 0.39,
+     "L3": 0.472,
+     "nobles": 0.097
+    },
+    "winner_nobles_dist": {
+     "0": 0.607,
+     "1": 0.298,
+     "2": 0.073,
+     "3": 0.021
+    },
+    "win_by_nobles": {
+     "0": {
+      "n": 3360,
+      "win": [
+       0.273,
+       0.015
+      ]
+     },
+     "1": {
+      "n": 945,
+      "win": [
+       0.469,
+       0.032
+      ]
+     },
+     "2": {
+      "n": 155,
+      "win": [
+       0.69,
+       0.073
+      ]
+     },
+     "3": {
+      "n": 37,
+      "win": [
+       0.838,
+       0.119
+      ]
+     }
+    },
+    "opening": {
+     "take 3": {
+      "share": 1.0,
+      "win": [
+       0.333,
+       0.014
+      ]
+     }
+    },
+    "reserve_count_win": {
+     "1": {
+      "share": 0.016,
+      "win": [
+       0.403,
+       0.113
+      ]
+     },
+     "2": {
+      "share": 0.039,
+      "win": [
+       0.411,
+       0.073
+      ]
+     },
+     "3": {
+      "share": 0.1,
+      "win": [
+       0.307,
+       0.043
+      ]
+     },
+     "4": {
+      "share": 0.193,
+      "win": [
+       0.324,
+       0.031
+      ]
+     },
+     "5": {
+      "share": 0.258,
+      "win": [
+       0.34,
+       0.027
+      ]
+     },
+     "6": {
+      "share": 0.391,
+      "win": [
+       0.329,
+       0.022
+      ]
+     }
+    },
+    "reserve_round_hist": [
+     4365,
+     5107,
+     4075,
+     4076,
+     4129,
+     657,
+     0
+    ],
+    "cards": [
+     {
+      "id": 24,
+      "card": "L1 green 0pt cost 1white+1blue+1red+1black",
+      "shown": 767,
+      "bought_rate": 0.893,
+      "from_reserve": 0.055,
+      "early_buys": 435,
+      "regression": [
+       0.07,
+       0.048
+      ]
+     },
+     {
+      "id": 8,
+      "card": "L1 blue 0pt cost 1white+1green+1red+1black",
+      "shown": 748,
+      "bought_rate": 0.884,
+      "from_reserve": 0.044,
+      "early_buys": 444,
+      "regression": [
+       0.089,
+       0.048
+      ]
+     },
+     {
+      "id": 32,
+      "card": "L1 red 0pt cost 1white+1blue+1green+1black",
+      "shown": 743,
+      "bought_rate": 0.884,
+      "from_reserve": 0.032,
+      "early_buys": 402,
+      "regression": [
+       0.07,
+       0.049
+      ]
+     },
+     {
+      "id": 0,
+      "card": "L1 black 0pt cost 1white+1blue+1green+1red",
+      "shown": 754,
+      "bought_rate": 0.883,
+      "from_reserve": 0.08,
+      "early_buys": 424,
+      "regression": [
+       0.034,
+       0.048
+      ]
+     },
+     {
+      "id": 16,
+      "card": "L1 white 0pt cost 1blue+1green+1red+1black",
+      "shown": 743,
+      "bought_rate": 0.882,
+      "from_reserve": 0.026,
+      "early_buys": 427,
+      "regression": [
+       0.031,
+       0.048
+      ]
+     },
+     {
+      "id": 20,
+      "card": "L1 white 0pt cost 2red+1black",
+      "shown": 748,
+      "bought_rate": 0.881,
+      "from_reserve": 0.044,
+      "early_buys": 440,
+      "regression": [
+       0.077,
+       0.048
+      ]
+     },
+     {
+      "id": 4,
+      "card": "L1 black 0pt cost 2green+1red",
+      "shown": 749,
+      "bought_rate": 0.88,
+      "from_reserve": 0.114,
+      "early_buys": 445,
+      "regression": [
+       0.064,
+       0.047
+      ]
+     },
+     {
+      "id": 12,
+      "card": "L1 blue 0pt cost 1white+2black",
+      "shown": 740,
+      "bought_rate": 0.88,
+      "from_reserve": 0.152,
+      "early_buys": 408,
+      "regression": [
+       0.051,
+       0.049
+      ]
+     },
+     {
+      "id": 36,
+      "card": "L1 red 0pt cost 2blue+1green",
+      "shown": 786,
+      "bought_rate": 0.875,
+      "from_reserve": 0.144,
+      "early_buys": 437,
+      "regression": [
+       0.031,
+       0.048
+      ]
+     },
+     {
+      "id": 28,
+      "card": "L1 green 0pt cost 2white+1blue",
+      "shown": 752,
+      "bought_rate": 0.872,
+      "from_reserve": 0.123,
+      "early_buys": 435,
+      "regression": [
+       0.067,
+       0.048
+      ]
+     },
+     {
+      "id": 23,
+      "card": "L1 white 1pt cost 4green",
+      "shown": 724,
+      "bought_rate": 0.823,
+      "from_reserve": 0.245,
+      "early_buys": 270,
+      "regression": [
+       0.068,
+       0.059
+      ]
+     },
+     {
+      "id": 31,
+      "card": "L1 green 1pt cost 4black",
+      "shown": 768,
+      "bought_rate": 0.811,
+      "from_reserve": 0.047,
+      "early_buys": 321,
+      "regression": [
+       0.098,
+       0.054
+      ]
+     },
+     {
+      "id": 37,
+      "card": "L1 red 0pt cost 2white+2red",
+      "shown": 763,
+      "bought_rate": 0.811,
+      "from_reserve": 0.013,
+      "early_buys": 324,
+      "regression": [
+       0.056,
+       0.053
+      ]
+     },
+     {
+      "id": 5,
+      "card": "L1 black 0pt cost 2white+2green",
+      "shown": 756,
+      "bought_rate": 0.808,
+      "from_reserve": 0.043,
+      "early_buys": 364,
+      "regression": [
+       0.026,
+       0.052
+      ]
+     },
+     {
+      "id": 22,
+      "card": "L1 white 0pt cost 3blue",
+      "shown": 729,
+      "bought_rate": 0.808,
+      "from_reserve": 0.105,
+      "early_buys": 342,
+      "regression": [
+       0.068,
+       0.053
+      ]
+     },
+     {
+      "id": 39,
+      "card": "L1 red 1pt cost 4white",
+      "shown": 759,
+      "bought_rate": 0.794,
+      "from_reserve": 0.231,
+      "early_buys": 266,
+      "regression": [
+       0.06,
+       0.058
+      ]
+     },
+     {
+      "id": 29,
+      "card": "L1 green 0pt cost 2blue+2red",
+      "shown": 737,
+      "bought_rate": 0.786,
+      "from_reserve": 0.043,
+      "early_buys": 333,
+      "regression": [
+       0.077,
+       0.054
+      ]
+     },
+     {
+      "id": 13,
+      "card": "L1 blue 0pt cost 2green+2black",
+      "shown": 763,
+      "bought_rate": 0.78,
+      "from_reserve": 0.039,
+      "early_buys": 353,
+      "regression": [
+       0.047,
+       0.053
+      ]
+     },
+     {
+      "id": 21,
+      "card": "L1 white 0pt cost 2blue+2black",
+      "shown": 803,
+      "bought_rate": 0.78,
+      "from_reserve": 0.026,
+      "early_buys": 371,
+      "regression": [
+       0.047,
+       0.052
+      ]
+     },
+     {
+      "id": 60,
+      "card": "L2 green 2pt cost 4white+2blue+1black",
+      "shown": 763,
+      "bought_rate": 0.78,
+      "from_reserve": 0.427,
+      "early_buys": 400,
+      "regression": [
+       0.075,
+       0.049
+      ]
+     },
+     {
+      "id": 17,
+      "card": "L1 white 0pt cost 1blue+2green+1red+1black",
+      "shown": 751,
+      "bought_rate": 0.774,
+      "from_reserve": 0.017,
+      "early_buys": 323,
+      "regression": [
+       0.045,
+       0.054
+      ]
+     },
+     {
+      "id": 3,
+      "card": "L1 black 0pt cost 1green+3red+1black",
+      "shown": 739,
+      "bought_rate": 0.773,
+      "from_reserve": 0.033,
+      "early_buys": 219,
+      "regression": [
+       0.012,
+       0.064
+      ]
+     },
+     {
+      "id": 54,
+      "card": "L2 white 2pt cost 1green+4red+2black",
+      "shown": 785,
+      "bought_rate": 0.771,
+      "from_reserve": 0.512,
+      "early_buys": 397,
+      "regression": [
+       0.105,
+       0.05
+      ]
+     },
+     {
+      "id": 30,
+      "card": "L1 green 0pt cost 3red",
+      "shown": 749,
+      "bought_rate": 0.769,
+      "from_reserve": 0.142,
+      "early_buys": 329,
+      "regression": [
+       0.049,
+       0.054
+      ]
+     },
+     {
+      "id": 1,
+      "card": "L1 black 0pt cost 1white+2blue+1green+1red",
+      "shown": 783,
+      "bought_rate": 0.766,
+      "from_reserve": 0.062,
+      "early_buys": 310,
+      "regression": [
+       0.095,
+       0.055
+      ]
+     },
+     {
+      "id": 7,
+      "card": "L1 black 1pt cost 4blue",
+      "shown": 780,
+      "bought_rate": 0.764,
+      "from_reserve": 0.349,
+      "early_buys": 247,
+      "regression": [
+       0.055,
+       0.061
+      ]
+     },
+     {
+      "id": 6,
+      "card": "L1 black 0pt cost 3green",
+      "shown": 767,
+      "bought_rate": 0.757,
+      "from_reserve": 0.143,
+      "early_buys": 373,
+      "regression": [
+       0.0,
+       0.051
+      ]
+     },
+     {
+      "id": 66,
+      "card": "L2 red 2pt cost 1white+4blue+2green",
+      "shown": 760,
+      "bought_rate": 0.755,
+      "from_reserve": 0.561,
+      "early_buys": 369,
+      "regression": [
+       0.089,
+       0.051
+      ]
+     },
+     {
+      "id": 27,
+      "card": "L1 green 0pt cost 1white+3blue+1green",
+      "shown": 771,
+      "bought_rate": 0.748,
+      "from_reserve": 0.038,
+      "early_buys": 235,
+      "regression": [
+       0.054,
+       0.062
+      ]
+     },
+     {
+      "id": 9,
+      "card": "L1 blue 0pt cost 1white+1green+2red+1black",
+      "shown": 763,
+      "bought_rate": 0.744,
+      "from_reserve": 0.023,
+      "early_buys": 293,
+      "regression": [
+       0.062,
+       0.057
+      ]
+     },
+     {
+      "id": 15,
+      "card": "L1 blue 1pt cost 4red",
+      "shown": 746,
+      "bought_rate": 0.744,
+      "from_reserve": 0.164,
+      "early_buys": 229,
+      "regression": [
+       0.141,
+       0.062
+      ]
+     },
+     {
+      "id": 25,
+      "card": "L1 green 0pt cost 1white+1blue+1red+2black",
+      "shown": 756,
+      "bought_rate": 0.742,
+      "from_reserve": 0.011,
+      "early_buys": 298,
+      "regression": [
+       -0.023,
+       0.056
+      ]
+     },
+     {
+      "id": 50,
+      "card": "L2 blue 2pt cost 5blue",
+      "shown": 790,
+      "bought_rate": 0.742,
+      "from_reserve": 0.631,
+      "early_buys": 419,
+      "regression": [
+       0.08,
+       0.049
+      ]
+     },
+     {
+      "id": 38,
+      "card": "L1 red 0pt cost 3white",
+      "shown": 758,
+      "bought_rate": 0.74,
+      "from_reserve": 0.037,
+      "early_buys": 341,
+      "regression": [
+       0.041,
+       0.052
+      ]
+     },
+     {
+      "id": 49,
+      "card": "L2 blue 2pt cost 2white+1red+4black",
+      "shown": 760,
+      "bought_rate": 0.734,
+      "from_reserve": 0.618,
+      "early_buys": 321,
+      "regression": [
+       0.084,
+       0.053
+      ]
+     },
+     {
+      "id": 11,
+      "card": "L1 blue 0pt cost 1blue+3green+1red",
+      "shown": 754,
+      "bought_rate": 0.731,
+      "from_reserve": 0.022,
+      "early_buys": 230,
+      "regression": [
+       0.073,
+       0.063
+      ]
+     },
+     {
+      "id": 33,
+      "card": "L1 red 0pt cost 2white+1blue+1green+1black",
+      "shown": 731,
+      "bought_rate": 0.728,
+      "from_reserve": 0.009,
+      "early_buys": 257,
+      "regression": [
+       0.032,
+       0.06
+      ]
+     },
+     {
+      "id": 64,
+      "card": "L2 red 1pt cost 2white+2red+3black",
+      "shown": 810,
+      "bought_rate": 0.727,
+      "from_reserve": 0.233,
+      "early_buys": 379,
+      "regression": [
+       0.046,
+       0.05
+      ]
+     },
+     {
+      "id": 42,
+      "card": "L2 black 2pt cost 1blue+4green+2red",
+      "shown": 788,
+      "bought_rate": 0.722,
+      "from_reserve": 0.622,
+      "early_buys": 358,
+      "regression": [
+       0.01,
+       0.051
+      ]
+     },
+     {
+      "id": 35,
+      "card": "L1 red 0pt cost 1white+1red+3black",
+      "shown": 786,
+      "bought_rate": 0.719,
+      "from_reserve": 0.007,
+      "early_buys": 216,
+      "regression": [
+       0.074,
+       0.064
+      ]
+     },
+     {
+      "id": 10,
+      "card": "L1 blue 0pt cost 1white+2green+2red",
+      "shown": 806,
+      "bought_rate": 0.718,
+      "from_reserve": 0.01,
+      "early_buys": 281,
+      "regression": [
+       0.045,
+       0.058
+      ]
+     },
+     {
+      "id": 34,
+      "card": "L1 red 0pt cost 2white+1green+2black",
+      "shown": 742,
+      "bought_rate": 0.714,
+      "from_reserve": 0.006,
+      "early_buys": 235,
+      "regression": [
+       0.096,
+       0.063
+      ]
+     },
+     {
+      "id": 18,
+      "card": "L1 white 0pt cost 2blue+2green+1black",
+      "shown": 764,
+      "bought_rate": 0.704,
+      "from_reserve": 0.009,
+      "early_buys": 229,
+      "regression": [
+       0.029,
+       0.063
+      ]
+     },
+     {
+      "id": 14,
+      "card": "L1 blue 0pt cost 3black",
+      "shown": 749,
+      "bought_rate": 0.702,
+      "from_reserve": 0.114,
+      "early_buys": 303,
+      "regression": [
+       0.084,
+       0.056
+      ]
+     },
+     {
+      "id": 68,
+      "card": "L2 red 2pt cost 5black",
+      "shown": 786,
+      "bought_rate": 0.7,
+      "from_reserve": 0.669,
+      "early_buys": 381,
+      "regression": [
+       0.139,
+       0.051
+      ]
+     },
+     {
+      "id": 44,
+      "card": "L2 black 2pt cost 5white",
+      "shown": 739,
+      "bought_rate": 0.693,
+      "from_reserve": 0.727,
+      "early_buys": 327,
+      "regression": [
+       0.082,
+       0.054
+      ]
+     },
+     {
+      "id": 56,
+      "card": "L2 white 2pt cost 5red",
+      "shown": 804,
+      "bought_rate": 0.692,
+      "from_reserve": 0.594,
+      "early_buys": 362,
+      "regression": [
+       0.089,
+       0.052
+      ]
+     },
+     {
+      "id": 62,
+      "card": "L2 green 2pt cost 5green",
+      "shown": 782,
+      "bought_rate": 0.691,
+      "from_reserve": 0.706,
+      "early_buys": 377,
+      "regression": [
+       0.129,
+       0.051
+      ]
+     },
+     {
+      "id": 2,
+      "card": "L1 black 0pt cost 2white+2blue+1red",
+      "shown": 797,
+      "bought_rate": 0.673,
+      "from_reserve": 0.049,
+      "early_buys": 223,
+      "regression": [
+       0.036,
+       0.063
+      ]
+     },
+     {
+      "id": 19,
+      "card": "L1 white 0pt cost 3white+1blue+1black",
+      "shown": 745,
+      "bought_rate": 0.671,
+      "from_reserve": 0.012,
+      "early_buys": 213,
+      "regression": [
+       0.111,
+       0.064
+      ]
+     },
+     {
+      "id": 45,
+      "card": "L2 black 3pt cost 6black",
+      "shown": 775,
+      "bought_rate": 0.652,
+      "from_reserve": 0.754,
+      "early_buys": 351,
+      "regression": [
+       0.16,
+       0.053
+      ]
+     },
+     {
+      "id": 59,
+      "card": "L2 green 1pt cost 2white+3blue+2black",
+      "shown": 818,
+      "bought_rate": 0.649,
+      "from_reserve": 0.168,
+      "early_buys": 312,
+      "regression": [
+       -0.011,
+       0.054
+      ]
+     },
+     {
+      "id": 51,
+      "card": "L2 blue 3pt cost 6blue",
+      "shown": 782,
+      "bought_rate": 0.642,
+      "from_reserve": 0.747,
+      "early_buys": 332,
+      "regression": [
+       0.133,
+       0.054
+      ]
+     },
+     {
+      "id": 26,
+      "card": "L1 green 0pt cost 1blue+2red+2black",
+      "shown": 801,
+      "bought_rate": 0.629,
+      "from_reserve": 0.014,
+      "early_buys": 217,
+      "regression": [
+       0.086,
+       0.064
+      ]
+     },
+     {
+      "id": 57,
+      "card": "L2 white 3pt cost 6white",
+      "shown": 749,
+      "bought_rate": 0.625,
+      "from_reserve": 0.763,
+      "early_buys": 304,
+      "regression": [
+       0.116,
+       0.056
+      ]
+     },
+     {
+      "id": 63,
+      "card": "L2 green 3pt cost 6green",
+      "shown": 778,
+      "bought_rate": 0.621,
+      "from_reserve": 0.803,
+      "early_buys": 307,
+      "regression": [
+       0.13,
+       0.056
+      ]
+     },
+     {
+      "id": 46,
+      "card": "L2 blue 1pt cost 2blue+2green+3red",
+      "shown": 758,
+      "bought_rate": 0.608,
+      "from_reserve": 0.167,
+      "early_buys": 285,
+      "regression": [
+       0.053,
+       0.056
+      ]
+     },
+     {
+      "id": 61,
+      "card": "L2 green 2pt cost 5blue+3green",
+      "shown": 790,
+      "bought_rate": 0.597,
+      "from_reserve": 0.521,
+      "early_buys": 233,
+      "regression": [
+       0.123,
+       0.063
+      ]
+     },
+     {
+      "id": 69,
+      "card": "L2 red 3pt cost 6red",
+      "shown": 797,
+      "bought_rate": 0.595,
+      "from_reserve": 0.738,
+      "early_buys": 333,
+      "regression": [
+       0.128,
+       0.054
+      ]
+     },
+     {
+      "id": 52,
+      "card": "L2 white 1pt cost 3green+2red+2black",
+      "shown": 779,
+      "bought_rate": 0.594,
+      "from_reserve": 0.192,
+      "early_buys": 242,
+      "regression": [
+       -0.002,
+       0.06
+      ]
+     },
+     {
+      "id": 40,
+      "card": "L2 black 1pt cost 3white+2blue+2green",
+      "shown": 824,
+      "bought_rate": 0.556,
+      "from_reserve": 0.249,
+      "early_buys": 238,
+      "regression": [
+       0.022,
+       0.061
+      ]
+     },
+     {
+      "id": 75,
+      "card": "L3 blue 4pt cost 7white",
+      "shown": 832,
+      "bought_rate": 0.525,
+      "from_reserve": 0.86,
+      "early_buys": 258,
+      "regression": [
+       0.211,
+       0.062
+      ]
+     },
+     {
+      "id": 87,
+      "card": "L3 red 4pt cost 7green",
+      "shown": 876,
+      "bought_rate": 0.523,
+      "from_reserve": 0.9,
+      "early_buys": 235,
+      "regression": [
+       0.117,
+       0.065
+      ]
+     },
+     {
+      "id": 81,
+      "card": "L3 white 5pt cost 3white+7black",
+      "shown": 797,
+      "bought_rate": 0.503,
+      "from_reserve": 0.905,
+      "early_buys": 164,
+      "regression": [
+       0.176,
+       0.074
+      ]
+     },
+     {
+      "id": 85,
+      "card": "L3 green 5pt cost 7blue+3green",
+      "shown": 866,
+      "bought_rate": 0.491,
+      "from_reserve": 0.925,
+      "early_buys": 173,
+      "regression": [
+       0.208,
+       0.072
+      ]
+     },
+     {
+      "id": 79,
+      "card": "L3 white 4pt cost 7black",
+      "shown": 828,
+      "bought_rate": 0.486,
+      "from_reserve": 0.838,
+      "early_buys": 221,
+      "regression": [
+       0.255,
+       0.066
+      ]
+     },
+     {
+      "id": 67,
+      "card": "L2 red 2pt cost 3white+5black",
+      "shown": 824,
+      "bought_rate": 0.483,
+      "from_reserve": 0.407,
+      "early_buys": 166,
+      "regression": [
+       0.096,
+       0.072
+      ]
+     },
+     {
+      "id": 48,
+      "card": "L2 blue 2pt cost 5white+3blue",
+      "shown": 798,
+      "bought_rate": 0.474,
+      "from_reserve": 0.299,
+      "early_buys": 187,
+      "regression": [
+       0.052,
+       0.068
+      ]
+     },
+     {
+      "id": 73,
+      "card": "L3 black 5pt cost 7red+3black",
+      "shown": 835,
+      "bought_rate": 0.474,
+      "from_reserve": 0.942,
+      "early_buys": 164,
+      "regression": [
+       0.167,
+       0.074
+      ]
+     },
+     {
+      "id": 55,
+      "card": "L2 white 2pt cost 5red+3black",
+      "shown": 788,
+      "bought_rate": 0.471,
+      "from_reserve": 0.35,
+      "early_buys": 144,
+      "regression": [
+       0.079,
+       0.077
+      ]
+     },
+     {
+      "id": 83,
+      "card": "L3 green 4pt cost 7blue",
+      "shown": 862,
+      "bought_rate": 0.455,
+      "from_reserve": 0.88,
+      "early_buys": 226,
+      "regression": [
+       0.187,
+       0.065
+      ]
+     },
+     {
+      "id": 89,
+      "card": "L3 red 5pt cost 7green+3red",
+      "shown": 818,
+      "bought_rate": 0.454,
+      "from_reserve": 0.927,
+      "early_buys": 153,
+      "regression": [
+       0.178,
+       0.077
+      ]
+     },
+     {
+      "id": 71,
+      "card": "L3 black 4pt cost 7red",
+      "shown": 803,
+      "bought_rate": 0.452,
+      "from_reserve": 0.89,
+      "early_buys": 213,
+      "regression": [
+       0.226,
+       0.067
+      ]
+     },
+     {
+      "id": 77,
+      "card": "L3 blue 5pt cost 7white+3blue",
+      "shown": 803,
+      "bought_rate": 0.438,
+      "from_reserve": 0.878,
+      "early_buys": 180,
+      "regression": [
+       0.231,
+       0.072
+      ]
+     },
+     {
+      "id": 84,
+      "card": "L3 green 4pt cost 3white+6blue+3green",
+      "shown": 858,
+      "bought_rate": 0.436,
+      "from_reserve": 0.765,
+      "early_buys": 100,
+      "regression": [
+       0.027,
+       0.091
+      ]
+     },
+     {
+      "id": 80,
+      "card": "L3 white 4pt cost 3white+3red+6black",
+      "shown": 852,
+      "bought_rate": 0.427,
+      "from_reserve": 0.651,
+      "early_buys": 88,
+      "regression": [
+       0.021,
+       0.095
+      ]
+     },
+     {
+      "id": 88,
+      "card": "L3 red 4pt cost 3blue+6green+3red",
+      "shown": 857,
+      "bought_rate": 0.398,
+      "from_reserve": 0.786,
+      "early_buys": 79,
+      "regression": [
+       0.043,
+       0.1
+      ]
+     },
+     {
+      "id": 47,
+      "card": "L2 blue 1pt cost 2blue+3green+3black",
+      "shown": 790,
+      "bought_rate": 0.396,
+      "from_reserve": 0.211,
+      "early_buys": 128,
+      "regression": [
+       0.065,
+       0.08
+      ]
+     },
+     {
+      "id": 72,
+      "card": "L3 black 4pt cost 3green+6red+3black",
+      "shown": 826,
+      "bought_rate": 0.389,
+      "from_reserve": 0.773,
+      "early_buys": 59,
+      "regression": [
+       0.128,
+       0.114
+      ]
+     },
+     {
+      "id": 43,
+      "card": "L2 black 2pt cost 5green+3red",
+      "shown": 786,
+      "bought_rate": 0.384,
+      "from_reserve": 0.361,
+      "early_buys": 107,
+      "regression": [
+       0.035,
+       0.088
+      ]
+     },
+     {
+      "id": 41,
+      "card": "L2 black 1pt cost 3white+3green+2black",
+      "shown": 830,
+      "bought_rate": 0.378,
+      "from_reserve": 0.143,
+      "early_buys": 115,
+      "regression": [
+       -0.028,
+       0.084
+      ]
+     },
+     {
+      "id": 53,
+      "card": "L2 white 1pt cost 2white+3blue+3red",
+      "shown": 816,
+      "bought_rate": 0.371,
+      "from_reserve": 0.139,
+      "early_buys": 107,
+      "regression": [
+       0.015,
+       0.087
+      ]
+     },
+     {
+      "id": 58,
+      "card": "L2 green 1pt cost 3white+2green+3red",
+      "shown": 791,
+      "bought_rate": 0.331,
+      "from_reserve": 0.126,
+      "early_buys": 86,
+      "regression": [
+       -0.064,
+       0.096
+      ]
+     },
+     {
+      "id": 76,
+      "card": "L3 blue 4pt cost 6white+3blue+3black",
+      "shown": 839,
+      "bought_rate": 0.322,
+      "from_reserve": 0.715,
+      "early_buys": 53,
+      "regression": [
+       0.085,
+       0.12
+      ]
+     },
+     {
+      "id": 65,
+      "card": "L2 red 1pt cost 3blue+2red+3black",
+      "shown": 807,
+      "bought_rate": 0.315,
+      "from_reserve": 0.114,
+      "early_buys": 83,
+      "regression": [
+       0.052,
+       0.097
+      ]
+     },
+     {
+      "id": 82,
+      "card": "L3 green 3pt cost 5white+3blue+3red+3black",
+      "shown": 873,
+      "bought_rate": 0.133,
+      "from_reserve": 0.207,
+      "early_buys": 3,
+      "regression": [
+       -0.098,
+       0.313
+      ]
+     },
+     {
+      "id": 86,
+      "card": "L3 red 3pt cost 3white+5blue+3green+3black",
+      "shown": 857,
+      "bought_rate": 0.125,
+      "from_reserve": 0.336,
+      "early_buys": 1,
+      "regression": [
+       -0.059,
+       0.36
+      ]
+     },
+     {
+      "id": 74,
+      "card": "L3 blue 3pt cost 3white+3green+3red+5black",
+      "shown": 854,
+      "bought_rate": 0.112,
+      "from_reserve": 0.229,
+      "early_buys": 1,
+      "regression": [
+       -0.038,
+       0.36
+      ]
+     },
+     {
+      "id": 78,
+      "card": "L3 white 3pt cost 3blue+3green+5red+3black",
+      "shown": 852,
+      "bought_rate": 0.102,
+      "from_reserve": 0.241,
+      "early_buys": 0,
+      "regression": [
+       0.0,
+       0.394
+      ]
+     },
+     {
+      "id": 70,
+      "card": "L3 black 3pt cost 3white+3blue+5green+3red",
+      "shown": 856,
+      "bought_rate": 0.09,
+      "from_reserve": 0.273,
+      "early_buys": 1,
+      "regression": [
+       -0.035,
+       0.36
+      ]
+     }
+    ],
+    "bonus_colours_winner": {
+     "white": [
+      1.985,
+      0.073
+     ],
+     "blue": [
+      2.007,
+      0.082
+     ],
+     "green": [
+      2.047,
+      0.083
+     ],
+     "red": [
+      2.037,
+      0.073
+     ],
+     "black": [
+      1.952,
+      0.076
+     ]
+    },
+    "bonus_colours_loser": {
+     "white": [
+      1.93,
+      0.047
+     ],
+     "blue": [
+      1.882,
+      0.054
+     ],
+     "green": [
+      1.961,
+      0.053
+     ],
+     "red": [
+      1.939,
+      0.049
+     ],
+     "black": [
+      1.903,
+      0.05
+     ]
+    },
+    "clusters": [
+     {
+      "share": 0.243,
+      "win": [
+       0.192,
+       0.023
+      ],
+      "total_cards": 10.612,
+      "game_rounds": 25.484,
+      "L1 cards": 6.236,
+      "L2 points": 6.647,
+      "L3 points": 3.386,
+      "noble points": 0.867,
+      "reserves": 4.247,
+      "cards by round 10": 2.878
+     },
+     {
+      "share": 0.352,
+      "win": [
+       0.431,
+       0.024
+      ],
+      "total_cards": 8.689,
+      "game_rounds": 25.378,
+      "L1 cards": 4.435,
+      "L2 points": 4.003,
+      "L3 points": 9.298,
+      "noble points": 0.261,
+      "reserves": 5.537,
+      "cards by round 10": 2.662
+     },
+     {
+      "share": 0.258,
+      "win": [
+       0.286,
+       0.026
+      ],
+      "total_cards": 8.337,
+      "game_rounds": 25.706,
+      "L1 cards": 3.186,
+      "L2 points": 8.466,
+      "L3 points": 4.033,
+      "noble points": 0.179,
+      "reserves": 6.032,
+      "cards by round 10": 2.179
+     },
+     {
+      "share": 0.147,
+      "win": [
+       0.416,
+       0.038
+      ],
+      "total_cards": 13.327,
+      "game_rounds": 25.563,
+      "L1 cards": 9.407,
+      "L2 points": 4.454,
+      "L3 points": 4.445,
+      "noble points": 3.88,
+      "reserves": 3.012,
+      "cards by round 10": 3.386
+     }
+    ]
+   },
+   "network_self_play": {
+    "players": 3,
+    "games": 20000,
+    "baseline": 0.333,
+    "win_by_seat": [
+     [
+      0.346,
+      0.007
+     ],
+     [
+      0.343,
+      0.007
+     ],
+     [
+      0.311,
+      0.006
+     ]
+    ],
+    "rounds": {
+     "mean": [
+      25.263,
+      0.022
+     ],
+     "p10": 23,
+     "p50": 25,
+     "p90": 27
+    },
+    "features": {
+     "points": {
+      "winner": [
+       15.756,
+       0.014
+      ],
+      "loser": [
+       11.456,
+       0.026
+      ]
+     },
+     "cards": {
+      "winner": [
+       9.77,
+       0.034
+      ],
+      "loser": [
+       9.561,
+       0.024
+      ]
+     },
+     "nobles": {
+      "winner": [
+       0.453,
+       0.01
+      ],
+      "loser": [
+       0.207,
+       0.005
+      ]
+     },
+     "cards_L1": {
+      "winner": [
+       4.827,
+       0.037
+      ],
+      "loser": [
+       5.494,
+       0.026
+      ]
+     },
+     "points_L1": {
+      "winner": [
+       0.633,
+       0.01
+      ],
+      "loser": [
+       0.694,
+       0.008
+      ]
+     },
+     "cards_L2": {
+      "winner": [
+       3.184,
+       0.02
+      ],
+      "loser": [
+       2.996,
+       0.014
+      ]
+     },
+     "points_L2": {
+      "winner": [
+       6.264,
+       0.041
+      ],
+      "loser": [
+       5.61,
+       0.027
+      ]
+     },
+     "cards_L3": {
+      "winner": [
+       1.759,
+       0.011
+      ],
+      "loser": [
+       1.071,
+       0.008
+      ]
+     },
+     "points_L3": {
+      "winner": [
+       7.499,
+       0.048
+      ],
+      "loser": [
+       4.533,
+       0.032
+      ]
+     },
+     "reserves": {
+      "winner": [
+       4.993,
+       0.021
+      ],
+      "loser": [
+       4.854,
+       0.015
+      ]
+     },
+     "blind_reserves": {
+      "winner": [
+       0.727,
+       0.012
+      ],
+      "loser": [
+       1.13,
+       0.01
+      ]
+     },
+     "reserves_L1": {
+      "winner": [
+       0.483,
+       0.009
+      ],
+      "loser": [
+       0.512,
+       0.007
+      ]
+     },
+     "reserves_L2": {
+      "winner": [
+       2.397,
+       0.019
+      ],
+      "loser": [
+       2.268,
+       0.013
+      ]
+     },
+     "reserves_L3": {
+      "winner": [
+       2.112,
+       0.015
+      ],
+      "loser": [
+       2.074,
+       0.011
+      ]
+     },
+     "first_reserve_round": {
+      "winner": [
+       4.94,
+       0.035
+      ],
+      "loser": [
+       4.921,
+       0.025
+      ]
+     },
+     "gold_taken": {
+      "winner": [
+       4.984,
+       0.021
+      ],
+      "loser": [
+       4.833,
+       0.015
+      ]
+     },
+     "gold_spent": {
+      "winner": [
+       4.872,
+       0.021
+      ],
+      "loser": [
+       4.159,
+       0.014
+      ]
+     },
+     "take3": {
+      "winner": [
+       9.108,
+       0.02
+      ],
+      "loser": [
+       9.341,
+       0.015
+      ]
+     },
+     "double": {
+      "winner": [
+       0.388,
+       0.009
+      ],
+      "loser": [
+       0.301,
+       0.006
+      ]
+     },
+     "tokens_returned": {
+      "winner": [
+       1.736,
+       0.029
+      ],
+      "loser": [
+       2.238,
+       0.029
+      ]
+     },
+     "denying_reserves": {
+      "winner": [
+       0.881,
+       0.013
+      ],
+      "loser": [
+       0.929,
+       0.009
+      ]
+     },
+     "avg_tokens_held": {
+      "winner": [
+       6.408,
+       0.009
+      ],
+      "loser": [
+       6.673,
+       0.007
+      ]
+     },
+     "unbought_reserves": {
+      "winner": [
+       1.457,
+       0.012
+      ],
+      "loser": [
+       2.234,
+       0.009
+      ]
+     },
+     "cards_after_round10": {
+      "winner": [
+       2.728,
+       0.01
+      ],
+      "loser": [
+       2.7,
+       0.007
+      ]
+     },
+     "points_after_round10": {
+      "winner": [
+       1.204,
+       0.018
+      ],
+      "loser": [
+       1.077,
+       0.012
+      ]
+     },
+     "cards_after_round15": {
+      "winner": [
+       4.793,
+       0.015
+      ],
+      "loser": [
+       4.785,
+       0.011
+      ]
+     },
+     "points_after_round15": {
+      "winner": [
+       3.598,
+       0.028
+      ],
+      "loser": [
+       2.966,
+       0.018
+      ]
+     },
+     "colours_owned_evenness": {
+      "winner": [
+       0.31,
+       0.009
+      ],
+      "loser": [
+       0.385,
+       0.006
+      ]
+     }
+    },
+    "winner_point_share": {
+     "L1": 0.04,
+     "L2": 0.398,
+     "L3": 0.476,
+     "nobles": 0.086
+    },
+    "winner_nobles_dist": {
+     "0": 0.658,
+     "1": 0.254,
+     "2": 0.066,
+     "3": 0.021
+    },
+    "win_by_nobles": {
+     "0": {
+      "n": 46109,
+      "win": [
+       0.286,
+       0.004
+      ]
+     },
+     "1": {
+      "n": 11072,
+      "win": [
+       0.458,
+       0.009
+      ]
+     },
+     "2": {
+      "n": 2283,
+      "win": [
+       0.57,
+       0.02
+      ]
+     },
+     "3": {
+      "n": 511,
+      "win": [
+       0.81,
+       0.034
+      ]
+     }
+    },
+    "opening": {
+     "take 3": {
+      "share": 1.0,
+      "win": [
+       0.333,
+       0.004
+      ]
+     }
+    },
+    "reserve_count_win": {
+     "0": {
+      "share": 0.003,
+      "win": [
+       0.395,
+       0.069
+      ]
+     },
+     "1": {
+      "share": 0.017,
+      "win": [
+       0.36,
+       0.029
+      ]
+     },
+     "2": {
+      "share": 0.042,
+      "win": [
+       0.321,
+       0.018
+      ]
+     },
+     "3": {
+      "share": 0.111,
+      "win": [
+       0.265,
+       0.011
+      ]
+     },
+     "4": {
+      "share": 0.194,
+      "win": [
+       0.306,
+       0.008
+      ]
+     },
+     "5": {
+      "share": 0.265,
+      "win": [
+       0.344,
+       0.007
+      ]
+     },
+     "6": {
+      "share": 0.368,
+      "win": [
+       0.36,
+       0.006
+      ]
+     }
+    },
+    "reserve_round_hist": [
+     60201,
+     65416,
+     53755,
+     52305,
+     54672,
+     7928,
+     11
+    ],
+    "cards": [
+     {
+      "id": 0,
+      "card": "L1 black 0pt cost 1white+1blue+1green+1red",
+      "shown": 10128,
+      "bought_rate": 0.902,
+      "from_reserve": 0.08,
+      "early_buys": 5716,
+      "regression": [
+       0.043,
+       0.013
+      ]
+     },
+     {
+      "id": 20,
+      "card": "L1 white 0pt cost 2red+1black",
+      "shown": 10006,
+      "bought_rate": 0.897,
+      "from_reserve": 0.037,
+      "early_buys": 5840,
+      "regression": [
+       0.045,
+       0.013
+      ]
+     },
+     {
+      "id": 32,
+      "card": "L1 red 0pt cost 1white+1blue+1green+1black",
+      "shown": 10093,
+      "bought_rate": 0.892,
+      "from_reserve": 0.029,
+      "early_buys": 5737,
+      "regression": [
+       0.041,
+       0.013
+      ]
+     },
+     {
+      "id": 8,
+      "card": "L1 blue 0pt cost 1white+1green+1red+1black",
+      "shown": 10015,
+      "bought_rate": 0.891,
+      "from_reserve": 0.046,
+      "early_buys": 5699,
+      "regression": [
+       0.043,
+       0.013
+      ]
+     },
+     {
+      "id": 24,
+      "card": "L1 green 0pt cost 1white+1blue+1red+1black",
+      "shown": 10026,
+      "bought_rate": 0.891,
+      "from_reserve": 0.044,
+      "early_buys": 5640,
+      "regression": [
+       0.046,
+       0.013
+      ]
+     },
+     {
+      "id": 16,
+      "card": "L1 white 0pt cost 1blue+1green+1red+1black",
+      "shown": 10130,
+      "bought_rate": 0.888,
+      "from_reserve": 0.025,
+      "early_buys": 5770,
+      "regression": [
+       0.047,
+       0.013
+      ]
+     },
+     {
+      "id": 28,
+      "card": "L1 green 0pt cost 2white+1blue",
+      "shown": 9972,
+      "bought_rate": 0.883,
+      "from_reserve": 0.115,
+      "early_buys": 5587,
+      "regression": [
+       0.048,
+       0.013
+      ]
+     },
+     {
+      "id": 4,
+      "card": "L1 black 0pt cost 2green+1red",
+      "shown": 9929,
+      "bought_rate": 0.879,
+      "from_reserve": 0.123,
+      "early_buys": 5606,
+      "regression": [
+       0.057,
+       0.013
+      ]
+     },
+     {
+      "id": 36,
+      "card": "L1 red 0pt cost 2blue+1green",
+      "shown": 10021,
+      "bought_rate": 0.877,
+      "from_reserve": 0.162,
+      "early_buys": 5556,
+      "regression": [
+       0.042,
+       0.013
+      ]
+     },
+     {
+      "id": 12,
+      "card": "L1 blue 0pt cost 1white+2black",
+      "shown": 10125,
+      "bought_rate": 0.858,
+      "from_reserve": 0.118,
+      "early_buys": 5493,
+      "regression": [
+       0.054,
+       0.013
+      ]
+     },
+     {
+      "id": 23,
+      "card": "L1 white 1pt cost 4green",
+      "shown": 10176,
+      "bought_rate": 0.828,
+      "from_reserve": 0.21,
+      "early_buys": 3924,
+      "regression": [
+       0.07,
+       0.015
+      ]
+     },
+     {
+      "id": 39,
+      "card": "L1 red 1pt cost 4white",
+      "shown": 10076,
+      "bought_rate": 0.819,
+      "from_reserve": 0.21,
+      "early_buys": 3621,
+      "regression": [
+       0.081,
+       0.016
+      ]
+     },
+     {
+      "id": 31,
+      "card": "L1 green 1pt cost 4black",
+      "shown": 10089,
+      "bought_rate": 0.817,
+      "from_reserve": 0.048,
+      "early_buys": 3932,
+      "regression": [
+       0.08,
+       0.015
+      ]
+     },
+     {
+      "id": 54,
+      "card": "L2 white 2pt cost 1green+4red+2black",
+      "shown": 10230,
+      "bought_rate": 0.806,
+      "from_reserve": 0.491,
+      "early_buys": 5439,
+      "regression": [
+       0.091,
+       0.013
+      ]
+     },
+     {
+      "id": 22,
+      "card": "L1 white 0pt cost 3blue",
+      "shown": 9978,
+      "bought_rate": 0.803,
+      "from_reserve": 0.09,
+      "early_buys": 4898,
+      "regression": [
+       0.045,
+       0.014
+      ]
+     },
+     {
+      "id": 37,
+      "card": "L1 red 0pt cost 2white+2red",
+      "shown": 9982,
+      "bought_rate": 0.802,
+      "from_reserve": 0.007,
+      "early_buys": 4404,
+      "regression": [
+       0.033,
+       0.014
+      ]
+     },
+     {
+      "id": 60,
+      "card": "L2 green 2pt cost 4white+2blue+1black",
+      "shown": 10261,
+      "bought_rate": 0.794,
+      "from_reserve": 0.48,
+      "early_buys": 5349,
+      "regression": [
+       0.084,
+       0.013
+      ]
+     },
+     {
+      "id": 66,
+      "card": "L2 red 2pt cost 1white+4blue+2green",
+      "shown": 10320,
+      "bought_rate": 0.791,
+      "from_reserve": 0.571,
+      "early_buys": 5356,
+      "regression": [
+       0.084,
+       0.013
+      ]
+     },
+     {
+      "id": 21,
+      "card": "L1 white 0pt cost 2blue+2black",
+      "shown": 10150,
+      "bought_rate": 0.783,
+      "from_reserve": 0.024,
+      "early_buys": 4558,
+      "regression": [
+       0.026,
+       0.015
+      ]
+     },
+     {
+      "id": 29,
+      "card": "L1 green 0pt cost 2blue+2red",
+      "shown": 10073,
+      "bought_rate": 0.781,
+      "from_reserve": 0.043,
+      "early_buys": 4554,
+      "regression": [
+       0.052,
+       0.015
+      ]
+     },
+     {
+      "id": 15,
+      "card": "L1 blue 1pt cost 4red",
+      "shown": 10142,
+      "bought_rate": 0.78,
+      "from_reserve": 0.137,
+      "early_buys": 3516,
+      "regression": [
+       0.084,
+       0.016
+      ]
+     },
+     {
+      "id": 5,
+      "card": "L1 black 0pt cost 2white+2green",
+      "shown": 10117,
+      "bought_rate": 0.779,
+      "from_reserve": 0.036,
+      "early_buys": 4583,
+      "regression": [
+       0.057,
+       0.015
+      ]
+     },
+     {
+      "id": 17,
+      "card": "L1 white 0pt cost 1blue+2green+1red+1black",
+      "shown": 10135,
+      "bought_rate": 0.771,
+      "from_reserve": 0.013,
+      "early_buys": 4274,
+      "regression": [
+       0.017,
+       0.015
+      ]
+     },
+     {
+      "id": 30,
+      "card": "L1 green 0pt cost 3red",
+      "shown": 10066,
+      "bought_rate": 0.764,
+      "from_reserve": 0.124,
+      "early_buys": 4482,
+      "regression": [
+       0.051,
+       0.015
+      ]
+     },
+     {
+      "id": 13,
+      "card": "L1 blue 0pt cost 2green+2black",
+      "shown": 10117,
+      "bought_rate": 0.763,
+      "from_reserve": 0.028,
+      "early_buys": 4539,
+      "regression": [
+       0.054,
+       0.015
+      ]
+     },
+     {
+      "id": 3,
+      "card": "L1 black 0pt cost 1green+3red+1black",
+      "shown": 10300,
+      "bought_rate": 0.761,
+      "from_reserve": 0.031,
+      "early_buys": 3413,
+      "regression": [
+       0.042,
+       0.016
+      ]
+     },
+     {
+      "id": 64,
+      "card": "L2 red 1pt cost 2white+2red+3black",
+      "shown": 10323,
+      "bought_rate": 0.759,
+      "from_reserve": 0.226,
+      "early_buys": 5093,
+      "regression": [
+       0.073,
+       0.014
+      ]
+     },
+     {
+      "id": 38,
+      "card": "L1 red 0pt cost 3white",
+      "shown": 10050,
+      "bought_rate": 0.754,
+      "from_reserve": 0.029,
+      "early_buys": 4714,
+      "regression": [
+       0.041,
+       0.014
+      ]
+     },
+     {
+      "id": 7,
+      "card": "L1 black 1pt cost 4blue",
+      "shown": 10102,
+      "bought_rate": 0.751,
+      "from_reserve": 0.363,
+      "early_buys": 3254,
+      "regression": [
+       0.068,
+       0.017
+      ]
+     },
+     {
+      "id": 9,
+      "card": "L1 blue 0pt cost 1white+1green+2red+1black",
+      "shown": 10199,
+      "bought_rate": 0.75,
+      "from_reserve": 0.015,
+      "early_buys": 4205,
+      "regression": [
+       0.036,
+       0.015
+      ]
+     },
+     {
+      "id": 33,
+      "card": "L1 red 0pt cost 2white+1blue+1green+1black",
+      "shown": 10158,
+      "bought_rate": 0.75,
+      "from_reserve": 0.011,
+      "early_buys": 3795,
+      "regression": [
+       0.037,
+       0.016
+      ]
+     },
+     {
+      "id": 1,
+      "card": "L1 black 0pt cost 1white+2blue+1green+1red",
+      "shown": 10122,
+      "bought_rate": 0.746,
+      "from_reserve": 0.059,
+      "early_buys": 4004,
+      "regression": [
+       0.018,
+       0.015
+      ]
+     },
+     {
+      "id": 25,
+      "card": "L1 green 0pt cost 1white+1blue+1red+2black",
+      "shown": 10139,
+      "bought_rate": 0.745,
+      "from_reserve": 0.016,
+      "early_buys": 3826,
+      "regression": [
+       0.02,
+       0.016
+      ]
+     },
+     {
+      "id": 42,
+      "card": "L2 black 2pt cost 1blue+4green+2red",
+      "shown": 10251,
+      "bought_rate": 0.737,
+      "from_reserve": 0.591,
+      "early_buys": 4755,
+      "regression": [
+       0.07,
+       0.014
+      ]
+     },
+     {
+      "id": 50,
+      "card": "L2 blue 2pt cost 5blue",
+      "shown": 10383,
+      "bought_rate": 0.736,
+      "from_reserve": 0.671,
+      "early_buys": 5608,
+      "regression": [
+       0.12,
+       0.013
+      ]
+     },
+     {
+      "id": 6,
+      "card": "L1 black 0pt cost 3green",
+      "shown": 10068,
+      "bought_rate": 0.727,
+      "from_reserve": 0.156,
+      "early_buys": 4708,
+      "regression": [
+       0.059,
+       0.014
+      ]
+     },
+     {
+      "id": 27,
+      "card": "L1 green 0pt cost 1white+3blue+1green",
+      "shown": 10029,
+      "bought_rate": 0.723,
+      "from_reserve": 0.031,
+      "early_buys": 2906,
+      "regression": [
+       0.025,
+       0.018
+      ]
+     },
+     {
+      "id": 35,
+      "card": "L1 red 0pt cost 1white+1red+3black",
+      "shown": 10223,
+      "bought_rate": 0.718,
+      "from_reserve": 0.004,
+      "early_buys": 3011,
+      "regression": [
+       0.037,
+       0.017
+      ]
+     },
+     {
+      "id": 11,
+      "card": "L1 blue 0pt cost 1blue+3green+1red",
+      "shown": 10126,
+      "bought_rate": 0.712,
+      "from_reserve": 0.01,
+      "early_buys": 3091,
+      "regression": [
+       0.049,
+       0.017
+      ]
+     },
+     {
+      "id": 62,
+      "card": "L2 green 2pt cost 5green",
+      "shown": 10323,
+      "bought_rate": 0.71,
+      "from_reserve": 0.693,
+      "early_buys": 5039,
+      "regression": [
+       0.122,
+       0.014
+      ]
+     },
+     {
+      "id": 14,
+      "card": "L1 blue 0pt cost 3black",
+      "shown": 10139,
+      "bought_rate": 0.709,
+      "from_reserve": 0.113,
+      "early_buys": 4466,
+      "regression": [
+       0.039,
+       0.015
+      ]
+     },
+     {
+      "id": 49,
+      "card": "L2 blue 2pt cost 2white+1red+4black",
+      "shown": 10256,
+      "bought_rate": 0.708,
+      "from_reserve": 0.622,
+      "early_buys": 4331,
+      "regression": [
+       0.048,
+       0.015
+      ]
+     },
+     {
+      "id": 34,
+      "card": "L1 red 0pt cost 2white+1green+2black",
+      "shown": 10208,
+      "bought_rate": 0.706,
+      "from_reserve": 0.004,
+      "early_buys": 2938,
+      "regression": [
+       0.019,
+       0.018
+      ]
+     },
+     {
+      "id": 18,
+      "card": "L1 white 0pt cost 2blue+2green+1black",
+      "shown": 10238,
+      "bought_rate": 0.702,
+      "from_reserve": 0.011,
+      "early_buys": 3101,
+      "regression": [
+       0.032,
+       0.017
+      ]
+     },
+     {
+      "id": 10,
+      "card": "L1 blue 0pt cost 1white+2green+2red",
+      "shown": 10130,
+      "bought_rate": 0.69,
+      "from_reserve": 0.008,
+      "early_buys": 3374,
+      "regression": [
+       0.045,
+       0.017
+      ]
+     },
+     {
+      "id": 68,
+      "card": "L2 red 2pt cost 5black",
+      "shown": 10234,
+      "bought_rate": 0.683,
+      "from_reserve": 0.683,
+      "early_buys": 4919,
+      "regression": [
+       0.126,
+       0.014
+      ]
+     },
+     {
+      "id": 2,
+      "card": "L1 black 0pt cost 2white+2blue+1red",
+      "shown": 10048,
+      "bought_rate": 0.675,
+      "from_reserve": 0.053,
+      "early_buys": 2846,
+      "regression": [
+       0.047,
+       0.018
+      ]
+     },
+     {
+      "id": 44,
+      "card": "L2 black 2pt cost 5white",
+      "shown": 10302,
+      "bought_rate": 0.67,
+      "from_reserve": 0.712,
+      "early_buys": 4585,
+      "regression": [
+       0.128,
+       0.015
+      ]
+     },
+     {
+      "id": 51,
+      "card": "L2 blue 3pt cost 6blue",
+      "shown": 10200,
+      "bought_rate": 0.667,
+      "from_reserve": 0.781,
+      "early_buys": 4681,
+      "regression": [
+       0.182,
+       0.015
+      ]
+     },
+     {
+      "id": 56,
+      "card": "L2 white 2pt cost 5red",
+      "shown": 10276,
+      "bought_rate": 0.667,
+      "from_reserve": 0.594,
+      "early_buys": 4486,
+      "regression": [
+       0.085,
+       0.015
+      ]
+     },
+     {
+      "id": 19,
+      "card": "L1 white 0pt cost 3white+1blue+1black",
+      "shown": 10417,
+      "bought_rate": 0.66,
+      "from_reserve": 0.008,
+      "early_buys": 2828,
+      "regression": [
+       0.031,
+       0.018
+      ]
+     },
+     {
+      "id": 45,
+      "card": "L2 black 3pt cost 6black",
+      "shown": 10124,
+      "bought_rate": 0.657,
+      "from_reserve": 0.79,
+      "early_buys": 4569,
+      "regression": [
+       0.185,
+       0.015
+      ]
+     },
+     {
+      "id": 57,
+      "card": "L2 white 3pt cost 6white",
+      "shown": 10346,
+      "bought_rate": 0.65,
+      "from_reserve": 0.797,
+      "early_buys": 4720,
+      "regression": [
+       0.176,
+       0.015
+      ]
+     },
+     {
+      "id": 46,
+      "card": "L2 blue 1pt cost 2blue+2green+3red",
+      "shown": 10607,
+      "bought_rate": 0.638,
+      "from_reserve": 0.149,
+      "early_buys": 4243,
+      "regression": [
+       0.042,
+       0.015
+      ]
+     },
+     {
+      "id": 26,
+      "card": "L1 green 0pt cost 1blue+2red+2black",
+      "shown": 10162,
+      "bought_rate": 0.632,
+      "from_reserve": 0.01,
+      "early_buys": 2763,
+      "regression": [
+       0.023,
+       0.018
+      ]
+     },
+     {
+      "id": 59,
+      "card": "L2 green 1pt cost 2white+3blue+2black",
+      "shown": 10442,
+      "bought_rate": 0.628,
+      "from_reserve": 0.2,
+      "early_buys": 3676,
+      "regression": [
+       0.036,
+       0.016
+      ]
+     },
+     {
+      "id": 63,
+      "card": "L2 green 3pt cost 6green",
+      "shown": 10243,
+      "bought_rate": 0.623,
+      "from_reserve": 0.809,
+      "early_buys": 4082,
+      "regression": [
+       0.189,
+       0.015
+      ]
+     },
+     {
+      "id": 69,
+      "card": "L2 red 3pt cost 6red",
+      "shown": 10289,
+      "bought_rate": 0.617,
+      "from_reserve": 0.753,
+      "early_buys": 4188,
+      "regression": [
+       0.138,
+       0.015
+      ]
+     },
+     {
+      "id": 61,
+      "card": "L2 green 2pt cost 5blue+3green",
+      "shown": 10518,
+      "bought_rate": 0.598,
+      "from_reserve": 0.547,
+      "early_buys": 3176,
+      "regression": [
+       0.099,
+       0.017
+      ]
+     },
+     {
+      "id": 40,
+      "card": "L2 black 1pt cost 3white+2blue+2green",
+      "shown": 10421,
+      "bought_rate": 0.555,
+      "from_reserve": 0.207,
+      "early_buys": 3220,
+      "regression": [
+       0.012,
+       0.016
+      ]
+     },
+     {
+      "id": 52,
+      "card": "L2 white 1pt cost 3green+2red+2black",
+      "shown": 10583,
+      "bought_rate": 0.548,
+      "from_reserve": 0.19,
+      "early_buys": 3192,
+      "regression": [
+       0.019,
+       0.017
+      ]
+     },
+     {
+      "id": 87,
+      "card": "L3 red 4pt cost 7green",
+      "shown": 10875,
+      "bought_rate": 0.521,
+      "from_reserve": 0.889,
+      "early_buys": 3174,
+      "regression": [
+       0.202,
+       0.018
+      ]
+     },
+     {
+      "id": 83,
+      "card": "L3 green 4pt cost 7blue",
+      "shown": 10958,
+      "bought_rate": 0.501,
+      "from_reserve": 0.888,
+      "early_buys": 3115,
+      "regression": [
+       0.224,
+       0.018
+      ]
+     },
+     {
+      "id": 55,
+      "card": "L2 white 2pt cost 5red+3black",
+      "shown": 10451,
+      "bought_rate": 0.5,
+      "from_reserve": 0.34,
+      "early_buys": 2076,
+      "regression": [
+       0.056,
+       0.021
+      ]
+     },
+     {
+      "id": 75,
+      "card": "L3 blue 4pt cost 7white",
+      "shown": 10909,
+      "bought_rate": 0.499,
+      "from_reserve": 0.853,
+      "early_buys": 3307,
+      "regression": [
+       0.229,
+       0.017
+      ]
+     },
+     {
+      "id": 67,
+      "card": "L2 red 2pt cost 3white+5black",
+      "shown": 10420,
+      "bought_rate": 0.498,
+      "from_reserve": 0.378,
+      "early_buys": 2215,
+      "regression": [
+       0.078,
+       0.02
+      ]
+     },
+     {
+      "id": 85,
+      "card": "L3 green 5pt cost 7blue+3green",
+      "shown": 10800,
+      "bought_rate": 0.482,
+      "from_reserve": 0.92,
+      "early_buys": 2373,
+      "regression": [
+       0.25,
+       0.02
+      ]
+     },
+     {
+      "id": 79,
+      "card": "L3 white 4pt cost 7black",
+      "shown": 10926,
+      "bought_rate": 0.477,
+      "from_reserve": 0.879,
+      "early_buys": 3130,
+      "regression": [
+       0.198,
+       0.018
+      ]
+     },
+     {
+      "id": 71,
+      "card": "L3 black 4pt cost 7red",
+      "shown": 10904,
+      "bought_rate": 0.473,
+      "from_reserve": 0.886,
+      "early_buys": 3005,
+      "regression": [
+       0.24,
+       0.018
+      ]
+     },
+     {
+      "id": 48,
+      "card": "L2 blue 2pt cost 5white+3blue",
+      "shown": 10487,
+      "bought_rate": 0.471,
+      "from_reserve": 0.322,
+      "early_buys": 2480,
+      "regression": [
+       0.079,
+       0.019
+      ]
+     },
+     {
+      "id": 73,
+      "card": "L3 black 5pt cost 7red+3black",
+      "shown": 10877,
+      "bought_rate": 0.46,
+      "from_reserve": 0.923,
+      "early_buys": 2132,
+      "regression": [
+       0.269,
+       0.021
+      ]
+     },
+     {
+      "id": 81,
+      "card": "L3 white 5pt cost 3white+7black",
+      "shown": 10895,
+      "bought_rate": 0.459,
+      "from_reserve": 0.902,
+      "early_buys": 2248,
+      "regression": [
+       0.238,
+       0.02
+      ]
+     },
+     {
+      "id": 89,
+      "card": "L3 red 5pt cost 7green+3red",
+      "shown": 10923,
+      "bought_rate": 0.454,
+      "from_reserve": 0.932,
+      "early_buys": 2040,
+      "regression": [
+       0.222,
+       0.021
+      ]
+     },
+     {
+      "id": 80,
+      "card": "L3 white 4pt cost 3white+3red+6black",
+      "shown": 10901,
+      "bought_rate": 0.434,
+      "from_reserve": 0.68,
+      "early_buys": 1140,
+      "regression": [
+       0.123,
+       0.027
+      ]
+     },
+     {
+      "id": 77,
+      "card": "L3 blue 5pt cost 7white+3blue",
+      "shown": 10954,
+      "bought_rate": 0.431,
+      "from_reserve": 0.897,
+      "early_buys": 2307,
+      "regression": [
+       0.259,
+       0.02
+      ]
+     },
+     {
+      "id": 84,
+      "card": "L3 green 4pt cost 3white+6blue+3green",
+      "shown": 11048,
+      "bought_rate": 0.412,
+      "from_reserve": 0.785,
+      "early_buys": 1310,
+      "regression": [
+       0.097,
+       0.025
+      ]
+     },
+     {
+      "id": 88,
+      "card": "L3 red 4pt cost 3blue+6green+3red",
+      "shown": 10834,
+      "bought_rate": 0.374,
+      "from_reserve": 0.811,
+      "early_buys": 965,
+      "regression": [
+       0.102,
+       0.029
+      ]
+     },
+     {
+      "id": 41,
+      "card": "L2 black 1pt cost 3white+3green+2black",
+      "shown": 10531,
+      "bought_rate": 0.361,
+      "from_reserve": 0.134,
+      "early_buys": 1500,
+      "regression": [
+       0.034,
+       0.023
+      ]
+     },
+     {
+      "id": 43,
+      "card": "L2 black 2pt cost 5green+3red",
+      "shown": 10557,
+      "bought_rate": 0.361,
+      "from_reserve": 0.4,
+      "early_buys": 1218,
+      "regression": [
+       0.034,
+       0.026
+      ]
+     },
+     {
+      "id": 72,
+      "card": "L3 black 4pt cost 3green+6red+3black",
+      "shown": 10975,
+      "bought_rate": 0.354,
+      "from_reserve": 0.775,
+      "early_buys": 1024,
+      "regression": [
+       0.134,
+       0.028
+      ]
+     },
+     {
+      "id": 47,
+      "card": "L2 blue 1pt cost 2blue+3green+3black",
+      "shown": 10637,
+      "bought_rate": 0.347,
+      "from_reserve": 0.196,
+      "early_buys": 1559,
+      "regression": [
+       0.036,
+       0.023
+      ]
+     },
+     {
+      "id": 58,
+      "card": "L2 green 1pt cost 3white+2green+3red",
+      "shown": 10594,
+      "bought_rate": 0.323,
+      "from_reserve": 0.139,
+      "early_buys": 1031,
+      "regression": [
+       0.033,
+       0.028
+      ]
+     },
+     {
+      "id": 53,
+      "card": "L2 white 1pt cost 2white+3blue+3red",
+      "shown": 10512,
+      "bought_rate": 0.313,
+      "from_reserve": 0.136,
+      "early_buys": 1257,
+      "regression": [
+       0.025,
+       0.025
+      ]
+     },
+     {
+      "id": 76,
+      "card": "L3 blue 4pt cost 6white+3blue+3black",
+      "shown": 11087,
+      "bought_rate": 0.311,
+      "from_reserve": 0.731,
+      "early_buys": 807,
+      "regression": [
+       0.115,
+       0.032
+      ]
+     },
+     {
+      "id": 65,
+      "card": "L2 red 1pt cost 3blue+2red+3black",
+      "shown": 10666,
+      "bought_rate": 0.306,
+      "from_reserve": 0.144,
+      "early_buys": 1061,
+      "regression": [
+       0.009,
+       0.028
+      ]
+     },
+     {
+      "id": 82,
+      "card": "L3 green 3pt cost 5white+3blue+3red+3black",
+      "shown": 11261,
+      "bought_rate": 0.117,
+      "from_reserve": 0.253,
+      "early_buys": 34,
+      "regression": [
+       0.066,
+       0.141
+      ]
+     },
+     {
+      "id": 74,
+      "card": "L3 blue 3pt cost 3white+3green+3red+5black",
+      "shown": 11151,
+      "bought_rate": 0.106,
+      "from_reserve": 0.247,
+      "early_buys": 12,
+      "regression": [
+       -0.048,
+       0.213
+      ]
+     },
+     {
+      "id": 86,
+      "card": "L3 red 3pt cost 3white+5blue+3green+3black",
+      "shown": 11170,
+      "bought_rate": 0.104,
+      "from_reserve": 0.237,
+      "early_buys": 24,
+      "regression": [
+       -0.001,
+       0.163
+      ]
+     },
+     {
+      "id": 70,
+      "card": "L3 black 3pt cost 3white+3blue+5green+3red",
+      "shown": 11257,
+      "bought_rate": 0.094,
+      "from_reserve": 0.289,
+      "early_buys": 13,
+      "regression": [
+       0.101,
+       0.207
+      ]
+     },
+     {
+      "id": 78,
+      "card": "L3 white 3pt cost 3blue+3green+5red+3black",
+      "shown": 11233,
+      "bought_rate": 0.087,
+      "from_reserve": 0.263,
+      "early_buys": 14,
+      "regression": [
+       0.105,
+       0.202
+      ]
+     }
+    ],
+    "bonus_colours_winner": {
+     "white": [
+      1.969,
+      0.02
+     ],
+     "blue": [
+      1.944,
+      0.022
+     ],
+     "green": [
+      1.99,
+      0.023
+     ],
+     "red": [
+      1.973,
+      0.02
+     ],
+     "black": [
+      1.894,
+      0.021
+     ]
+    },
+    "bonus_colours_loser": {
+     "white": [
+      1.923,
+      0.013
+     ],
+     "blue": [
+      1.881,
+      0.014
+     ],
+     "green": [
+      1.942,
+      0.014
+     ],
+     "red": [
+      1.95,
+      0.013
+     ],
+     "black": [
+      1.866,
+      0.013
+     ]
+    },
+    "clusters": [
+     {
+      "share": 0.336,
+      "win": [
+       0.462,
+       0.007
+      ],
+      "total_cards": 8.508,
+      "game_rounds": 25.108,
+      "L1 cards": 4.34,
+      "L2 points": 3.891,
+      "L3 points": 9.299,
+      "noble points": 0.259,
+      "reserves": 5.449,
+      "cards by round 10": 2.659
+     },
+     {
+      "share": 0.258,
+      "win": [
+       0.174,
+       0.006
+      ],
+      "total_cards": 10.64,
+      "game_rounds": 25.149,
+      "L1 cards": 6.532,
+      "L2 points": 6.071,
+      "L3 points": 3.394,
+      "noble points": 0.791,
+      "reserves": 4.025,
+      "cards by round 10": 2.981
+     },
+     {
+      "share": 0.116,
+      "win": [
+       0.397,
+       0.011
+      ],
+      "total_cards": 13.778,
+      "game_rounds": 25.445,
+      "L1 cards": 9.964,
+      "L2 points": 4.413,
+      "L3 points": 3.787,
+      "noble points": 4.396,
+      "reserves": 2.754,
+      "cards by round 10": 3.385
+     },
+     {
+      "share": 0.289,
+      "win": [
+       0.3,
+       0.007
+      ],
+      "total_cards": 8.358,
+      "game_rounds": 25.472,
+      "L1 cards": 3.314,
+      "L2 points": 8.45,
+      "L3 points": 3.776,
+      "noble points": 0.208,
+      "reserves": 5.924,
+      "cards by round 10": 2.25
+     }
+    ]
+   }
+  },
+  "4": {
+   "strength": {
+    "hard vs heuristic": {
+     "win_pct": 88.77,
+     "ci95": 0.61,
+     "baseline_pct": 25.0,
+     "rounds": 28.1
+    },
+    "hard vs net_hist_h4.bin": {
+     "win_pct": 39.48,
+     "ci95": 0.94,
+     "baseline_pct": 25.0,
+     "rounds": 24.0
+    },
+    "hard vs net_hist_ppo4.bin": {
+     "win_pct": 84.13,
+     "ci95": 0.76,
+     "baseline_pct": 25.0,
+     "rounds": 24.2
+    },
+    "hard vs net_hist_q4.bin": {
+     "win_pct": 60.79,
+     "ci95": 0.99,
+     "baseline_pct": 25.0,
+     "rounds": 24.3
+    },
+    "hard vs planner": {
+     "win_pct": 87.74,
+     "ci95": 0.67,
+     "baseline_pct": 25.0,
+     "rounds": 23.2
+    },
+    "hard vs random": {
+     "win_pct": 99.28,
+     "ci95": 0.15,
+     "baseline_pct": 25.0,
+     "rounds": 26.4
+    },
+    "medium vs original heuristic": {
+     "win_pct": 90.85,
+     "ci95": 0.46,
+     "baseline_pct": 25.0,
+     "rounds": 28.4
+    },
+    "expert1500 vs net_final4.bin": {
+     "win_pct": 50.0,
+     "ci95": 5.91,
+     "baseline_pct": 25.0,
+     "rounds": 24.2
+    },
+    "expert1500 vs planner": {
+     "win_pct": 94.58,
+     "ci95": 2.63,
+     "baseline_pct": 25.0,
+     "rounds": 22.7
+    },
+    "expert1500b vs net_final4.bin": {
+     "win_pct": 48.44,
+     "ci95": 5.55,
+     "baseline_pct": 25.0,
+     "rounds": 23.9
+    },
+    "expert400 vs net_final4.bin": {
+     "win_pct": 41.75,
+     "ci95": 3.57,
+     "baseline_pct": 25.0,
+     "rounds": 23.7
+    },
+    "expert400 vs planner": {
+     "win_pct": 92.33,
+     "ci95": 2.27,
+     "baseline_pct": 25.0,
+     "rounds": 23.0
+    },
+    "deep vs expert at 400 iterations": {
+     "win_pct": 31.25,
+     "ci95": 6.45,
+     "baseline_pct": 25.0,
+     "rounds": 24.3
+    }
+   },
+   "handicaps_one_seat_vs_unrestricted": {
+    "never reserves": {
+     "win_pct": 7.95,
+     "ci95": 2.53,
+     "baseline_pct": 25.0,
+     "rounds": 23.9
+    },
+    "never reserves face down": {
+     "win_pct": 22.73,
+     "ci95": 3.75,
+     "baseline_pct": 25.0,
+     "rounds": 24.2
+    },
+    "never takes two of a colour": {
+     "win_pct": 25.23,
+     "ci95": 3.51,
+     "baseline_pct": 25.0,
+     "rounds": 24.1
+    },
+    "never buys level 1 cards from the board": {
+     "win_pct": 18.86,
+     "ci95": 3.63,
+     "baseline_pct": 25.0,
+     "rounds": 24.7
+    },
+    "never buys level 2 cards from the board": {
+     "win_pct": 23.75,
+     "ci95": 3.8,
+     "baseline_pct": 25.0,
+     "rounds": 24.4
+    },
+    "never buys level 3 cards from the board": {
+     "win_pct": 26.02,
+     "ci95": 4.32,
+     "baseline_pct": 25.0,
+     "rounds": 24.2
+    },
+    "ignores the nobles": {
+     "win_pct": 21.82,
+     "ci95": 3.98,
+     "baseline_pct": 25.0,
+     "rounds": 24.1
+    },
+    "reserves only level 3 cards": {
+     "win_pct": 23.75,
+     "ci95": 4.05,
+     "baseline_pct": 25.0,
+     "rounds": 24.2
+    },
+    "never reserves level 3 cards": {
+     "win_pct": 14.66,
+     "ci95": 3.7,
+     "baseline_pct": 25.0,
+     "rounds": 24.2
+    }
+   },
+   "head_start_win_pct": {
+    "one free white bonus": [
+     51.8,
+     0.9
+    ],
+    "one free blue bonus": [
+     48.7,
+     0.9
+    ],
+    "one free green bonus": [
+     48.3,
+     0.9
+    ],
+    "one free red bonus": [
+     50.0,
+     0.9
+    ],
+    "one free black bonus": [
+     52.4,
+     0.9
+    ],
+    "one free gold": [
+     32.8,
+     0.8
+    ],
+    "one free point": [
+     36.5,
+     0.9
+    ],
+    "three free points": [
+     60.9,
+     0.9
+    ]
+   },
+   "forced_first_move_win_pct": {
+    "take three": [
+     18.5,
+     0.7
+    ],
+    "take two of a colour": [
+     16.0,
+     0.7
+    ],
+    "reserve level 1": [
+     15.1,
+     0.6
+    ],
+    "reserve level 2": [
+     16.0,
+     0.7
+    ],
+    "reserve level 3": [
+     17.3,
+     0.7
+    ],
+    "blind level 1": [
+     15.3,
+     0.6
+    ],
+    "blind level 2": [
+     17.1,
+     0.7
+    ],
+    "blind level 3": [
+     18.3,
+     0.7
+    ]
+   },
+   "expert_self_play": {
+    "players": 4,
+    "games": 1000,
+    "baseline": 0.25,
+    "win_by_seat": [
+     [
+      0.291,
+      0.028
+     ],
+     [
+      0.264,
+      0.027
+     ],
+     [
+      0.223,
+      0.026
+     ],
+     [
+      0.222,
+      0.026
+     ]
+    ],
+    "rounds": {
+     "mean": [
+      24.058,
+      0.135
+     ],
+     "p10": 22,
+     "p50": 24,
+     "p90": 26
+    },
+    "features": {
+     "points": {
+      "winner": [
+       15.646,
+       0.057
+      ],
+      "loser": [
+       11.452,
+       0.095
+      ]
+     },
+     "cards": {
+      "winner": [
+       6.774,
+       0.157
+      ],
+      "loser": [
+       6.446,
+       0.102
+      ]
+     },
+     "nobles": {
+      "winner": [
+       0.15,
+       0.033
+      ],
+      "loser": [
+       0.082,
+       0.013
+      ]
+     },
+     "cards_L1": {
+      "winner": [
+       2.129,
+       0.154
+      ],
+      "loser": [
+       2.774,
+       0.101
+      ]
+     },
+     "points_L1": {
+      "winner": [
+       0.346,
+       0.035
+      ],
+      "loser": [
+       0.399,
+       0.022
+      ]
+     },
+     "cards_L2": {
+      "winner": [
+       2.297,
+       0.084
+      ],
+      "loser": [
+       2.14,
+       0.048
+      ]
+     },
+     "points_L2": {
+      "winner": [
+       4.731,
+       0.176
+      ],
+      "loser": [
+       4.193,
+       0.096
+      ]
+     },
+     "cards_L3": {
+      "winner": [
+       2.347,
+       0.047
+      ],
+      "loser": [
+       1.531,
+       0.028
+      ]
+     },
+     "points_L3": {
+      "winner": [
+       10.118,
+       0.207
+      ],
+      "loser": [
+       6.613,
+       0.124
+      ]
+     },
+     "reserves": {
+      "winner": [
+       5.109,
+       0.078
+      ],
+      "loser": [
+       4.845,
+       0.05
+      ]
+     },
+     "blind_reserves": {
+      "winner": [
+       1.174,
+       0.07
+      ],
+      "loser": [
+       1.535,
+       0.04
+      ]
+     },
+     "reserves_L1": {
+      "winner": [
+       0.187,
+       0.028
+      ],
+      "loser": [
+       0.138,
+       0.014
+      ]
+     },
+     "reserves_L2": {
+      "winner": [
+       1.769,
+       0.072
+      ],
+      "loser": [
+       1.521,
+       0.042
+      ]
+     },
+     "reserves_L3": {
+      "winner": [
+       3.153,
+       0.073
+      ],
+      "loser": [
+       3.185,
+       0.044
+      ]
+     },
+     "first_reserve_round": {
+      "winner": [
+       1.617,
+       0.135
+      ],
+      "loser": [
+       1.883,
+       0.096
+      ]
+     },
+     "gold_taken": {
+      "winner": [
+       4.932,
+       0.078
+      ],
+      "loser": [
+       4.615,
+       0.05
+      ]
+     },
+     "gold_spent": {
+      "winner": [
+       4.822,
+       0.08
+      ],
+      "loser": [
+       3.912,
+       0.049
+      ]
+     },
+     "take3": {
+      "winner": [
+       9.316,
+       0.113
+      ],
+      "loser": [
+       9.968,
+       0.066
+      ]
+     },
+     "double": {
+      "winner": [
+       2.171,
+       0.1
+      ],
+      "loser": [
+       1.858,
+       0.055
+      ]
+     },
+     "tokens_returned": {
+      "winner": [
+       5.044,
+       0.263
+      ],
+      "loser": [
+       7.325,
+       0.24
+      ]
+     },
+     "denying_reserves": {
+      "winner": [
+       0.532,
+       0.044
+      ],
+      "loser": [
+       0.462,
+       0.025
+      ]
+     },
+     "avg_tokens_held": {
+      "winner": [
+       6.283,
+       0.037
+      ],
+      "loser": [
+       6.684,
+       0.024
+      ]
+     },
+     "unbought_reserves": {
+      "winner": [
+       1.522,
+       0.051
+      ],
+      "loser": [
+       2.286,
+       0.03
+      ]
+     },
+     "cards_after_round10": {
+      "winner": [
+       1.992,
+       0.05
+      ],
+      "loser": [
+       2.002,
+       0.031
+      ]
+     },
+     "points_after_round10": {
+      "winner": [
+       2.851,
+       0.102
+      ],
+      "loser": [
+       2.474,
+       0.061
+      ]
+     },
+     "cards_after_round15": {
+      "winner": [
+       3.421,
+       0.078
+      ],
+      "loser": [
+       3.454,
+       0.051
+      ]
+     },
+     "points_after_round15": {
+      "winner": [
+       6.123,
+       0.138
+      ],
+      "loser": [
+       5.042,
+       0.083
+      ]
+     },
+     "colours_owned_evenness": {
+      "winner": [
+       0.164,
+       0.033
+      ],
+      "loser": [
+       0.204,
+       0.019
+      ]
+     }
+    },
+    "winner_point_share": {
+     "L1": 0.022,
+     "L2": 0.302,
+     "L3": 0.647,
+     "nobles": 0.029
+    },
+    "winner_nobles_dist": {
+     "0": 0.908,
+     "1": 0.054,
+     "2": 0.02,
+     "3": 0.017
+    },
+    "win_by_nobles": {
+     "0": {
+      "n": 3727,
+      "win": [
+       0.244,
+       0.014
+      ]
+     },
+     "1": {
+      "n": 178,
+      "win": [
+       0.301,
+       0.067
+      ]
+     },
+     "2": {
+      "n": 69,
+      "win": [
+       0.29,
+       0.107
+      ]
+     },
+     "3": {
+      "n": 25,
+      "win": [
+       0.68,
+       0.183
+      ]
+     }
+    },
+    "opening": {
+     "take 3": {
+      "share": 0.155,
+      "win": [
+       0.211,
+       0.032
+      ]
+     },
+     "reserve L2": {
+      "share": 0.279,
+      "win": [
+       0.26,
+       0.026
+      ]
+     },
+     "reserve L3": {
+      "share": 0.566,
+      "win": [
+       0.256,
+       0.018
+      ]
+     }
+    },
+    "reserve_count_win": {
+     "1": {
+      "share": 0.025,
+      "win": [
+       0.158,
+       0.071
+      ]
+     },
+     "2": {
+      "share": 0.023,
+      "win": [
+       0.143,
+       0.072
+      ]
+     },
+     "3": {
+      "share": 0.066,
+      "win": [
+       0.179,
+       0.046
+      ]
+     },
+     "4": {
+      "share": 0.183,
+      "win": [
+       0.23,
+       0.03
+      ]
+     },
+     "5": {
+      "share": 0.346,
+      "win": [
+       0.242,
+       0.022
+      ]
+     },
+     "6": {
+      "share": 0.349,
+      "win": [
+       0.297,
+       0.024
+      ]
+     }
+    },
+    "reserve_round_hist": [
+     5478,
+     4305,
+     3863,
+     3487,
+     2374,
+     144,
+     7
+    ],
+    "cards": [
+     {
+      "id": 4,
+      "card": "L1 black 0pt cost 2green+1red",
+      "shown": 372,
+      "bought_rate": 0.895,
+      "from_reserve": 0.069,
+      "early_buys": 224,
+      "regression": [
+       0.099,
+       0.057
+      ]
+     },
+     {
+      "id": 12,
+      "card": "L1 blue 0pt cost 1white+2black",
+      "shown": 338,
+      "bought_rate": 0.879,
+      "from_reserve": 0.007,
+      "early_buys": 197,
+      "regression": [
+       0.097,
+       0.06
+      ]
+     },
+     {
+      "id": 20,
+      "card": "L1 white 0pt cost 2red+1black",
+      "shown": 365,
+      "bought_rate": 0.874,
+      "from_reserve": 0.056,
+      "early_buys": 208,
+      "regression": [
+       0.006,
+       0.059
+      ]
+     },
+     {
+      "id": 28,
+      "card": "L1 green 0pt cost 2white+1blue",
+      "shown": 363,
+      "bought_rate": 0.871,
+      "from_reserve": 0.016,
+      "early_buys": 214,
+      "regression": [
+       0.056,
+       0.058
+      ]
+     },
+     {
+      "id": 39,
+      "card": "L1 red 1pt cost 4white",
+      "shown": 367,
+      "bought_rate": 0.864,
+      "from_reserve": 0.36,
+      "early_buys": 162,
+      "regression": [
+       0.106,
+       0.065
+      ]
+     },
+     {
+      "id": 8,
+      "card": "L1 blue 0pt cost 1white+1green+1red+1black",
+      "shown": 366,
+      "bought_rate": 0.852,
+      "from_reserve": 0.006,
+      "early_buys": 187,
+      "regression": [
+       0.082,
+       0.061
+      ]
+     },
+     {
+      "id": 7,
+      "card": "L1 black 1pt cost 4blue",
+      "shown": 376,
+      "bought_rate": 0.846,
+      "from_reserve": 0.11,
+      "early_buys": 161,
+      "regression": [
+       0.057,
+       0.066
+      ]
+     },
+     {
+      "id": 15,
+      "card": "L1 blue 1pt cost 4red",
+      "shown": 357,
+      "bought_rate": 0.846,
+      "from_reserve": 0.063,
+      "early_buys": 161,
+      "regression": [
+       0.033,
+       0.065
+      ]
+     },
+     {
+      "id": 50,
+      "card": "L2 blue 2pt cost 5blue",
+      "shown": 462,
+      "bought_rate": 0.842,
+      "from_reserve": 0.65,
+      "early_buys": 327,
+      "regression": [
+       0.111,
+       0.048
+      ]
+     },
+     {
+      "id": 31,
+      "card": "L1 green 1pt cost 4black",
+      "shown": 358,
+      "bought_rate": 0.841,
+      "from_reserve": 0.027,
+      "early_buys": 152,
+      "regression": [
+       0.059,
+       0.067
+      ]
+     },
+     {
+      "id": 0,
+      "card": "L1 black 0pt cost 1white+1blue+1green+1red",
+      "shown": 375,
+      "bought_rate": 0.837,
+      "from_reserve": 0.067,
+      "early_buys": 187,
+      "regression": [
+       0.041,
+       0.061
+      ]
+     },
+     {
+      "id": 23,
+      "card": "L1 white 1pt cost 4green",
+      "shown": 361,
+      "bought_rate": 0.837,
+      "from_reserve": 0.043,
+      "early_buys": 138,
+      "regression": [
+       0.09,
+       0.07
+      ]
+     },
+     {
+      "id": 62,
+      "card": "L2 green 2pt cost 5green",
+      "shown": 485,
+      "bought_rate": 0.837,
+      "from_reserve": 0.722,
+      "early_buys": 318,
+      "regression": [
+       0.144,
+       0.049
+      ]
+     },
+     {
+      "id": 36,
+      "card": "L1 red 0pt cost 2blue+1green",
+      "shown": 361,
+      "bought_rate": 0.809,
+      "from_reserve": 0.068,
+      "early_buys": 171,
+      "regression": [
+       0.089,
+       0.064
+      ]
+     },
+     {
+      "id": 56,
+      "card": "L2 white 2pt cost 5red",
+      "shown": 475,
+      "bought_rate": 0.804,
+      "from_reserve": 0.66,
+      "early_buys": 275,
+      "regression": [
+       0.135,
+       0.052
+      ]
+     },
+     {
+      "id": 30,
+      "card": "L1 green 0pt cost 3red",
+      "shown": 355,
+      "bought_rate": 0.803,
+      "from_reserve": 0.0,
+      "early_buys": 200,
+      "regression": [
+       0.036,
+       0.06
+      ]
+     },
+     {
+      "id": 66,
+      "card": "L2 red 2pt cost 1white+4blue+2green",
+      "shown": 462,
+      "bought_rate": 0.801,
+      "from_reserve": 0.668,
+      "early_buys": 251,
+      "regression": [
+       0.07,
+       0.054
+      ]
+     },
+     {
+      "id": 54,
+      "card": "L2 white 2pt cost 1green+4red+2black",
+      "shown": 460,
+      "bought_rate": 0.796,
+      "from_reserve": 0.587,
+      "early_buys": 277,
+      "regression": [
+       0.068,
+       0.051
+      ]
+     },
+     {
+      "id": 32,
+      "card": "L1 red 0pt cost 1white+1blue+1green+1black",
+      "shown": 333,
+      "bought_rate": 0.793,
+      "from_reserve": 0.049,
+      "early_buys": 170,
+      "regression": [
+       0.011,
+       0.064
+      ]
+     },
+     {
+      "id": 60,
+      "card": "L2 green 2pt cost 4white+2blue+1black",
+      "shown": 454,
+      "bought_rate": 0.789,
+      "from_reserve": 0.52,
+      "early_buys": 271,
+      "regression": [
+       0.079,
+       0.051
+      ]
+     },
+     {
+      "id": 16,
+      "card": "L1 white 0pt cost 1blue+1green+1red+1black",
+      "shown": 365,
+      "bought_rate": 0.786,
+      "from_reserve": 0.01,
+      "early_buys": 181,
+      "regression": [
+       -0.026,
+       0.063
+      ]
+     },
+     {
+      "id": 68,
+      "card": "L2 red 2pt cost 5black",
+      "shown": 459,
+      "bought_rate": 0.78,
+      "from_reserve": 0.74,
+      "early_buys": 289,
+      "regression": [
+       0.147,
+       0.052
+      ]
+     },
+     {
+      "id": 21,
+      "card": "L1 white 0pt cost 2blue+2black",
+      "shown": 400,
+      "bought_rate": 0.777,
+      "from_reserve": 0.013,
+      "early_buys": 183,
+      "regression": [
+       0.009,
+       0.063
+      ]
+     },
+     {
+      "id": 22,
+      "card": "L1 white 0pt cost 3blue",
+      "shown": 352,
+      "bought_rate": 0.776,
+      "from_reserve": 0.0,
+      "early_buys": 177,
+      "regression": [
+       0.052,
+       0.064
+      ]
+     },
+     {
+      "id": 42,
+      "card": "L2 black 2pt cost 1blue+4green+2red",
+      "shown": 472,
+      "bought_rate": 0.773,
+      "from_reserve": 0.644,
+      "early_buys": 270,
+      "regression": [
+       0.131,
+       0.052
+      ]
+     },
+     {
+      "id": 45,
+      "card": "L2 black 3pt cost 6black",
+      "shown": 478,
+      "bought_rate": 0.772,
+      "from_reserve": 0.818,
+      "early_buys": 297,
+      "regression": [
+       0.211,
+       0.051
+      ]
+     },
+     {
+      "id": 24,
+      "card": "L1 green 0pt cost 1white+1blue+1red+1black",
+      "shown": 374,
+      "bought_rate": 0.77,
+      "from_reserve": 0.01,
+      "early_buys": 178,
+      "regression": [
+       0.041,
+       0.063
+      ]
+     },
+     {
+      "id": 44,
+      "card": "L2 black 2pt cost 5white",
+      "shown": 450,
+      "bought_rate": 0.767,
+      "from_reserve": 0.725,
+      "early_buys": 274,
+      "regression": [
+       0.093,
+       0.052
+      ]
+     },
+     {
+      "id": 69,
+      "card": "L2 red 3pt cost 6red",
+      "shown": 479,
+      "bought_rate": 0.766,
+      "from_reserve": 0.826,
+      "early_buys": 301,
+      "regression": [
+       0.169,
+       0.05
+      ]
+     },
+     {
+      "id": 38,
+      "card": "L1 red 0pt cost 3white",
+      "shown": 372,
+      "bought_rate": 0.755,
+      "from_reserve": 0.107,
+      "early_buys": 174,
+      "regression": [
+       0.014,
+       0.063
+      ]
+     },
+     {
+      "id": 51,
+      "card": "L2 blue 3pt cost 6blue",
+      "shown": 472,
+      "bought_rate": 0.75,
+      "from_reserve": 0.791,
+      "early_buys": 288,
+      "regression": [
+       0.125,
+       0.052
+      ]
+     },
+     {
+      "id": 57,
+      "card": "L2 white 3pt cost 6white",
+      "shown": 467,
+      "bought_rate": 0.749,
+      "from_reserve": 0.82,
+      "early_buys": 279,
+      "regression": [
+       0.171,
+       0.051
+      ]
+     },
+     {
+      "id": 63,
+      "card": "L2 green 3pt cost 6green",
+      "shown": 466,
+      "bought_rate": 0.745,
+      "from_reserve": 0.833,
+      "early_buys": 274,
+      "regression": [
+       0.173,
+       0.052
+      ]
+     },
+     {
+      "id": 49,
+      "card": "L2 blue 2pt cost 2white+1red+4black",
+      "shown": 476,
+      "bought_rate": 0.725,
+      "from_reserve": 0.672,
+      "early_buys": 234,
+      "regression": [
+       0.108,
+       0.055
+      ]
+     },
+     {
+      "id": 29,
+      "card": "L1 green 0pt cost 2blue+2red",
+      "shown": 348,
+      "bought_rate": 0.724,
+      "from_reserve": 0.004,
+      "early_buys": 157,
+      "regression": [
+       0.128,
+       0.067
+      ]
+     },
+     {
+      "id": 37,
+      "card": "L1 red 0pt cost 2white+2red",
+      "shown": 365,
+      "bought_rate": 0.723,
+      "from_reserve": 0.023,
+      "early_buys": 164,
+      "regression": [
+       0.014,
+       0.065
+      ]
+     },
+     {
+      "id": 64,
+      "card": "L2 red 1pt cost 2white+2red+3black",
+      "shown": 487,
+      "bought_rate": 0.713,
+      "from_reserve": 0.184,
+      "early_buys": 253,
+      "regression": [
+       0.062,
+       0.054
+      ]
+     },
+     {
+      "id": 61,
+      "card": "L2 green 2pt cost 5blue+3green",
+      "shown": 469,
+      "bought_rate": 0.695,
+      "from_reserve": 0.571,
+      "early_buys": 248,
+      "regression": [
+       0.106,
+       0.054
+      ]
+     },
+     {
+      "id": 13,
+      "card": "L1 blue 0pt cost 2green+2black",
+      "shown": 362,
+      "bought_rate": 0.693,
+      "from_reserve": 0.008,
+      "early_buys": 137,
+      "regression": [
+       0.014,
+       0.07
+      ]
+     },
+     {
+      "id": 14,
+      "card": "L1 blue 0pt cost 3black",
+      "shown": 343,
+      "bought_rate": 0.671,
+      "from_reserve": 0.004,
+      "early_buys": 144,
+      "regression": [
+       0.018,
+       0.069
+      ]
+     },
+     {
+      "id": 35,
+      "card": "L1 red 0pt cost 1white+1red+3black",
+      "shown": 367,
+      "bought_rate": 0.67,
+      "from_reserve": 0.028,
+      "early_buys": 116,
+      "regression": [
+       0.046,
+       0.077
+      ]
+     },
+     {
+      "id": 46,
+      "card": "L2 blue 1pt cost 2blue+2green+3red",
+      "shown": 460,
+      "bought_rate": 0.667,
+      "from_reserve": 0.078,
+      "early_buys": 221,
+      "regression": [
+       0.015,
+       0.057
+      ]
+     },
+     {
+      "id": 3,
+      "card": "L1 black 0pt cost 1green+3red+1black",
+      "shown": 362,
+      "bought_rate": 0.666,
+      "from_reserve": 0.012,
+      "early_buys": 128,
+      "regression": [
+       0.009,
+       0.073
+      ]
+     },
+     {
+      "id": 34,
+      "card": "L1 red 0pt cost 2white+1green+2black",
+      "shown": 366,
+      "bought_rate": 0.642,
+      "from_reserve": 0.013,
+      "early_buys": 116,
+      "regression": [
+       0.077,
+       0.076
+      ]
+     },
+     {
+      "id": 87,
+      "card": "L3 red 4pt cost 7green",
+      "shown": 866,
+      "bought_rate": 0.641,
+      "from_reserve": 0.932,
+      "early_buys": 439,
+      "regression": [
+       0.204,
+       0.046
+      ]
+     },
+     {
+      "id": 83,
+      "card": "L3 green 4pt cost 7blue",
+      "shown": 882,
+      "bought_rate": 0.637,
+      "from_reserve": 0.913,
+      "early_buys": 455,
+      "regression": [
+       0.237,
+       0.044
+      ]
+     },
+     {
+      "id": 11,
+      "card": "L1 blue 0pt cost 1blue+3green+1red",
+      "shown": 368,
+      "bought_rate": 0.633,
+      "from_reserve": 0.0,
+      "early_buys": 103,
+      "regression": [
+       -0.052,
+       0.079
+      ]
+     },
+     {
+      "id": 27,
+      "card": "L1 green 0pt cost 1white+3blue+1green",
+      "shown": 368,
+      "bought_rate": 0.633,
+      "from_reserve": 0.0,
+      "early_buys": 92,
+      "regression": [
+       0.076,
+       0.083
+      ]
+     },
+     {
+      "id": 85,
+      "card": "L3 green 5pt cost 7blue+3green",
+      "shown": 869,
+      "bought_rate": 0.621,
+      "from_reserve": 0.948,
+      "early_buys": 426,
+      "regression": [
+       0.29,
+       0.046
+      ]
+     },
+     {
+      "id": 6,
+      "card": "L1 black 0pt cost 3green",
+      "shown": 386,
+      "bought_rate": 0.609,
+      "from_reserve": 0.03,
+      "early_buys": 140,
+      "regression": [
+       0.06,
+       0.07
+      ]
+     },
+     {
+      "id": 79,
+      "card": "L3 white 4pt cost 7black",
+      "shown": 852,
+      "bought_rate": 0.602,
+      "from_reserve": 0.93,
+      "early_buys": 398,
+      "regression": [
+       0.202,
+       0.047
+      ]
+     },
+     {
+      "id": 18,
+      "card": "L1 white 0pt cost 2blue+2green+1black",
+      "shown": 362,
+      "bought_rate": 0.599,
+      "from_reserve": 0.009,
+      "early_buys": 82,
+      "regression": [
+       -0.04,
+       0.088
+      ]
+     },
+     {
+      "id": 10,
+      "card": "L1 blue 0pt cost 1white+2green+2red",
+      "shown": 392,
+      "bought_rate": 0.594,
+      "from_reserve": 0.0,
+      "early_buys": 124,
+      "regression": [
+       0.08,
+       0.073
+      ]
+     },
+     {
+      "id": 9,
+      "card": "L1 blue 0pt cost 1white+1green+2red+1black",
+      "shown": 363,
+      "bought_rate": 0.592,
+      "from_reserve": 0.0,
+      "early_buys": 98,
+      "regression": [
+       0.01,
+       0.081
+      ]
+     },
+     {
+      "id": 71,
+      "card": "L3 black 4pt cost 7red",
+      "shown": 848,
+      "bought_rate": 0.587,
+      "from_reserve": 0.92,
+      "early_buys": 374,
+      "regression": [
+       0.255,
+       0.048
+      ]
+     },
+     {
+      "id": 19,
+      "card": "L1 white 0pt cost 3white+1blue+1black",
+      "shown": 390,
+      "bought_rate": 0.585,
+      "from_reserve": 0.004,
+      "early_buys": 100,
+      "regression": [
+       0.071,
+       0.081
+      ]
+     },
+     {
+      "id": 5,
+      "card": "L1 black 0pt cost 2white+2green",
+      "shown": 382,
+      "bought_rate": 0.584,
+      "from_reserve": 0.027,
+      "early_buys": 128,
+      "regression": [
+       0.033,
+       0.072
+      ]
+     },
+     {
+      "id": 17,
+      "card": "L1 white 0pt cost 1blue+2green+1red+1black",
+      "shown": 360,
+      "bought_rate": 0.583,
+      "from_reserve": 0.005,
+      "early_buys": 82,
+      "regression": [
+       0.001,
+       0.089
+      ]
+     },
+     {
+      "id": 25,
+      "card": "L1 green 0pt cost 1white+1blue+1red+2black",
+      "shown": 359,
+      "bought_rate": 0.571,
+      "from_reserve": 0.0,
+      "early_buys": 81,
+      "regression": [
+       0.007,
+       0.089
+      ]
+     },
+     {
+      "id": 33,
+      "card": "L1 red 0pt cost 2white+1blue+1green+1black",
+      "shown": 345,
+      "bought_rate": 0.571,
+      "from_reserve": 0.0,
+      "early_buys": 88,
+      "regression": [
+       0.135,
+       0.086
+      ]
+     },
+     {
+      "id": 59,
+      "card": "L2 green 1pt cost 2white+3blue+2black",
+      "shown": 487,
+      "bought_rate": 0.571,
+      "from_reserve": 0.065,
+      "early_buys": 158,
+      "regression": [
+       0.073,
+       0.066
+      ]
+     },
+     {
+      "id": 67,
+      "card": "L2 red 2pt cost 3white+5black",
+      "shown": 509,
+      "bought_rate": 0.566,
+      "from_reserve": 0.448,
+      "early_buys": 149,
+      "regression": [
+       0.039,
+       0.068
+      ]
+     },
+     {
+      "id": 73,
+      "card": "L3 black 5pt cost 7red+3black",
+      "shown": 882,
+      "bought_rate": 0.561,
+      "from_reserve": 0.933,
+      "early_buys": 387,
+      "regression": [
+       0.188,
+       0.049
+      ]
+     },
+     {
+      "id": 55,
+      "card": "L2 white 2pt cost 5red+3black",
+      "shown": 469,
+      "bought_rate": 0.554,
+      "from_reserve": 0.588,
+      "early_buys": 147,
+      "regression": [
+       0.042,
+       0.068
+      ]
+     },
+     {
+      "id": 75,
+      "card": "L3 blue 4pt cost 7white",
+      "shown": 850,
+      "bought_rate": 0.546,
+      "from_reserve": 0.907,
+      "early_buys": 361,
+      "regression": [
+       0.23,
+       0.049
+      ]
+     },
+     {
+      "id": 89,
+      "card": "L3 red 5pt cost 7green+3red",
+      "shown": 866,
+      "bought_rate": 0.545,
+      "from_reserve": 0.966,
+      "early_buys": 337,
+      "regression": [
+       0.214,
+       0.05
+      ]
+     },
+     {
+      "id": 48,
+      "card": "L2 blue 2pt cost 5white+3blue",
+      "shown": 461,
+      "bought_rate": 0.544,
+      "from_reserve": 0.474,
+      "early_buys": 172,
+      "regression": [
+       0.064,
+       0.064
+      ]
+     },
+     {
+      "id": 77,
+      "card": "L3 blue 5pt cost 7white+3blue",
+      "shown": 861,
+      "bought_rate": 0.538,
+      "from_reserve": 0.948,
+      "early_buys": 336,
+      "regression": [
+       0.244,
+       0.05
+      ]
+     },
+     {
+      "id": 81,
+      "card": "L3 white 5pt cost 3white+7black",
+      "shown": 842,
+      "bought_rate": 0.536,
+      "from_reserve": 0.958,
+      "early_buys": 312,
+      "regression": [
+       0.206,
+       0.051
+      ]
+     },
+     {
+      "id": 1,
+      "card": "L1 black 0pt cost 1white+2blue+1green+1red",
+      "shown": 380,
+      "bought_rate": 0.529,
+      "from_reserve": 0.005,
+      "early_buys": 67,
+      "regression": [
+       0.093,
+       0.096
+      ]
+     },
+     {
+      "id": 26,
+      "card": "L1 green 0pt cost 1blue+2red+2black",
+      "shown": 396,
+      "bought_rate": 0.49,
+      "from_reserve": 0.0,
+      "early_buys": 65,
+      "regression": [
+       0.023,
+       0.098
+      ]
+     },
+     {
+      "id": 52,
+      "card": "L2 white 1pt cost 3green+2red+2black",
+      "shown": 480,
+      "bought_rate": 0.479,
+      "from_reserve": 0.161,
+      "early_buys": 113,
+      "regression": [
+       0.046,
+       0.076
+      ]
+     },
+     {
+      "id": 2,
+      "card": "L1 black 0pt cost 2white+2blue+1red",
+      "shown": 373,
+      "bought_rate": 0.477,
+      "from_reserve": 0.022,
+      "early_buys": 48,
+      "regression": [
+       0.115,
+       0.111
+      ]
+     },
+     {
+      "id": 43,
+      "card": "L2 black 2pt cost 5green+3red",
+      "shown": 470,
+      "bought_rate": 0.472,
+      "from_reserve": 0.464,
+      "early_buys": 101,
+      "regression": [
+       0.052,
+       0.08
+      ]
+     },
+     {
+      "id": 40,
+      "card": "L2 black 1pt cost 3white+2blue+2green",
+      "shown": 497,
+      "bought_rate": 0.467,
+      "from_reserve": 0.06,
+      "early_buys": 109,
+      "regression": [
+       0.033,
+       0.079
+      ]
+     },
+     {
+      "id": 88,
+      "card": "L3 red 4pt cost 3blue+6green+3red",
+      "shown": 862,
+      "bought_rate": 0.463,
+      "from_reserve": 0.895,
+      "early_buys": 221,
+      "regression": [
+       0.108,
+       0.059
+      ]
+     },
+     {
+      "id": 80,
+      "card": "L3 white 4pt cost 3white+3red+6black",
+      "shown": 847,
+      "bought_rate": 0.414,
+      "from_reserve": 0.792,
+      "early_buys": 190,
+      "regression": [
+       0.1,
+       0.062
+      ]
+     },
+     {
+      "id": 84,
+      "card": "L3 green 4pt cost 3white+6blue+3green",
+      "shown": 886,
+      "bought_rate": 0.41,
+      "from_reserve": 0.84,
+      "early_buys": 209,
+      "regression": [
+       0.17,
+       0.06
+      ]
+     },
+     {
+      "id": 76,
+      "card": "L3 blue 4pt cost 6white+3blue+3black",
+      "shown": 882,
+      "bought_rate": 0.346,
+      "from_reserve": 0.721,
+      "early_buys": 147,
+      "regression": [
+       0.192,
+       0.07
+      ]
+     },
+     {
+      "id": 72,
+      "card": "L3 black 4pt cost 3green+6red+3black",
+      "shown": 858,
+      "bought_rate": 0.341,
+      "from_reserve": 0.829,
+      "early_buys": 154,
+      "regression": [
+       0.137,
+       0.069
+      ]
+     },
+     {
+      "id": 47,
+      "card": "L2 blue 1pt cost 2blue+3green+3black",
+      "shown": 482,
+      "bought_rate": 0.247,
+      "from_reserve": 0.059,
+      "early_buys": 43,
+      "regression": [
+       0.052,
+       0.118
+      ]
+     },
+     {
+      "id": 41,
+      "card": "L2 black 1pt cost 3white+3green+2black",
+      "shown": 475,
+      "bought_rate": 0.211,
+      "from_reserve": 0.04,
+      "early_buys": 47,
+      "regression": [
+       0.049,
+       0.113
+      ]
+     },
+     {
+      "id": 53,
+      "card": "L2 white 1pt cost 2white+3blue+3red",
+      "shown": 525,
+      "bought_rate": 0.21,
+      "from_reserve": 0.064,
+      "early_buys": 32,
+      "regression": [
+       0.036,
+       0.133
+      ]
+     },
+     {
+      "id": 58,
+      "card": "L2 green 1pt cost 3white+2green+3red",
+      "shown": 515,
+      "bought_rate": 0.181,
+      "from_reserve": 0.065,
+      "early_buys": 26,
+      "regression": [
+       0.26,
+       0.146
+      ]
+     },
+     {
+      "id": 65,
+      "card": "L2 red 1pt cost 3blue+2red+3black",
+      "shown": 499,
+      "bought_rate": 0.178,
+      "from_reserve": 0.045,
+      "early_buys": 20,
+      "regression": [
+       0.027,
+       0.16
+      ]
+     },
+     {
+      "id": 82,
+      "card": "L3 green 3pt cost 5white+3blue+3red+3black",
+      "shown": 882,
+      "bought_rate": 0.056,
+      "from_reserve": 0.265,
+      "early_buys": 0,
+      "regression": [
+       0.0,
+       0.352
+      ]
+     },
+     {
+      "id": 74,
+      "card": "L3 blue 3pt cost 3white+3green+3red+5black",
+      "shown": 895,
+      "bought_rate": 0.055,
+      "from_reserve": 0.327,
+      "early_buys": 0,
+      "regression": [
+       0.0,
+       0.352
+      ]
+     },
+     {
+      "id": 78,
+      "card": "L3 white 3pt cost 3blue+3green+5red+3black",
+      "shown": 901,
+      "bought_rate": 0.053,
+      "from_reserve": 0.146,
+      "early_buys": 0,
+      "regression": [
+       0.0,
+       0.352
+      ]
+     },
+     {
+      "id": 86,
+      "card": "L3 red 3pt cost 3white+5blue+3green+3black",
+      "shown": 896,
+      "bought_rate": 0.052,
+      "from_reserve": 0.085,
+      "early_buys": 2,
+      "regression": [
+       -0.042,
+       0.3
+      ]
+     },
+     {
+      "id": 70,
+      "card": "L3 black 3pt cost 3white+3blue+5green+3red",
+      "shown": 890,
+      "bought_rate": 0.039,
+      "from_reserve": 0.257,
+      "early_buys": 0,
+      "regression": [
+       0.0,
+       0.352
+      ]
+     }
+    ],
+    "bonus_colours_winner": {
+     "white": [
+      1.31,
+      0.075
+     ],
+     "blue": [
+      1.27,
+      0.079
+     ],
+     "green": [
+      1.476,
+      0.084
+     ],
+     "red": [
+      1.426,
+      0.071
+     ],
+     "black": [
+      1.291,
+      0.076
+     ]
+    },
+    "bonus_colours_loser": {
+     "white": [
+      1.297,
+      0.042
+     ],
+     "blue": [
+      1.28,
+      0.045
+     ],
+     "green": [
+      1.308,
+      0.043
+     ],
+     "red": [
+      1.324,
+      0.041
+     ],
+     "black": [
+      1.237,
+      0.041
+     ]
+    },
+    "clusters": [
+     {
+      "share": 0.055,
+      "win": [
+       0.269,
+       0.058
+      ],
+      "total_cards": 14.0,
+      "game_rounds": 24.633,
+      "L1 cards": 10.199,
+      "L2 points": 4.244,
+      "L3 points": 3.072,
+      "noble points": 4.656,
+      "reserves": 1.855,
+      "cards by round 10": 3.502
+     },
+     {
+      "share": 0.331,
+      "win": [
+       0.271,
+       0.024
+      ],
+      "total_cards": 6.057,
+      "game_rounds": 24.291,
+      "L1 cards": 1.475,
+      "L2 points": 7.072,
+      "L3 points": 5.406,
+      "noble points": 0.039,
+      "reserves": 5.528,
+      "cards by round 10": 1.789
+     },
+     {
+      "share": 0.17,
+      "win": [
+       0.098,
+       0.022
+      ],
+      "total_cards": 8.599,
+      "game_rounds": 23.979,
+      "L1 cards": 5.157,
+      "L2 points": 3.838,
+      "L3 points": 5.543,
+      "noble points": 0.141,
+      "reserves": 3.786,
+      "cards by round 10": 2.811
+     },
+     {
+      "share": 0.444,
+      "win": [
+       0.29,
+       0.021
+      ],
+      "total_cards": 5.153,
+      "game_rounds": 23.843,
+      "L1 cards": 1.53,
+      "L2 points": 2.493,
+      "L3 points": 10.36,
+      "noble points": 0.005,
+      "reserves": 5.271,
+      "cards by round 10": 1.656
+     }
+    ]
+   },
+   "network_self_play": {
+    "players": 4,
+    "games": 20000,
+    "baseline": 0.25,
+    "win_by_seat": [
+     [
+      0.266,
+      0.006
+     ],
+     [
+      0.3,
+      0.006
+     ],
+     [
+      0.224,
+      0.006
+     ],
+     [
+      0.21,
+      0.006
+     ]
+    ],
+    "rounds": {
+     "mean": [
+      23.933,
+      0.028
+     ],
+     "p10": 22,
+     "p50": 24,
+     "p90": 26
+    },
+    "features": {
+     "points": {
+      "winner": [
+       15.631,
+       0.012
+      ],
+      "loser": [
+       11.033,
+       0.022
+      ]
+     },
+     "cards": {
+      "winner": [
+       6.785,
+       0.038
+      ],
+      "loser": [
+       6.394,
+       0.023
+      ]
+     },
+     "nobles": {
+      "winner": [
+       0.175,
+       0.009
+      ],
+      "loser": [
+       0.08,
+       0.003
+      ]
+     },
+     "cards_L1": {
+      "winner": [
+       2.156,
+       0.038
+      ],
+      "loser": [
+       2.809,
+       0.023
+      ]
+     },
+     "points_L1": {
+      "winner": [
+       0.326,
+       0.008
+      ],
+      "loser": [
+       0.405,
+       0.005
+      ]
+     },
+     "cards_L2": {
+      "winner": [
+       2.322,
+       0.019
+      ],
+      "loser": [
+       2.162,
+       0.011
+      ]
+     },
+     "points_L2": {
+      "winner": [
+       4.785,
+       0.038
+      ],
+      "loser": [
+       4.238,
+       0.021
+      ]
+     },
+     "cards_L3": {
+      "winner": [
+       2.308,
+       0.011
+      ],
+      "loser": [
+       1.423,
+       0.006
+      ]
+     },
+     "points_L3": {
+      "winner": [
+       9.995,
+       0.047
+      ],
+      "loser": [
+       6.15,
+       0.028
+      ]
+     },
+     "reserves": {
+      "winner": [
+       5.067,
+       0.018
+      ],
+      "loser": [
+       4.762,
+       0.011
+      ]
+     },
+     "blind_reserves": {
+      "winner": [
+       1.002,
+       0.015
+      ],
+      "loser": [
+       1.479,
+       0.009
+      ]
+     },
+     "reserves_L1": {
+      "winner": [
+       0.14,
+       0.005
+      ],
+      "loser": [
+       0.117,
+       0.003
+      ]
+     },
+     "reserves_L2": {
+      "winner": [
+       1.839,
+       0.016
+      ],
+      "loser": [
+       1.502,
+       0.009
+      ]
+     },
+     "reserves_L3": {
+      "winner": [
+       3.087,
+       0.017
+      ],
+      "loser": [
+       3.143,
+       0.01
+      ]
+     },
+     "first_reserve_round": {
+      "winner": [
+       1.598,
+       0.03
+      ],
+      "loser": [
+       1.805,
+       0.02
+      ]
+     },
+     "gold_taken": {
+      "winner": [
+       4.892,
+       0.019
+      ],
+      "loser": [
+       4.56,
+       0.011
+      ]
+     },
+     "gold_spent": {
+      "winner": [
+       4.762,
+       0.019
+      ],
+      "loser": [
+       3.869,
+       0.011
+      ]
+     },
+     "take3": {
+      "winner": [
+       9.167,
+       0.026
+      ],
+      "loser": [
+       9.906,
+       0.015
+      ]
+     },
+     "double": {
+      "winner": [
+       2.223,
+       0.023
+      ],
+      "loser": [
+       1.819,
+       0.012
+      ]
+     },
+     "tokens_returned": {
+      "winner": [
+       5.016,
+       0.057
+      ],
+      "loser": [
+       7.629,
+       0.055
+      ]
+     },
+     "denying_reserves": {
+      "winner": [
+       0.509,
+       0.01
+      ],
+      "loser": [
+       0.436,
+       0.005
+      ]
+     },
+     "avg_tokens_held": {
+      "winner": [
+       6.311,
+       0.008
+      ],
+      "loser": [
+       6.749,
+       0.006
+      ]
+     },
+     "unbought_reserves": {
+      "winner": [
+       1.54,
+       0.012
+      ],
+      "loser": [
+       2.306,
+       0.007
+      ]
+     },
+     "cards_after_round10": {
+      "winner": [
+       1.977,
+       0.011
+      ],
+      "loser": [
+       2.007,
+       0.007
+      ]
+     },
+     "points_after_round10": {
+      "winner": [
+       2.919,
+       0.023
+      ],
+      "loser": [
+       2.49,
+       0.013
+      ]
+     },
+     "cards_after_round15": {
+      "winner": [
+       3.44,
+       0.018
+      ],
+      "loser": [
+       3.46,
+       0.012
+      ]
+     },
+     "points_after_round15": {
+      "winner": [
+       6.155,
+       0.032
+      ],
+      "loser": [
+       4.954,
+       0.018
+      ]
+     },
+     "colours_owned_evenness": {
+      "winner": [
+       0.178,
+       0.008
+      ],
+      "loser": [
+       0.208,
+       0.004
+      ]
+     }
+    },
+    "winner_point_share": {
+     "L1": 0.021,
+     "L2": 0.306,
+     "L3": 0.639,
+     "nobles": 0.034
+    },
+    "winner_nobles_dist": {
+     "0": 0.907,
+     "1": 0.04,
+     "2": 0.028,
+     "3": 0.021
+    },
+    "win_by_nobles": {
+     "0": {
+      "n": 74638,
+      "win": [
+       0.243,
+       0.003
+      ]
+     },
+     "1": {
+      "n": 3248,
+      "win": [
+       0.243,
+       0.015
+      ]
+     },
+     "2": {
+      "n": 1454,
+      "win": [
+       0.382,
+       0.025
+      ]
+     },
+     "3": {
+      "n": 581,
+      "win": [
+       0.718,
+       0.037
+      ]
+     }
+    },
+    "opening": {
+     "take 3": {
+      "share": 0.15,
+      "win": [
+       0.215,
+       0.007
+      ]
+     },
+     "reserve L2": {
+      "share": 0.287,
+      "win": [
+       0.257,
+       0.006
+      ]
+     },
+     "reserve L3": {
+      "share": 0.563,
+      "win": [
+       0.256,
+       0.004
+      ]
+     }
+    },
+    "reserve_count_win": {
+     "0": {
+      "share": 0.009,
+      "win": [
+       0.28,
+       0.033
+      ]
+     },
+     "1": {
+      "share": 0.025,
+      "win": [
+       0.205,
+       0.018
+      ]
+     },
+     "2": {
+      "share": 0.027,
+      "win": [
+       0.18,
+       0.016
+      ]
+     },
+     "3": {
+      "share": 0.068,
+      "win": [
+       0.142,
+       0.009
+      ]
+     },
+     "4": {
+      "share": 0.196,
+      "win": [
+       0.2,
+       0.006
+      ]
+     },
+     "5": {
+      "share": 0.349,
+      "win": [
+       0.252,
+       0.005
+      ]
+     },
+     "6": {
+      "share": 0.327,
+      "win": [
+       0.309,
+       0.006
+      ]
+     }
+    },
+    "reserve_round_hist": [
+     110103,
+     84010,
+     78705,
+     68273,
+     43345,
+     2865,
+     56
+    ],
+    "cards": [
+     {
+      "id": 20,
+      "card": "L1 white 0pt cost 2red+1black",
+      "shown": 7309,
+      "bought_rate": 0.875,
+      "from_reserve": 0.03,
+      "early_buys": 4077,
+      "regression": [
+       0.052,
+       0.013
+      ]
+     },
+     {
+      "id": 28,
+      "card": "L1 green 0pt cost 2white+1blue",
+      "shown": 7285,
+      "bought_rate": 0.858,
+      "from_reserve": 0.015,
+      "early_buys": 4101,
+      "regression": [
+       0.029,
+       0.013
+      ]
+     },
+     {
+      "id": 15,
+      "card": "L1 blue 1pt cost 4red",
+      "shown": 7342,
+      "bought_rate": 0.856,
+      "from_reserve": 0.05,
+      "early_buys": 3258,
+      "regression": [
+       0.071,
+       0.015
+      ]
+     },
+     {
+      "id": 4,
+      "card": "L1 black 0pt cost 2green+1red",
+      "shown": 7248,
+      "bought_rate": 0.855,
+      "from_reserve": 0.056,
+      "early_buys": 3984,
+      "regression": [
+       0.054,
+       0.013
+      ]
+     },
+     {
+      "id": 39,
+      "card": "L1 red 1pt cost 4white",
+      "shown": 7329,
+      "bought_rate": 0.853,
+      "from_reserve": 0.337,
+      "early_buys": 3390,
+      "regression": [
+       0.082,
+       0.014
+      ]
+     },
+     {
+      "id": 12,
+      "card": "L1 blue 0pt cost 1white+2black",
+      "shown": 7337,
+      "bought_rate": 0.852,
+      "from_reserve": 0.006,
+      "early_buys": 4158,
+      "regression": [
+       0.044,
+       0.013
+      ]
+     },
+     {
+      "id": 23,
+      "card": "L1 white 1pt cost 4green",
+      "shown": 7340,
+      "bought_rate": 0.849,
+      "from_reserve": 0.052,
+      "early_buys": 2840,
+      "regression": [
+       0.081,
+       0.016
+      ]
+     },
+     {
+      "id": 62,
+      "card": "L2 green 2pt cost 5green",
+      "shown": 9560,
+      "bought_rate": 0.849,
+      "from_reserve": 0.705,
+      "early_buys": 6591,
+      "regression": [
+       0.146,
+       0.011
+      ]
+     },
+     {
+      "id": 50,
+      "card": "L2 blue 2pt cost 5blue",
+      "shown": 9559,
+      "bought_rate": 0.847,
+      "from_reserve": 0.652,
+      "early_buys": 6749,
+      "regression": [
+       0.12,
+       0.011
+      ]
+     },
+     {
+      "id": 36,
+      "card": "L1 red 0pt cost 2blue+1green",
+      "shown": 7257,
+      "bought_rate": 0.842,
+      "from_reserve": 0.071,
+      "early_buys": 3686,
+      "regression": [
+       0.044,
+       0.014
+      ]
+     },
+     {
+      "id": 7,
+      "card": "L1 black 1pt cost 4blue",
+      "shown": 7347,
+      "bought_rate": 0.833,
+      "from_reserve": 0.097,
+      "early_buys": 2749,
+      "regression": [
+       0.085,
+       0.016
+      ]
+     },
+     {
+      "id": 8,
+      "card": "L1 blue 0pt cost 1white+1green+1red+1black",
+      "shown": 7243,
+      "bought_rate": 0.828,
+      "from_reserve": 0.003,
+      "early_buys": 3714,
+      "regression": [
+       0.05,
+       0.014
+      ]
+     },
+     {
+      "id": 16,
+      "card": "L1 white 0pt cost 1blue+1green+1red+1black",
+      "shown": 7317,
+      "bought_rate": 0.816,
+      "from_reserve": 0.006,
+      "early_buys": 3431,
+      "regression": [
+       0.059,
+       0.014
+      ]
+     },
+     {
+      "id": 68,
+      "card": "L2 red 2pt cost 5black",
+      "shown": 9440,
+      "bought_rate": 0.816,
+      "from_reserve": 0.676,
+      "early_buys": 6238,
+      "regression": [
+       0.131,
+       0.011
+      ]
+     },
+     {
+      "id": 0,
+      "card": "L1 black 0pt cost 1white+1blue+1green+1red",
+      "shown": 7410,
+      "bought_rate": 0.815,
+      "from_reserve": 0.086,
+      "early_buys": 3626,
+      "regression": [
+       0.051,
+       0.014
+      ]
+     },
+     {
+      "id": 22,
+      "card": "L1 white 0pt cost 3blue",
+      "shown": 7244,
+      "bought_rate": 0.809,
+      "from_reserve": 0.003,
+      "early_buys": 3667,
+      "regression": [
+       0.06,
+       0.014
+      ]
+     },
+     {
+      "id": 24,
+      "card": "L1 green 0pt cost 1white+1blue+1red+1black",
+      "shown": 7333,
+      "bought_rate": 0.809,
+      "from_reserve": 0.006,
+      "early_buys": 3447,
+      "regression": [
+       0.063,
+       0.014
+      ]
+     },
+     {
+      "id": 31,
+      "card": "L1 green 1pt cost 4black",
+      "shown": 7288,
+      "bought_rate": 0.809,
+      "from_reserve": 0.019,
+      "early_buys": 2859,
+      "regression": [
+       0.064,
+       0.016
+      ]
+     },
+     {
+      "id": 32,
+      "card": "L1 red 0pt cost 1white+1blue+1green+1black",
+      "shown": 7262,
+      "bought_rate": 0.802,
+      "from_reserve": 0.052,
+      "early_buys": 3403,
+      "regression": [
+       0.067,
+       0.014
+      ]
+     },
+     {
+      "id": 30,
+      "card": "L1 green 0pt cost 3red",
+      "shown": 7314,
+      "bought_rate": 0.8,
+      "from_reserve": 0.004,
+      "early_buys": 3736,
+      "regression": [
+       0.043,
+       0.014
+      ]
+     },
+     {
+      "id": 44,
+      "card": "L2 black 2pt cost 5white",
+      "shown": 9488,
+      "bought_rate": 0.794,
+      "from_reserve": 0.722,
+      "early_buys": 5962,
+      "regression": [
+       0.135,
+       0.011
+      ]
+     },
+     {
+      "id": 51,
+      "card": "L2 blue 3pt cost 6blue",
+      "shown": 9422,
+      "bought_rate": 0.789,
+      "from_reserve": 0.787,
+      "early_buys": 6075,
+      "regression": [
+       0.179,
+       0.011
+      ]
+     },
+     {
+      "id": 29,
+      "card": "L1 green 0pt cost 2blue+2red",
+      "shown": 7330,
+      "bought_rate": 0.788,
+      "from_reserve": 0.002,
+      "early_buys": 3541,
+      "regression": [
+       0.046,
+       0.014
+      ]
+     },
+     {
+      "id": 60,
+      "card": "L2 green 2pt cost 4white+2blue+1black",
+      "shown": 9410,
+      "bought_rate": 0.788,
+      "from_reserve": 0.524,
+      "early_buys": 5405,
+      "regression": [
+       0.086,
+       0.012
+      ]
+     },
+     {
+      "id": 63,
+      "card": "L2 green 3pt cost 6green",
+      "shown": 9448,
+      "bought_rate": 0.787,
+      "from_reserve": 0.798,
+      "early_buys": 5957,
+      "regression": [
+       0.189,
+       0.011
+      ]
+     },
+     {
+      "id": 56,
+      "card": "L2 white 2pt cost 5red",
+      "shown": 9403,
+      "bought_rate": 0.78,
+      "from_reserve": 0.683,
+      "early_buys": 5737,
+      "regression": [
+       0.092,
+       0.012
+      ]
+     },
+     {
+      "id": 66,
+      "card": "L2 red 2pt cost 1white+4blue+2green",
+      "shown": 9434,
+      "bought_rate": 0.777,
+      "from_reserve": 0.683,
+      "early_buys": 5262,
+      "regression": [
+       0.085,
+       0.012
+      ]
+     },
+     {
+      "id": 54,
+      "card": "L2 white 2pt cost 1green+4red+2black",
+      "shown": 9440,
+      "bought_rate": 0.769,
+      "from_reserve": 0.625,
+      "early_buys": 5466,
+      "regression": [
+       0.088,
+       0.012
+      ]
+     },
+     {
+      "id": 45,
+      "card": "L2 black 3pt cost 6black",
+      "shown": 9377,
+      "bought_rate": 0.761,
+      "from_reserve": 0.794,
+      "early_buys": 5764,
+      "regression": [
+       0.19,
+       0.012
+      ]
+     },
+     {
+      "id": 64,
+      "card": "L2 red 1pt cost 2white+2red+3black",
+      "shown": 9616,
+      "bought_rate": 0.747,
+      "from_reserve": 0.173,
+      "early_buys": 5355,
+      "regression": [
+       0.041,
+       0.012
+      ]
+     },
+     {
+      "id": 42,
+      "card": "L2 black 2pt cost 1blue+4green+2red",
+      "shown": 9452,
+      "bought_rate": 0.745,
+      "from_reserve": 0.65,
+      "early_buys": 4781,
+      "regression": [
+       0.082,
+       0.012
+      ]
+     },
+     {
+      "id": 37,
+      "card": "L1 red 0pt cost 2white+2red",
+      "shown": 7316,
+      "bought_rate": 0.743,
+      "from_reserve": 0.026,
+      "early_buys": 3220,
+      "regression": [
+       0.047,
+       0.015
+      ]
+     },
+     {
+      "id": 38,
+      "card": "L1 red 0pt cost 3white",
+      "shown": 7248,
+      "bought_rate": 0.742,
+      "from_reserve": 0.077,
+      "early_buys": 3526,
+      "regression": [
+       0.058,
+       0.014
+      ]
+     },
+     {
+      "id": 69,
+      "card": "L2 red 3pt cost 6red",
+      "shown": 9515,
+      "bought_rate": 0.737,
+      "from_reserve": 0.799,
+      "early_buys": 5646,
+      "regression": [
+       0.171,
+       0.012
+      ]
+     },
+     {
+      "id": 21,
+      "card": "L1 white 0pt cost 2blue+2black",
+      "shown": 7405,
+      "bought_rate": 0.735,
+      "from_reserve": 0.002,
+      "early_buys": 3179,
+      "regression": [
+       0.052,
+       0.015
+      ]
+     },
+     {
+      "id": 49,
+      "card": "L2 blue 2pt cost 2white+1red+4black",
+      "shown": 9454,
+      "bought_rate": 0.732,
+      "from_reserve": 0.633,
+      "early_buys": 4986,
+      "regression": [
+       0.079,
+       0.012
+      ]
+     },
+     {
+      "id": 57,
+      "card": "L2 white 3pt cost 6white",
+      "shown": 9518,
+      "bought_rate": 0.729,
+      "from_reserve": 0.818,
+      "early_buys": 5554,
+      "regression": [
+       0.177,
+       0.012
+      ]
+     },
+     {
+      "id": 14,
+      "card": "L1 blue 0pt cost 3black",
+      "shown": 7323,
+      "bought_rate": 0.709,
+      "from_reserve": 0.004,
+      "early_buys": 3425,
+      "regression": [
+       0.045,
+       0.014
+      ]
+     },
+     {
+      "id": 61,
+      "card": "L2 green 2pt cost 5blue+3green",
+      "shown": 9597,
+      "bought_rate": 0.703,
+      "from_reserve": 0.564,
+      "early_buys": 5019,
+      "regression": [
+       0.091,
+       0.012
+      ]
+     },
+     {
+      "id": 46,
+      "card": "L2 blue 1pt cost 2blue+2green+3red",
+      "shown": 9805,
+      "bought_rate": 0.675,
+      "from_reserve": 0.076,
+      "early_buys": 4916,
+      "regression": [
+       0.04,
+       0.012
+      ]
+     },
+     {
+      "id": 3,
+      "card": "L1 black 0pt cost 1green+3red+1black",
+      "shown": 7558,
+      "bought_rate": 0.673,
+      "from_reserve": 0.01,
+      "early_buys": 2597,
+      "regression": [
+       0.034,
+       0.016
+      ]
+     },
+     {
+      "id": 6,
+      "card": "L1 black 0pt cost 3green",
+      "shown": 7353,
+      "bought_rate": 0.668,
+      "from_reserve": 0.01,
+      "early_buys": 2974,
+      "regression": [
+       0.071,
+       0.015
+      ]
+     },
+     {
+      "id": 35,
+      "card": "L1 red 0pt cost 1white+1red+3black",
+      "shown": 7497,
+      "bought_rate": 0.654,
+      "from_reserve": 0.011,
+      "early_buys": 2529,
+      "regression": [
+       0.043,
+       0.017
+      ]
+     },
+     {
+      "id": 11,
+      "card": "L1 blue 0pt cost 1blue+3green+1red",
+      "shown": 7435,
+      "bought_rate": 0.653,
+      "from_reserve": 0.002,
+      "early_buys": 2412,
+      "regression": [
+       0.02,
+       0.017
+      ]
+     },
+     {
+      "id": 5,
+      "card": "L1 black 0pt cost 2white+2green",
+      "shown": 7367,
+      "bought_rate": 0.649,
+      "from_reserve": 0.016,
+      "early_buys": 2629,
+      "regression": [
+       0.061,
+       0.016
+      ]
+     },
+     {
+      "id": 34,
+      "card": "L1 red 0pt cost 2white+1green+2black",
+      "shown": 7431,
+      "bought_rate": 0.649,
+      "from_reserve": 0.009,
+      "early_buys": 2327,
+      "regression": [
+       0.062,
+       0.017
+      ]
+     },
+     {
+      "id": 13,
+      "card": "L1 blue 0pt cost 2green+2black",
+      "shown": 7301,
+      "bought_rate": 0.647,
+      "from_reserve": 0.003,
+      "early_buys": 2493,
+      "regression": [
+       0.044,
+       0.017
+      ]
+     },
+     {
+      "id": 83,
+      "card": "L3 green 4pt cost 7blue",
+      "shown": 16892,
+      "bought_rate": 0.647,
+      "from_reserve": 0.916,
+      "early_buys": 8935,
+      "regression": [
+       0.252,
+       0.01
+      ]
+     },
+     {
+      "id": 27,
+      "card": "L1 green 0pt cost 1white+3blue+1green",
+      "shown": 7280,
+      "bought_rate": 0.638,
+      "from_reserve": 0.002,
+      "early_buys": 2041,
+      "regression": [
+       0.037,
+       0.018
+      ]
+     },
+     {
+      "id": 87,
+      "card": "L3 red 4pt cost 7green",
+      "shown": 16942,
+      "bought_rate": 0.634,
+      "from_reserve": 0.92,
+      "early_buys": 8474,
+      "regression": [
+       0.24,
+       0.01
+      ]
+     },
+     {
+      "id": 33,
+      "card": "L1 red 0pt cost 2white+1blue+1green+1black",
+      "shown": 7367,
+      "bought_rate": 0.609,
+      "from_reserve": 0.007,
+      "early_buys": 1842,
+      "regression": [
+       0.062,
+       0.019
+      ]
+     },
+     {
+      "id": 9,
+      "card": "L1 blue 0pt cost 1white+1green+2red+1black",
+      "shown": 7383,
+      "bought_rate": 0.601,
+      "from_reserve": 0.002,
+      "early_buys": 1903,
+      "regression": [
+       0.037,
+       0.019
+      ]
+     },
+     {
+      "id": 79,
+      "card": "L3 white 4pt cost 7black",
+      "shown": 17025,
+      "bought_rate": 0.598,
+      "from_reserve": 0.915,
+      "early_buys": 8075,
+      "regression": [
+       0.237,
+       0.01
+      ]
+     },
+     {
+      "id": 18,
+      "card": "L1 white 0pt cost 2blue+2green+1black",
+      "shown": 7407,
+      "bought_rate": 0.594,
+      "from_reserve": 0.001,
+      "early_buys": 1696,
+      "regression": [
+       0.05,
+       0.02
+      ]
+     },
+     {
+      "id": 85,
+      "card": "L3 green 5pt cost 7blue+3green",
+      "shown": 17011,
+      "bought_rate": 0.594,
+      "from_reserve": 0.947,
+      "early_buys": 7768,
+      "regression": [
+       0.287,
+       0.011
+      ]
+     },
+     {
+      "id": 17,
+      "card": "L1 white 0pt cost 1blue+2green+1red+1black",
+      "shown": 7465,
+      "bought_rate": 0.59,
+      "from_reserve": 0.002,
+      "early_buys": 1682,
+      "regression": [
+       0.057,
+       0.02
+      ]
+     },
+     {
+      "id": 71,
+      "card": "L3 black 4pt cost 7red",
+      "shown": 16885,
+      "bought_rate": 0.589,
+      "from_reserve": 0.921,
+      "early_buys": 7933,
+      "regression": [
+       0.243,
+       0.011
+      ]
+     },
+     {
+      "id": 10,
+      "card": "L1 blue 0pt cost 1white+2green+2red",
+      "shown": 7396,
+      "bought_rate": 0.585,
+      "from_reserve": 0.003,
+      "early_buys": 2009,
+      "regression": [
+       0.038,
+       0.018
+      ]
+     },
+     {
+      "id": 89,
+      "card": "L3 red 5pt cost 7green+3red",
+      "shown": 17039,
+      "bought_rate": 0.578,
+      "from_reserve": 0.956,
+      "early_buys": 7229,
+      "regression": [
+       0.268,
+       0.011
+      ]
+     },
+     {
+      "id": 48,
+      "card": "L2 blue 2pt cost 5white+3blue",
+      "shown": 9631,
+      "bought_rate": 0.571,
+      "from_reserve": 0.471,
+      "early_buys": 3628,
+      "regression": [
+       0.093,
+       0.014
+      ]
+     },
+     {
+      "id": 67,
+      "card": "L2 red 2pt cost 3white+5black",
+      "shown": 9549,
+      "bought_rate": 0.556,
+      "from_reserve": 0.415,
+      "early_buys": 3215,
+      "regression": [
+       0.098,
+       0.015
+      ]
+     },
+     {
+      "id": 19,
+      "card": "L1 white 0pt cost 3white+1blue+1black",
+      "shown": 7513,
+      "bought_rate": 0.553,
+      "from_reserve": 0.001,
+      "early_buys": 2016,
+      "regression": [
+       0.04,
+       0.018
+      ]
+     },
+     {
+      "id": 1,
+      "card": "L1 black 0pt cost 1white+2blue+1green+1red",
+      "shown": 7369,
+      "bought_rate": 0.552,
+      "from_reserve": 0.018,
+      "early_buys": 1526,
+      "regression": [
+       0.049,
+       0.021
+      ]
+     },
+     {
+      "id": 25,
+      "card": "L1 green 0pt cost 1white+1blue+1red+2black",
+      "shown": 7352,
+      "bought_rate": 0.55,
+      "from_reserve": 0.001,
+      "early_buys": 1363,
+      "regression": [
+       0.081,
+       0.022
+      ]
+     },
+     {
+      "id": 55,
+      "card": "L2 white 2pt cost 5red+3black",
+      "shown": 9546,
+      "bought_rate": 0.549,
+      "from_reserve": 0.565,
+      "early_buys": 3203,
+      "regression": [
+       0.054,
+       0.015
+      ]
+     },
+     {
+      "id": 75,
+      "card": "L3 blue 4pt cost 7white",
+      "shown": 16892,
+      "bought_rate": 0.544,
+      "from_reserve": 0.925,
+      "early_buys": 7249,
+      "regression": [
+       0.229,
+       0.011
+      ]
+     },
+     {
+      "id": 59,
+      "card": "L2 green 1pt cost 2white+3blue+2black",
+      "shown": 9809,
+      "bought_rate": 0.54,
+      "from_reserve": 0.079,
+      "early_buys": 2767,
+      "regression": [
+       0.048,
+       0.016
+      ]
+     },
+     {
+      "id": 73,
+      "card": "L3 black 5pt cost 7red+3black",
+      "shown": 17062,
+      "bought_rate": 0.538,
+      "from_reserve": 0.94,
+      "early_buys": 6920,
+      "regression": [
+       0.27,
+       0.011
+      ]
+     },
+     {
+      "id": 81,
+      "card": "L3 white 5pt cost 3white+7black",
+      "shown": 16916,
+      "bought_rate": 0.525,
+      "from_reserve": 0.951,
+      "early_buys": 6241,
+      "regression": [
+       0.278,
+       0.012
+      ]
+     },
+     {
+      "id": 77,
+      "card": "L3 blue 5pt cost 7white+3blue",
+      "shown": 17045,
+      "bought_rate": 0.505,
+      "from_reserve": 0.949,
+      "early_buys": 6434,
+      "regression": [
+       0.252,
+       0.012
+      ]
+     },
+     {
+      "id": 2,
+      "card": "L1 black 0pt cost 2white+2blue+1red",
+      "shown": 7448,
+      "bought_rate": 0.502,
+      "from_reserve": 0.019,
+      "early_buys": 1158,
+      "regression": [
+       0.054,
+       0.024
+      ]
+     },
+     {
+      "id": 26,
+      "card": "L1 green 0pt cost 1blue+2red+2black",
+      "shown": 7411,
+      "bought_rate": 0.484,
+      "from_reserve": 0.002,
+      "early_buys": 1044,
+      "regression": [
+       0.068,
+       0.025
+      ]
+     },
+     {
+      "id": 43,
+      "card": "L2 black 2pt cost 5green+3red",
+      "shown": 9744,
+      "bought_rate": 0.481,
+      "from_reserve": 0.44,
+      "early_buys": 2221,
+      "regression": [
+       0.038,
+       0.017
+      ]
+     },
+     {
+      "id": 40,
+      "card": "L2 black 1pt cost 3white+2blue+2green",
+      "shown": 9756,
+      "bought_rate": 0.465,
+      "from_reserve": 0.068,
+      "early_buys": 2230,
+      "regression": [
+       0.063,
+       0.018
+      ]
+     },
+     {
+      "id": 52,
+      "card": "L2 white 1pt cost 3green+2red+2black",
+      "shown": 9923,
+      "bought_rate": 0.441,
+      "from_reserve": 0.13,
+      "early_buys": 2123,
+      "regression": [
+       0.051,
+       0.018
+      ]
+     },
+     {
+      "id": 88,
+      "card": "L3 red 4pt cost 3blue+6green+3red",
+      "shown": 17199,
+      "bought_rate": 0.417,
+      "from_reserve": 0.899,
+      "early_buys": 3725,
+      "regression": [
+       0.148,
+       0.014
+      ]
+     },
+     {
+      "id": 80,
+      "card": "L3 white 4pt cost 3white+3red+6black",
+      "shown": 17102,
+      "bought_rate": 0.371,
+      "from_reserve": 0.832,
+      "early_buys": 3087,
+      "regression": [
+       0.133,
+       0.015
+      ]
+     },
+     {
+      "id": 84,
+      "card": "L3 green 4pt cost 3white+6blue+3green",
+      "shown": 17159,
+      "bought_rate": 0.367,
+      "from_reserve": 0.85,
+      "early_buys": 3481,
+      "regression": [
+       0.143,
+       0.015
+      ]
+     },
+     {
+      "id": 76,
+      "card": "L3 blue 4pt cost 6white+3blue+3black",
+      "shown": 17156,
+      "bought_rate": 0.32,
+      "from_reserve": 0.704,
+      "early_buys": 2558,
+      "regression": [
+       0.127,
+       0.017
+      ]
+     },
+     {
+      "id": 72,
+      "card": "L3 black 4pt cost 3green+6red+3black",
+      "shown": 17147,
+      "bought_rate": 0.297,
+      "from_reserve": 0.817,
+      "early_buys": 2476,
+      "regression": [
+       0.13,
+       0.017
+      ]
+     },
+     {
+      "id": 47,
+      "card": "L2 blue 1pt cost 2blue+3green+3black",
+      "shown": 10054,
+      "bought_rate": 0.228,
+      "from_reserve": 0.041,
+      "early_buys": 832,
+      "regression": [
+       0.07,
+       0.028
+      ]
+     },
+     {
+      "id": 41,
+      "card": "L2 black 1pt cost 3white+3green+2black",
+      "shown": 9913,
+      "bought_rate": 0.216,
+      "from_reserve": 0.034,
+      "early_buys": 817,
+      "regression": [
+       0.069,
+       0.028
+      ]
+     },
+     {
+      "id": 53,
+      "card": "L2 white 1pt cost 2white+3blue+3red",
+      "shown": 9832,
+      "bought_rate": 0.198,
+      "from_reserve": 0.056,
+      "early_buys": 617,
+      "regression": [
+       0.042,
+       0.032
+      ]
+     },
+     {
+      "id": 65,
+      "card": "L2 red 1pt cost 3blue+2red+3black",
+      "shown": 10054,
+      "bought_rate": 0.192,
+      "from_reserve": 0.038,
+      "early_buys": 483,
+      "regression": [
+       0.118,
+       0.037
+      ]
+     },
+     {
+      "id": 58,
+      "card": "L2 green 1pt cost 3white+2green+3red",
+      "shown": 9918,
+      "bought_rate": 0.186,
+      "from_reserve": 0.037,
+      "early_buys": 524,
+      "regression": [
+       0.06,
+       0.035
+      ]
+     },
+     {
+      "id": 82,
+      "card": "L3 green 3pt cost 5white+3blue+3red+3black",
+      "shown": 17504,
+      "bought_rate": 0.051,
+      "from_reserve": 0.147,
+      "early_buys": 21,
+      "regression": [
+       -0.01,
+       0.155
+      ]
+     },
+     {
+      "id": 86,
+      "card": "L3 red 3pt cost 3white+5blue+3green+3black",
+      "shown": 17561,
+      "bought_rate": 0.045,
+      "from_reserve": 0.14,
+      "early_buys": 33,
+      "regression": [
+       0.06,
+       0.129
+      ]
+     },
+     {
+      "id": 74,
+      "card": "L3 blue 3pt cost 3white+3green+3red+5black",
+      "shown": 17577,
+      "bought_rate": 0.039,
+      "from_reserve": 0.244,
+      "early_buys": 14,
+      "regression": [
+       -0.01,
+       0.182
+      ]
+     },
+     {
+      "id": 78,
+      "card": "L3 white 3pt cost 3blue+3green+5red+3black",
+      "shown": 17575,
+      "bought_rate": 0.039,
+      "from_reserve": 0.157,
+      "early_buys": 14,
+      "regression": [
+       0.012,
+       0.182
+      ]
+     },
+     {
+      "id": 70,
+      "card": "L3 black 3pt cost 3white+3blue+5green+3red",
+      "shown": 17599,
+      "bought_rate": 0.036,
+      "from_reserve": 0.232,
+      "early_buys": 17,
+      "regression": [
+       0.151,
+       0.169
+      ]
+     }
+    ],
+    "bonus_colours_winner": {
+     "white": [
+      1.336,
+      0.017
+     ],
+     "blue": [
+      1.299,
+      0.018
+     ],
+     "green": [
+      1.4,
+      0.019
+     ],
+     "red": [
+      1.461,
+      0.016
+     ],
+     "black": [
+      1.289,
+      0.017
+     ]
+    },
+    "bonus_colours_loser": {
+     "white": [
+      1.256,
+      0.009
+     ],
+     "blue": [
+      1.283,
+      0.01
+     ],
+     "green": [
+      1.319,
+      0.01
+     ],
+     "red": [
+      1.317,
+      0.009
+     ],
+     "black": [
+      1.219,
+      0.009
+     ]
+    },
+    "clusters": [
+     {
+      "share": 0.431,
+      "win": [
+       0.294,
+       0.005
+      ],
+      "total_cards": 5.071,
+      "game_rounds": 23.807,
+      "L1 cards": 1.521,
+      "L2 points": 2.495,
+      "L3 points": 10.112,
+      "noble points": 0.005,
+      "reserves": 5.223,
+      "cards by round 10": 1.663
+     },
+     {
+      "share": 0.357,
+      "win": [
+       0.26,
+       0.005
+      ],
+      "total_cards": 5.946,
+      "game_rounds": 24.028,
+      "L1 cards": 1.483,
+      "L2 points": 6.87,
+      "L3 points": 5.249,
+      "noble points": 0.017,
+      "reserves": 5.393,
+      "cards by round 10": 1.795
+     },
+     {
+      "share": 0.158,
+      "win": [
+       0.093,
+       0.005
+      ],
+      "total_cards": 8.961,
+      "game_rounds": 23.867,
+      "L1 cards": 5.596,
+      "L2 points": 4.025,
+      "L3 points": 4.684,
+      "noble points": 0.211,
+      "reserves": 3.605,
+      "cards by round 10": 2.863
+     },
+     {
+      "share": 0.053,
+      "win": [
+       0.292,
+       0.014
+      ],
+      "total_cards": 14.273,
+      "game_rounds": 24.508,
+      "L1 cards": 10.643,
+      "L2 points": 4.039,
+      "L3 points": 2.729,
+      "noble points": 5.012,
+      "reserves": 1.74,
+      "cards by round 10": 3.512
+     }
+    ]
+   }
+  }
+ }
+}

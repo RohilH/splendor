@@ -1,0 +1,18 @@
+[package]
+name = "splendor-sim"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "splendor_sim"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+gemm = { version = "0.19", default-features = false, features = ["std", "x86-v4"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = 1

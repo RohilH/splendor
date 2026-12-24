@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AiAgent } from "../../shared/ai";
 import { applyGameAction, createInitialGameState } from "../../shared/game/engine";
 import * as bots from "../bots";
+import { DEFAULT_CONFIG } from "../config";
 import type { Room } from "../room";
 import type { StoredRoom } from "../roomLogic";
 import {
@@ -293,7 +294,7 @@ describe("bots", () => {
     "%s decides without relying on the clock",
     async (difficulty) => {
       for (const count of [2, 3, 4]) {
-        const agent = await bots.loadBotAgent(difficulty, count);
+        const agent = await bots.loadBotAgent(difficulty, count, DEFAULT_CONFIG.expertIterations);
         const state = createInitialGameState(
           Array.from({ length: count }, (_, i) => ({ userId: `p${i}`, name: `P${i}` }))
         );

@@ -1,17 +1,14 @@
-import { HeuristicAgent, RandomAgent, type AiAgent } from "../shared/ai";
+import { loadAgent, type AiAgent } from "../shared/ai";
 import { applyGameAction, type GameServerState } from "../shared/game/engine";
 import type { BotDifficulty, OnlineGameAction } from "../shared/onlineTypes";
 import type { Gems } from "../shared/types/game";
 
-/**
- * Coordinator: once shared/ai exports loadAgent, replace the body with
- *   return loadAgent(difficulty, playerCount);
- */
-export const loadBotAgent = async (
+/** `maxIterations` bounds expert's search; clocks cannot, they stand still here. */
+export const loadBotAgent = (
   difficulty: BotDifficulty,
-  _playerCount: number
-): Promise<AiAgent> =>
-  difficulty === "easy" ? new RandomAgent() : new HeuristicAgent();
+  playerCount: number,
+  maxIterations: number
+): Promise<AiAgent> => loadAgent(difficulty, playerCount, { maxIterations });
 
 /** Plays for humans who left, timed out or lost their connection. */
 export const AUTOPLAY_DIFFICULTY: BotDifficulty = "medium";

@@ -280,7 +280,7 @@ export class Room extends DurableObject<Env> {
     const key = `${userId}:${difficulty}`;
     const known = this.agents.get(key);
     if (known) return known;
-    const agent = await loadBotAgent(difficulty, playerCount);
+    const agent = await loadBotAgent(difficulty, playerCount, this.config.expertIterations);
     this.agents.set(key, agent);
     return agent;
   }

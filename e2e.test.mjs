@@ -47,12 +47,29 @@ const decide = (game, rng, seen) => {
     }
     if (legal({ type: "take_gems", gems, discard })) return { type: "take_gems", gems, discard };
   }
+  // With a full hand the greedy player would pass for ever; swap a token instead.
+  if (greedy.type === "end_turn" && held === 10 && available.length > 0) {
+    const gem = available[Math.floor(rng() * available.length)];
+    const spare = Object.keys(GEM).filter((g) => g !== "gold" && g !== gem).sort((a, b) => player.gems[b] - player.gems[a])[0];
+    const swap = { type: "take_gems", gems: { [gem]: 1 }, discard: { [spare]: 1 } };
+    if (legal(swap)) return swap;
+  }
   if (!seen.reserve_deck && player.reservedCards.length < 3 && held < 10) return { type: "reserve_deck", level: 1 };
   return greedy;
 };
 
 const fullGame = (browser, base, { players, viewport, seed }) => async () => {
   const { page, finish } = await openPage(browser, { viewport, reducedMotion: "reduce" });
+  // The same deal every run: how a random one goes is not what this checks.
+  await page.addInitScript((start) => {
+    let s = start;
+    Math.random = () => {
+      s = (s + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }, seed);
   await page.goto(base);
   await button(page, /Pass and play/).click();
   for (let i = 2; i < players; i += 1) await button(page, "Add a player").click();

@@ -48,6 +48,7 @@ export const Results = ({ game, me, badges, actions, onClose }: ResultsProps) =>
     <Sheet title={title} className="results" onClose={onClose} footer={actions}>
       <Shower />
       <p>
+        {game.stalemate && "Nobody could make another move, so the highest score wins. "}
         {byCards
           ? `Level on points, so the smaller collection wins: ${plural(winners[0].cards, "card")} against ${runnerUp.cards}.`
           : winners.length > 1

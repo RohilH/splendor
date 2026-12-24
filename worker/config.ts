@@ -5,10 +5,16 @@ export const DEFAULT_CONFIG = {
   botDelayMax: 1900,
   /**
    * A bot that takes longer than this twice drops to a cheaper agent for the
-   * rest of the game. Expert is expected to need up to ~1500. Cloudflare stops
+   * rest of the game. Expert needs roughly 150 ms at its cap below. Cloudflare stops
    * a move at 30 s of CPU time; the alarm is then retried with the cheap agent.
    */
   botMaxMoveMs: 5_000,
+  /**
+   * How far the expert bot searches per move: about 0.3 ms of CPU each. Kept
+   * well below the browser's cap because the CPU limit for Durable Objects on
+   * the free plan is not confirmed. Raising it makes online experts stronger.
+   */
+  expertIterations: 400,
 
   /** How long a turn waits for a player who is not connected. */
   disconnectGrace: 45_000,
