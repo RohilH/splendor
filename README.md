@@ -4,7 +4,7 @@ The board game Splendor in the browser: against computer opponents, passing one
 device around, or online with friends and strangers (2-4 players, any mix of
 people and bots).
 
-React, TypeScript, Chakra UI and Zustand on the front; one Cloudflare Worker
+React, TypeScript and Zustand on the front; one Cloudflare Worker
 with Durable Objects behind it.
 
 ## Develop
